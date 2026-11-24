@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<!--
+  Draft HTML: CanTable /cafe, populated state.
+  Source: ../CanTable.can lines 133-219 (Then). Requirements: ../CanTable.md.
+  Shell: ../../../shared/html/shell.html. Rules: ../../../shared/html/README.md.
+  Scene: Sun 8 Nov 2026, 14:16. Mara waits; Jules sits at Table 1 past the
+  estimated end (overdue); Noor's 14:45 reservation on Table 1 therefore
+  conflicts; Priya already left Table 2. Noor is selected in the detail panel.
+-->
+<html lang="en" dir="ltr" data-theme="can-light-blue">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../../packages/ui/dist/browser/can-style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Run a host floor view with separate waiting, upcoming and actual occupancy evidence.">
+<title>Café host — CanTable</title>
+</head>
+<body class="density-comfortable">
+<div class="drawer lg:drawer-open">
+  <input id="can-drawer" type="checkbox" class="drawer-toggle">
+  <div class="drawer-content">
+    <div class="navbar lg:hidden">
+      <label for="can-drawer" class="btn btn-square btn-ghost">
+        <span class="sr-only">Open menu</span>
+        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+      </label>
+    </div>
+
+    <main id="can-main">
+      <!-- 136: page /cafe title="Café host"; description from line 135 -->
+      <header class="can-page-heading">
+        <div class="can-page-heading-row">
+          <h1 class="text-3xl font-bold">Café host</h1>
+          <!-- 139: primary "Create Café" action=Cafe.create (input name, select location) -->
+          <div class="can-heading-actions">
+            <div class="can-primary-actions"><a class="btn" href="#create-cafe">Create Café</a></div>
+          </div>
+        </div>
+        <p>Run a host floor view with separate waiting, upcoming and actual occupancy evidence.</p>
+      </header>
+
+      <!-- 138: breadcrumbs -->
+      <nav aria-label="Breadcrumb"><div class="breadcrumbs"><ul>
+        <li><a href="#">CanTable</a></li>
+        <li><span aria-current="page">Café host</span></li>
+      </ul></div></nav>
+
+      <!-- 142: list Cafe as cafe where preferences.cafe==null or cafe==preferences.cafe -->
+      <ul class="list" aria-label="Cafés">
+        <li class="list-row">
+
+          <!-- 144: card "Café and table definitions" -->
+          <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+            <h2 class="card-title">Café and table definitions</h2>
+            <!-- 146: text cafe.location -->
+            <p class="can-card-meta"><strong>Café</strong> Workspace Café <span aria-hidden="true">·</span> <strong>Location</strong> Riverside Workspace, ground floor</p>
+
+            <!-- 153: table row.Table columns=name,zone,seats,active -->
+            <div class="can-table-scroll"><table class="table">
+              <thead><tr><th>Name</th><th>Table zone</th><th>Seats</th><th>Active</th><th><span class="sr-only">Actions</span></th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>Main</td><td>4</td><td>Yes</td>
+                  <td><div class="can-row-actions"><a class="btn btn-sm" href="#edit-table-1">Edit Dining table</a></div></td></tr>
+                <tr><td>2</td><td>Main</td><td>4</td><td>Yes</td>
+                  <td><div class="can-row-actions"><a class="btn btn-sm" href="#edit-table-2">Edit Dining table</a></div></td></tr>
+                <tr><td>3</td><td>Patio</td><td>2</td><td>No</td>
+                  <td><div class="can-row-actions"><a class="btn btn-sm" href="#edit-table-3">Edit Dining table</a></div></td></tr>
+              </tbody>
+            </table></div>
+            <!-- 154: pagination (one page here) -->
+            <nav aria-label="Dining table pages"><div class="join">
+              <span class="join-item btn btn-disabled">Previous</span>
+              <span class="join-item btn btn-active" aria-current="page">1</span>
+              <span class="join-item btn btn-disabled">Next</span>
+            </div></nav>
+
+            <!-- 156: history -->
+            <details class="collapse collapse-arrow bg-base-200">
+              <summary class="collapse-title">Dining table history</summary>
+              <div class="collapse-content">
+                <ul class="timeline timeline-vertical timeline-compact">
+                  <li><div class="timeline-middle">•</div><div class="timeline-end">8 Nov, 09:12 · Jordan Smith · Table 3 set inactive (patio closed for winter)</div></li>
+                  <li><hr><div class="timeline-middle">•</div><div class="timeline-end">2 Nov, 16:40 · Sam Lee · Table 2 seats 2 → 4</div></li>
+                </ul>
+              </div>
+            </details>
+
+            <!-- 147-152: primary "Create Dining table" action=Table.create with fieldset "Dining table" -->
+            <!-- ideal: inline compact form, per the page's $ style prompt ("keep café and table intake compact") -->
+            <form class="can-form" method="POST" action="#" aria-label="Create Dining table">
+              <fieldset class="fieldset">
+                <legend class="fieldset-legend">Dining table</legend>
+                <div class="grid gap-4 sm:grid-cols-2">
+                  <div><label class="label" for="table-name">Name</label>
+                    <input id="table-name" name="name" class="input w-full" aria-required="true"></div>
+                  <div><label class="label" for="table-zone">Table zone</label>
+                    <input id="table-zone" name="zone" class="input w-full" aria-required="true"></div>
+                  <div><label class="label" for="table-seats">Seats</label>
+                    <input id="table-seats" name="seats" type="number" min="1" step="1" class="input w-full" aria-required="true"></div>
+                  <div><label class="label"><input name="active" type="checkbox" class="checkbox" checked> Active</label></div>
+                </div>
+              </fieldset>
+              <div class="flex gap-2"><button type="submit" class="btn btn-primary" data-can-standard-submit>Create Dining table</button></div>
+            </form>
+
+            <!-- 145: primary "Edit Café" action=Cafe.update -->
+            <footer class="can-card-footer"><div class="can-primary-actions"><a class="btn" href="#edit-cafe">Edit Café</a></div></footer>
+          </div></section>
+
+          <!-- 157: card "Walk-in intake" / 158: form Booking.create display=inline -->
+          <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+            <h2 class="card-title">Walk-in intake</h2>
+            <form class="can-form" method="POST" action="#" aria-label="Create Booking">
+              <div class="grid gap-4 sm:grid-cols-2">
+                <fieldset class="fieldset"><label class="label" for="walkin-name">Name</label>
+                  <input id="walkin-name" name="name" class="input w-full" aria-required="true"></fieldset>
+                <fieldset class="fieldset"><label class="label" for="walkin-contact">Guest contact</label>
+                  <input id="walkin-contact" name="contact" class="input w-full"></fieldset>
+                <fieldset class="fieldset"><label class="label" for="walkin-party">Party size</label>
+                  <input id="walkin-party" name="party" type="number" min="1" step="1" class="input w-full" aria-required="true"></fieldset>
+                <fieldset class="fieldset"><label class="label" for="walkin-priority">Queue priority</label>
+                  <input id="walkin-priority" name="priority" type="number" step="1" value="0" class="input w-full"></fieldset>
+              </div>
+              <fieldset class="fieldset"><label class="label" for="walkin-notes">Notes</label>
+                <textarea id="walkin-notes" name="notes" class="textarea w-full"></textarea></fieldset>
+              <!-- 159: no table or interval here; those come from reserve/seat -->
+              <div class="flex gap-2"><button type="submit" class="btn btn-primary" data-can-standard-submit>Create Booking</button></div>
+            </form>
+          </div></section>
+
+          <!-- 165: card "Waiting, reservations and physical occupancy" -->
+          <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+            <h2 class="card-title">Waiting, reservations and physical occupancy</h2>
+
+            <!-- 166: tabs preferences.view (own-user preference, saved) -->
+            <form action="#" method="post" class="can-preference-tabs">
+              <fieldset><legend>Initial view</legend>
+                <div class="tabs tabs-border">
+                  <input type="radio" class="tab" name="view" value="all" aria-label="All" checked>
+                  <input type="radio" class="tab" name="view" value="waiting" aria-label="Waiting">
+                  <input type="radio" class="tab" name="view" value="reservations" aria-label="Reservations">
+                  <input type="radio" class="tab" name="view" value="occupancy" aria-label="Physical occupancy">
+                </div>
+              </fieldset>
+              <div class="flex gap-2"><button type="submit" class="btn btn-primary" data-can-standard-submit>Save</button></div>
+            </form>
+
+            <!-- 167: filter=state -->
+            <form class="filter" action="#" method="get" aria-label="Filter by State">
+              <input class="btn filter-reset" type="radio" name="state" aria-label="All states" checked>
+              <input class="btn" type="radio" name="state" aria-label="Waiting">
+              <input class="btn" type="radio" name="state" aria-label="Reserved">
+              <input class="btn" type="radio" name="state" aria-label="Seated">
+              <input class="btn" type="radio" name="state" aria-label="Cleared">
+              <input class="btn" type="radio" name="state" aria-label="Cancelled">
+              <input class="btn" type="radio" name="state" aria-label="No-show">
+            </form>
+
+            <!-- 167: table row.Booking display=split, order=-priority,arrived.
+                 ideal: the runtime renders split as a side panel up to 32rem wide beside the table
+                 (packages/ui/src/collections.ts splitBody), so even 8 columns must scroll sideways in
+                 what is left of the 72rem page column. Ideal: the selected row's details stack under the
+                 table at every width.
+                 ideal: the .can lists 13 columns (~2150px at a 1440px viewport). Proposed .can change:
+                 columns=name,party,priority,table,from,until,seated,estimated_until,state, with from/until
+                 shown as one Reserved interval, overdue/conflict as badges in the State cell, and
+                 arrived/cleared in the details. -->
+            <div class="can-table-scroll"><table class="table">
+              <thead><tr>
+                <th>Name</th><th>Party size</th><th>Queue priority</th><th>Dining table</th>
+                <th>Reserved</th><th>Actual seating time</th><th>Estimated seating end</th><th>State</th>
+              </tr></thead>
+              <tbody>
+                <tr aria-current="true">
+                  <td><a href="#booking-details">Noor</a></td><td>2</td><td>0</td><td>1</td>
+                  <td><time datetime="2026-11-08T14:45">14:45</time>–<time datetime="2026-11-08T15:15">15:15</time></td><td>—</td><td>—</td>
+                  <td><span class="badge badge-info">Reserved</span> <span class="badge badge-error">Conflict</span></td>
+                </tr>
+                <tr>
+                  <td><a href="#">Priya</a></td><td>3</td><td>0</td><td>2</td>
+                  <td>—</td><td><time datetime="2026-11-08T12:05">12:05</time></td><td><time datetime="2026-11-08T13:00">13:00</time></td>
+                  <td><span class="badge badge-ghost">Cleared</span></td>
+                </tr>
+                <tr>
+                  <td><a href="#">Jules</a></td><td>2</td><td>0</td><td>1</td>
+                  <td>—</td><td><time datetime="2026-11-08T13:15">13:15</time></td><td><time datetime="2026-11-08T14:15">14:15</time></td>
+                  <td><span class="badge badge-success">Seated</span> <span class="badge badge-warning">Overdue</span></td>
+                </tr>
+                <tr>
+                  <td><a href="#">Mara</a></td><td>2</td><td>0</td><td>—</td>
+                  <td>—</td><td>—</td><td>—</td>
+                  <td><span class="badge badge-neutral">Waiting</span></td>
+                </tr>
+              </tbody>
+            </table></div>
+            <!-- 168: pagination -->
+            <nav aria-label="Booking pages"><div class="join">
+              <span class="join-item btn btn-disabled">Previous</span>
+              <span class="join-item btn btn-active" aria-current="page">1</span>
+              <span class="join-item btn btn-disabled">Next</span>
+            </div></nav>
+
+            <!-- Selected booking details (the split panel's content). -->
+            <section id="booking-details" class="card bg-base-100" data-can-card aria-labelledby="booking-details-title"><div class="card-body">
+              <header class="can-panel-heading">
+                <h2 id="booking-details-title" class="card-title">Noor</h2>
+                <!-- 199: secondary "Cancel booking" goes in the overflow menu -->
+                <div class="can-action-menu" data-can-action-menu>
+                  <button type="button" class="btn btn-ghost can-action-menu-trigger" popovertarget="booking-more" aria-label="More actions"><span aria-hidden="true">⋯</span></button>
+                  <div id="booking-more" popover class="can-action-menu-popover" data-can-action-menu-popover>
+                    <ul class="menu" aria-label="More actions"><li><a class="btn" href="#cancel-booking">Cancel booking</a></li></ul>
+                  </div>
+                </div>
+              </header>
+
+              <!-- 169: badge row.state -->
+              <p><span class="badge badge-info">Reserved</span> Table 1 · 14:45–15:15 · party of 2</p>
+              <!-- arrived and cleared, moved out of the summary table -->
+              <p class="can-card-meta"><strong>Arrival time</strong> <time datetime="2026-11-08T11:02">11:02</time> <span aria-hidden="true">·</span> <strong>Actual clearance time</strong> —</p>
+
+              <!-- 174-176: alert when row.conflict. 171-173 (overdue) does not apply to this row. -->
+              <div role="alert" class="alert alert-error">
+                <span>This reservation conflicts with an uncleared party on the same table.</span>
+              </div>
+
+              <!-- 177, 178, 187: primary actions for this row.
+                   ideal: only actions this booking's state allows. "Clear dining table" (194) needs a seated party, so it is absent here; see cafe-states.html. -->
+              <div class="can-primary-actions">
+                <a class="btn" href="#edit-booking">Edit Booking</a>
+                <a class="btn" href="#reserve-table">Reserve dining table</a>
+                <a class="btn" href="#record-seating">Record seating</a>
+              </div>
+
+              <!-- 206: collapse "Guest and planned interval evidence" -->
+              <details class="collapse collapse-arrow bg-base-200">
+                <summary class="collapse-title">Guest and planned interval evidence</summary>
+                <div class="collapse-content">
+                  <dl>
+                    <dt>Guest contact</dt><dd>0418 333 444</dd>
+                    <dt>Notes</dt><dd>Window seat if possible</dd>
+                    <dt>Reason</dt><dd>—</dd>
+                  </dl>
+                </div>
+              </details>
+
+              <!-- 208: collapse "Uncleared diners affecting this reservation" (require booking.conflict) -->
+              <details class="collapse collapse-arrow bg-base-200" open>
+                <summary class="collapse-title">Uncleared diners affecting this reservation</summary>
+                <div class="collapse-content">
+                  <!-- 210: table cafe.Booking as occupant columns=name,party,table,seated,estimated_until,overdue -->
+                  <div class="can-table-scroll"><table class="table">
+                    <thead><tr><th>Name</th><th>Party size</th><th>Dining table</th><th>Actual seating time</th><th>Estimated seating end</th><th>Seating estimate exceeded</th><th><span class="sr-only">Actions</span></th></tr></thead>
+                    <tbody><tr>
+                      <td>Jules</td><td>2</td><td>1</td><td><time datetime="2026-11-08T13:15">13:15</time></td><td><time datetime="2026-11-08T14:15">14:15</time></td><td><span class="badge badge-warning">Yes</span></td>
+                      <!-- 212: primary "Clear dining table" action=clear arguments={booking=row} -->
+                      <td><div class="can-row-actions"><a class="btn btn-sm" href="#clear-table-jules">Clear dining table</a></div></td>
+                    </tr></tbody>
+                  </table></div>
+                </div>
+              </details>
+              <!-- 213: "Upcoming reservations affected by this occupancy" requires a seated booking; absent for Noor. -->
+
+              <!-- 219: history -->
+              <details class="collapse collapse-arrow bg-base-200">
+                <summary class="collapse-title">Booking history</summary>
+                <div class="collapse-content">
+                  <ul class="timeline timeline-vertical timeline-compact">
+                    <li><div class="timeline-middle">•</div><div class="timeline-end">11:04 · Jordan Smith · Reserved Table 1, 14:45–15:15</div></li>
+                    <li><hr><div class="timeline-middle">•</div><div class="timeline-end">11:02 · Jordan Smith · Booking created, party of 2</div></li>
+                  </ul>
+                </div>
+              </details>
+            </div></section>
+          </div></section>
+        </li>
+      </ul>
+      <!-- 143: pagination for the café list (one café here) -->
+      <nav aria-label="Café pages"><div class="join">
+        <span class="join-item btn btn-disabled">Previous</span>
+        <span class="join-item btn btn-active" aria-current="page">1</span>
+        <span class="join-item btn btn-disabled">Next</span>
+      </div></nav>
+    </main>
+  </div>
+
+  <div class="drawer-side">
+    <label for="can-drawer" class="drawer-overlay" aria-label="Close menu"></label>
+    <aside class="can-sidebar w-64 min-h-full bg-base-200 flex flex-col">
+      <div class="can-brand px-4 py-3 text-lg font-bold">CanTable</div>
+      <nav class="flex-1 overflow-y-auto" aria-label="Pages">
+        <ul class="menu">
+          <li><a href="cafe.html" class="menu-active" aria-current="page">Café host</a></li>
+        </ul>
+      </nav>
+      <div class="can-account dropdown dropdown-top p-4">
+        <button type="button" class="can-account-toggle btn btn-ghost btn-block" title="Jordan Smith" aria-label="Jordan Smith — Settings">
+          <span class="can-account-avatar badge badge-neutral" aria-hidden="true">J</span>
+          <span class="can-account-label">Jordan Smith · Riverside Workspace</span>
+          <svg class="can-account-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3h6l1 3 3 1 2 5-2 5-3 1-1 3H9l-1-3-3-1-2-5 2-5 3-1 1-3Z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+        <ul tabindex="0" class="dropdown-content menu bg-base-100 rounded-box w-64 p-2 shadow">
+          <li><label for="can-settings">Settings</label></li>
+          <li><form method="POST" action="#"><button type="submit">Sign out</button></form></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- Settings, with this app's personal preferences (line 134) as its own section. -->
+<input id="can-settings" type="checkbox" class="modal-toggle">
+<div class="modal">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="can-settings-title">
+    <label for="can-settings" class="btn btn-sm btn-circle absolute right-2 top-2" aria-label="Close">✕</label>
+    <h2 id="can-settings-title" class="text-xl font-bold">Settings</h2>
+    <section class="can-settings-sidebar">
+      <ul class="menu">
+        <li><button type="button">Account</button></li>
+        <li><button type="button">Language</button></li>
+        <li><button type="button">Appearance</button></li>
+        <li><button type="button" aria-current="true">Café</button></li>
+      </ul>
+    </section>
+    <section class="can-settings-panel" role="region" aria-label="Café">
+      <form class="can-form" method="POST" action="#">
+        <fieldset class="fieldset"><label class="label" for="pref-cafe">Café</label>
+          <select id="pref-cafe" name="cafe" class="select w-full"><option value="">All cafés</option><option selected>Workspace Café</option></select></fieldset>
+        <fieldset class="fieldset"><label class="label" for="pref-view">Initial view</label>
+          <select id="pref-view" name="view" class="select w-full"><option selected>All</option><option>Waiting</option><option>Reservations</option><option>Physical occupancy</option></select></fieldset>
+        <div class="flex gap-2">
+          <button type="submit" class="btn btn-primary" data-can-standard-submit>Save</button>
+          <button type="submit" class="btn btn-ghost" name="_reset" value="1">Reset to defaults</button>
+        </div>
+      </form>
+    </section>
+  </div>
+</div>
+
+<!-- ===== Dialogs (opened by href="#id"; closed by href="#") ===== -->
+
+<!-- 139-141: Create Café -->
+<dialog class="modal" id="create-cafe" aria-labelledby="create-cafe-title" data-can-panel="modal"><div class="modal-box">
+  <header class="can-panel-heading"><h3 id="create-cafe-title" class="text-lg font-bold">Create Café</h3><a href="#" class="btn btn-sm btn-circle" aria-label="Close">✕</a></header>
+  <form class="can-form" method="POST" action="#">
+    <fieldset class="fieldset"><label class="label" for="cafe-name">Name</label><input id="cafe-name" name="name" class="input w-full" aria-required="true"></fieldset>
+    <fieldset class="fieldset"><label class="label" for="cafe-location">Location</label>
+      <select id="cafe-location" name="location" class="select w-full" aria-required="true"><option value="">Choose a location</option><option>Riverside Workspace, ground floor</option><option>Harbour Office</option></select></fieldset>
+    <div class="flex gap-2" data-can-form-actions><a href="#" class="btn btn-ghost">Cancel</a><button type="submit" class="btn btn-primary">Create Café</button></div>
+  </form>
+</div></dialog>
+
+<!-- 145: Edit Café (location is fixed after creation; only the name changes) -->
+<dialog class="modal" id="edit-cafe" aria-labelledby="edit-cafe-title" data-can-panel="modal"><div class="modal-box">
+  <header class="can-panel-heading"><h3 id="edit-cafe-title" class="text-lg font-bold">Edit Café</h3><a href="#" class="btn btn-sm btn-circle" aria-label="Close">✕</a></header>
+  <form class="can-form" method="POST" action="#">
+    <fieldset class="fieldset"><label class="label" for="edit-cafe-name">Name</label><input id="edit-cafe-name" name="name" class="input w-full" value="Workspace Café" aria-required="true"></fieldset>
+    <div class="flex gap-2" data-can-form-actions><a href="#" class="btn btn-ghost">Cancel</a><button type="submit" class="btn btn-primary">Save</button></div>
+  </form>
+</div></dialog>
+
+<!-- 155: Edit Dining table (one per row; fields name, zone, seats, active) -->
+<dialog class="modal" id="edit-table-1" aria-labelledby="edit-table-1-title" data-can-panel="modal"><div class="modal-box">
+  <header class="can-panel-heading"><h3 id="edit-table-1-title" class="text-lg font-bold">Edit Dining table 1</h3><a href="#" class="btn btn-sm btn-circle" aria-label="Close">✕</a></header>
+  <form class="can-form" method="POST" action="#">
+    <fieldset class="fieldset"><label class="label" for="t1-name">Name</label><input id="t1-name" name="name" class="input w-full" value="1"></fieldset>
+    <fieldset class="fieldset"><label class="label" for="t1-zone">Table zone</label><input id="t1-zone" name="zone" class="input w-full" value="Main"></fieldset>
+    <fieldset class="fieldset"><label class="label" for="t1-seats">Seats</label><input id="t1-seats" name="seats" type="number" min="1" class="input w-full" value="4"></fieldset>
+    <fieldset class="fieldset"><label class="label"><input name="active" type="checkbox" class="checkbox" checked> Active</label></fieldset>
+    <div class="flex gap-2" data-can-form-actions><a href="#" class="btn btn-ghost">Cancel</a><button type="submit" class="btn btn-primary">Save</button></div>
+  </form>
+</div></dialog>
+<dialog class="modal" id="edit-table-2" aria-labelledby="edit-table-2-title" data-can-panel="modal"><div class="modal-box">
+  <header class="can-panel-heading"><h3 id="edit-table-2-title" class="text-lg font-bold">Edit Dining table 2</h3><a href="#" class="btn btn-sm btn-circle" aria-label="Close">✕</a></header>
+  <form class="can-form" method="POST" action="#">
+    <fieldset class="fieldset"><label class="label" for="t2-name">Name</label><input id="t2-name" name="name" class="input w-full" value="2"></fieldset>
+    <fieldset class="fieldset"><label class="label" for="t2-zone">Table zone</label><input id="t2-zone" name="zone" class="input w-full" value="Main"></fieldset>
+    <fieldset class="fieldset"><label class="label" for="t2-seats">Seats</label><input id="t2-seats" name="seats" type="number" min="1" class="input w-full" value="4"></fieldset>
+    <fieldset class="fieldset"><label class="label"><input name="active" type="checkbox" class="checkbox" checked> Active</label></fieldset>
+    <div class="flex gap-2" data-can-form-actions><a href="#" class="btn btn-ghost">Cancel</a><button type="submit" class="btn btn-primary">Save</button></div>
+  </form>
+</div></dialog>
+<dialog class="modal" id="edit-table-3" aria-labelledby="edit-table-3-title" data-can-panel="modal"><div class="modal-box">
+  <header class="can-panel-heading"><h3 id="edit-table-3-title" class="text-lg font-bold">Edit Dining table 3</h3><a href="#" class="btn btn-sm btn-circle" aria-label="Close">✕</a></header>
+  <form class="can-form" method="POST" action="#">
+    <fieldset class="fieldset"><label class="label" for="t3-name">Name</label><input id="t3-name" name="name" class="input w-full" value="3"></fieldset>
+    <fieldset class="fieldset"><label class="label" for="t3-zone">Table zone</label><input id="t3-zone" name="zone" class="input w-full" value="Patio"></fieldset>
+    <fieldset class="fieldset"><label class="label" for="t3-seats">Seats</label><input id="t3-seats" name="seats" type="number" min="1" class="input w-full" value="2"></fieldset>
+    <fieldset class="fieldset"><label class="label"><input name="active" type="checkbox" class="checkbox"> Active</label></fieldset>
+    <div class="flex gap-2" data-can-form-actions><a href="#" class="btn btn-ghost">Cancel</a><button type="submit" class="btn btn-primary">Save</button></div>
+  </form>
+</div></dialog>
+
+<!-- 177: Edit Booking (crud fields name, contact, party, notes, priority) -->
+<dialog class="modal" id="edit-booking" aria-labelledby="edit-booking-title" data-can-panel="modal"><div class="modal-box">
+  <header class="can-panel-heading"><h3 id="edit-booking-title" class="text-lg font-bold">Edit Booking</h3><a href="#" class="btn btn-sm btn-circle" aria-label="Close">✕</a></header>
+  <form class="can-form" method="POST" action="#">
+    <fieldset class="fieldset"><label class="label" for="eb-name">Name</label><input id="eb-name" name="name" class="input w-full" value="Noor"></fieldset>
+    <fieldset class="fieldset"><label class="label" for="eb-contact">Guest contact</label><input id="eb-contact" name="contact" class="input w-full" value="0418 333 444"></fieldset>
+    <fieldset class="fieldset"><label class="label" for="eb-party">Party size</label><input id="eb-party" name="party" type="number" min="1" class="input w-full" value="2"></fieldset>
+    <fieldset class="fieldset"><label class="label" for="eb-notes">Notes</label><textarea id="eb-notes" name="notes" class="textarea w-full">Window seat if possible</textarea></fieldset>
+    <fieldset class="fieldset"><label class="label" for="eb-priority">Queue priority</label><input id="eb-priority" name="priority" type="number" class="input w-full" value="0"></fieldset>
+    <div class="flex gap-2" data-can-form-actions><a href="#" class="btn btn-ghost">Cancel</a><button type="submit" class="btn btn-primary">Save</button></div>
+  </form>
+</div></dialog>
+
+<!-- 178-186: Reserve dining table. Moving a confirmed reservation needs a reason (line 69). -->
+<dialog class="modal" id="reserve-table" aria-labelledby="reserve-table-title" data-can-panel="modal"><div class="modal-box">
+  <header class="can-panel-heading"><h3 id="reserve-table-title" class="text-lg font-bold">Reserve dining table</h3><a href="#" class="btn btn-sm btn-circle" aria-label="Close">✕</a></header>
+  <form class="can-form" method="POST" action="#">
+    <fieldset class="fieldset">
+      <legend class="fieldset-legend">Reservation interval</legend>
+      <label class="label" for="rs-table">Dining table</label>
+      <select id="rs-table" name="table" class="select w-full"><option selected>1 · Main · 4 seats</option><option>2 · Main · 4 seats</option></select>
+      <label class="label" for="rs-from">From</label><input id="rs-from" name="from" type="datetime-local" class="input w-full" value="2026-11-08T14:45">
+      <label class="label" for="rs-until">Until</label><input id="rs-until" name="until" type="datetime-local" class="input w-full" value="2026-11-08T15:15">
+      <label class="label" for="rs-reason">Reason</label><textarea id="rs-reason" name="reason" class="textarea w-full" aria-describedby="rs-reason-hint"></textarea>
+      <p id="rs-reason-hint">Required when moving a confirmed reservation.</p>
+    </fieldset>
+    <div class="flex gap-2" data-can-form-actions><a href="#" class="btn btn-ghost">Cancel</a><button type="submit" class="btn btn-primary">Reserve dining table</button></div>
+  </form>
+</div></dialog>
+
+<!-- 187-193: Record seating -->
+<dialog class="modal" id="record-seating" aria-labelledby="record-seating-title" data-can-panel="modal"><div class="modal-box">
+  <header class="can-panel-heading"><h3 id="record-seating-title" class="text-lg font-bold">Record seating</h3><a href="#" class="btn btn-sm btn-circle" aria-label="Close">✕</a></header>
+  <form class="can-form" method="POST" action="#">
+    <fieldset class="fieldset">
+      <legend class="fieldset-legend">Seating</legend>
+      <label class="label" for="st-table">Dining table</label>
+      <select id="st-table" name="table" class="select w-full"><option selected>1 · Main · 4 seats</option></select>
+      <label class="label" for="st-until">Estimated seating end</label><input id="st-until" name="estimated_until" type="datetime-local" class="input w-full">
+    </fieldset>
+    <div class="flex gap-2" data-can-form-actions><a href="#" class="btn btn-ghost">Cancel</a><button type="submit" class="btn btn-primary">Record seating</button></div>
+  </form>
+</div></dialog>
+
+<!-- 194-198 / 212: Clear dining table for Jules -->
+<dialog class="modal" id="clear-table-jules" aria-labelledby="clear-table-jules-title" data-can-panel="modal"><div class="modal-box">
+  <header class="can-panel-heading"><h3 id="clear-table-jules-title" class="text-lg font-bold">Clear dining table</h3><a href="#" class="btn btn-sm btn-circle" aria-label="Close">✕</a></header>
+  <p>Jules · party of 2 · Table 1 · seated 13:15</p>
+  <form class="can-form" method="POST" action="#">
+    <fieldset class="fieldset"><label class="label" for="cl-reason">Reason</label><textarea id="cl-reason" name="reason" class="textarea w-full" aria-required="true"></textarea></fieldset>
+    <div class="flex gap-2" data-can-form-actions><a href="#" class="btn btn-ghost">Cancel</a><button type="submit" class="btn btn-primary">Clear dining table</button></div>
+  </form>
+</div></dialog>
+
+<!-- 199-205: Cancel booking (missed = no-show) -->
+<dialog class="modal" id="cancel-booking" aria-labelledby="cancel-booking-title" data-can-panel="modal"><div class="modal-box">
+  <header class="can-panel-heading"><h3 id="cancel-booking-title" class="text-lg font-bold">Cancel booking</h3><a href="#" class="btn btn-sm btn-circle" aria-label="Close">✕</a></header>
+  <form class="can-form" method="POST" action="#">
+    <fieldset class="fieldset">
+      <legend class="fieldset-legend">Cancellation</legend>
+      <label class="label"><input name="missed" type="checkbox" class="checkbox"> No-show</label>
+      <label class="label" for="cn-reason">Reason</label><textarea id="cn-reason" name="reason" class="textarea w-full" aria-required="true"></textarea>
+    </fieldset>
+    <div class="flex gap-2" data-can-form-actions><a href="#" class="btn btn-ghost">Keep booking</a><button type="submit" class="btn btn-primary">Cancel booking</button></div>
+  </form>
+</div></dialog>
+</body>
+</html>

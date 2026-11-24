@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<!--
+Draft HTML: CanRent /workspace/arrivals (Workspace arrivals), populated state.
+  Source: ../CanRent.can lines 1861-1912. Requirements: ../CanRent.md, "Pages and Interactions".
+  Scene: Mon 9 Nov 2026, 10:20 at Main. Northwind Studio has overrun the Board room; Example company's
+  Desk pool booking (paid, 10:30) is selected and ready to check in.
+  Shell: ../../../shared/html/shell.html. Rules: ../../../shared/html/README.md.
+-->
+<html lang="en" dir="ltr" data-theme="can-light-blue">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../../packages/ui/dist/browser/can-style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Resolve physical arrivals, departures and late-payment exceptions.">
+<title>Workspace arrivals — CanRent</title>
+</head>
+<body class="density-comfortable">
+<div class="drawer lg:drawer-open">
+  <input id="can-drawer" type="checkbox" class="drawer-toggle">
+  <div class="drawer-content">
+    <div class="navbar lg:hidden">
+      <label for="can-drawer" class="btn btn-square btn-ghost">
+        <span class="sr-only">Open menu</span>
+        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+      </label>
+    </div>
+
+    <main id="can-main">
+      <header class="can-page-heading">
+        <h1 class="text-3xl font-bold">Workspace arrivals</h1>
+        <p>Resolve physical arrivals, departures and late-payment exceptions.</p>
+      </header>
+      <!-- 1864: breadcrumbs -->
+      <nav aria-label="Breadcrumb"><div class="breadcrumbs"><ul>
+        <li><a href="workspace.html">CanRent</a></li>
+        <li><span aria-current="page">Workspace arrivals</span></li>
+      </ul></div></nav>
+      <!-- 1865: card "Physical arrivals and departures" -->
+      <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+        <h2 class="card-title">Physical arrivals and departures</h2>
+          <!-- 1866: filter=status -->
+          <form class="filter" action="#" method="get" aria-label="Filter by Status">
+            <input class="btn filter-reset" type="radio" name="status" aria-label="All statuses" checked>
+            <input class="btn" type="radio" name="status" aria-label="Held">
+            <input class="btn" type="radio" name="status" aria-label="Pending">
+            <input class="btn" type="radio" name="status" aria-label="Confirmed">
+            <input class="btn" type="radio" name="status" aria-label="Occupied">
+            <input class="btn" type="radio" name="status" aria-label="Completed">
+            <input class="btn" type="radio" name="status" aria-label="No-show">
+          </form>
+          <!-- 1866: table Booking columns=customer,from,until,status,checked_in,checked_out,overdue display=split.
+               ideal: reception can't tell which space a booking is for, because the columns omit the resource
+               (Booking's parent). Proposed .can change: add parent to columns, captioned "Resource".
+               ideal: the table has no where clause, so it lists every booking reception can read, past and future.
+               Proposed: where=local_date(row.from,row.parent.timezone)==today (or a date filter). Rows below are today's. -->
+          <div class="can-table-scroll"><table class="table">
+            <thead><tr><th>Customer</th><th>Resource</th><th>From</th><th>Until</th><th>Status</th><th>Actual arrival</th><th>Actual departure</th><th>Overdue occupancy</th></tr></thead>
+            <tbody>
+              <tr><td><a href="#">Northwind Studio</a></td><td>Board room</td><td><time datetime="2026-11-09T08:00">08:00</time></td><td><time datetime="2026-11-09T10:00">10:00</time></td><td><span class="badge badge-info">Occupied</span></td><td><time datetime="2026-11-09T07:58">07:58</time></td><td>—</td><td><span class="badge badge-warning">Yes</span></td></tr>
+              <tr><td><a href="#">Example company</a></td><td>Room</td><td><time datetime="2026-11-09T09:00">09:00</time></td><td><time datetime="2026-11-09T11:00">11:00</time></td><td><span class="badge badge-info">Occupied</span></td><td><time datetime="2026-11-09T08:56">08:56</time></td><td>—</td><td>No</td></tr>
+              <tr aria-current="true"><td><a href="#booking-details">Example company</a></td><td>Desk pool</td><td><time datetime="2026-11-09T10:30">10:30</time></td><td><time datetime="2026-11-09T17:00">17:00</time></td><td><span class="badge badge-success">Confirmed</span></td><td>—</td><td>—</td><td>No</td></tr>
+              <tr><td><a href="#">Harbour Legal</a></td><td>Studio office</td><td><time datetime="2026-11-09T11:00">11:00</time></td><td><time datetime="2026-11-09T13:00">13:00</time></td><td><span class="badge badge-neutral">Held</span></td><td>—</td><td>—</td><td>No</td></tr>
+              <tr><td><a href="#">Example company</a></td><td>Room</td><td><time datetime="2026-11-09T07:00">07:00</time></td><td><time datetime="2026-11-09T08:00">08:00</time></td><td><span class="badge badge-success">Confirmed</span></td><td>—</td><td>—</td><td>No</td></tr>
+            </tbody>
+          </table></div>
+          <nav aria-label="Booking pages"><div class="join">
+            <span class="join-item btn btn-disabled">Previous</span>
+            <span class="join-item btn btn-active" aria-current="page">1</span>
+            <span class="join-item btn btn-disabled">Next</span>
+          </div></nav>
+
+          <!-- Selected booking (the split panel's content, stacked under the table). -->
+          <section id="booking-details" class="card bg-base-100" data-can-card aria-labelledby="booking-details-title"><div class="card-body">
+            <h3 id="booking-details-title" class="card-title">Example company · Desk pool</h3>
+            <p>Today 10:30–17:00 · 1 desk · booked by Jordan Smith</p>
+            <!-- ideal: the panel has no payment or allowance badges, so reception can't see why check-in isn't
+                 offered. Proposed .can change: add badge row.payment and badge row.allowance under line 1866. -->
+            <p><span class="badge badge-success">Confirmed</span> <span class="badge badge-success">Paid</span> <span class="badge badge-ghost">Not required</span></p>
+            <div class="can-primary-actions"><!-- 1867: primary "Check in" (confirmed, paid, allowance not required) --><form method="POST" action="#"><button type="submit" class="btn">Check in</button></form></div>
+            <!-- 1887-1893: dropdown "More actions"; "Record no-show" needs the booking to have ended unvisited; absent here.
+                 -->
+            <div class="dropdown">
+              <div tabindex="0" role="button" aria-haspopup="true" class="btn">More actions</div>
+              <div tabindex="0" class="dropdown-content bg-base-100 rounded-box w-64 p-2 shadow">
+                <a class="btn" href="#booking-cancel-arrival">Cancel booking</a>
+                <a class="btn" href="#desk-assign">Assign pool desk</a>
+              </div>
+            </div>
+            <details class="collapse collapse-arrow bg-base-200">
+              <summary class="collapse-title">Booking history</summary>
+              <div class="collapse-content">
+                <ul class="timeline timeline-vertical timeline-compact">
+                  <li><div class="timeline-middle">•</div><div class="timeline-end">Fri 6 Nov, 11:40 · Example company · Payment received, booking confirmed</div></li>
+                  <li><hr><div class="timeline-middle">•</div><div class="timeline-end">Fri 6 Nov, 11:32 · Jordan Smith · Held Desk pool, today 10:30–17:00</div></li>
+                </ul>
+              </div>
+            </details>
+          </div></section>
+          <!-- Absent for this confirmed booking: Check out (not checked in), Request payment and allowance,
+               Confirm free booking and Confirm on account (all need a held booking). -->
+      </div></section>
+    </main>
+  </div>
+
+  <div class="drawer-side">
+    <label for="can-drawer" class="drawer-overlay" aria-label="Close menu"></label>
+    <aside class="can-sidebar w-64 min-h-full bg-base-200 flex flex-col">
+      <div class="can-brand px-4 py-3 text-lg font-bold">CanRent</div>
+      <nav class="flex-1 overflow-y-auto" aria-label="Pages">
+        <!-- Sidebar order from CanRent.md "Pages and Interactions"; pages without a draft link to #. -->
+        <ul class="menu">
+          <li><a href="workspace.html">Available workspace</a></li>
+          <li><a href="my-bookings.html">My bookings</a></li>
+          <li><a href="arrivals.html" class="menu-active" aria-current="page">Workspace arrivals</a></li>
+          <li><a href="#">Local occupancy</a></li>
+          <li><a href="reservations.html">Reservations</a></li>
+          <li><a href="#">Workspace catalog</a></li>
+          <li><a href="#">Resource catalog</a></li>
+          <li><a href="#">Booking finance exceptions</a></li>
+          <li><a href="#">Historical booking evidence</a></li>
+        </ul>
+      </nav>
+      <div class="can-account dropdown dropdown-top p-4">
+        <button type="button" class="can-account-toggle btn btn-ghost btn-block" title="Jordan Smith" aria-label="Jordan Smith — Settings">
+          <span class="can-account-avatar badge badge-neutral" aria-hidden="true">J</span>
+          <span class="can-account-label">Jordan Smith · Main</span>
+          <svg class="can-account-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3h6l1 3 3 1 2 5-2 5-3 1-1 3H9l-1-3-3-1-2-5 2-5 3-1 1-3Z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+        <ul tabindex="0" class="dropdown-content menu bg-base-100 rounded-box w-64 p-2 shadow">
+          <li><label for="can-settings">Settings</label></li>
+          <li><form method="POST" action="#"><button type="submit">Sign out</button></form></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- Settings, with CanRent's personal preferences (lines 1463, 1921: location; line 12: arrival instructions). -->
+<input id="can-settings" type="checkbox" class="modal-toggle">
+<div class="modal">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="can-settings-title">
+    <label for="can-settings" class="btn btn-sm btn-circle absolute right-2 top-2" aria-label="Close">✕</label>
+    <h2 id="can-settings-title" class="text-xl font-bold">Settings</h2>
+    <section class="can-settings-sidebar">
+      <ul class="menu">
+        <li><button type="button">Account</button></li>
+        <li><button type="button">Language</button></li>
+        <li><button type="button">Appearance</button></li>
+        <li><button type="button" aria-current="true">Workspace</button></li>
+      </ul>
+    </section>
+    <section class="can-settings-panel" role="region" aria-label="Workspace">
+      <form class="can-form" method="POST" action="#">
+        <fieldset class="fieldset"><label class="label" for="pref-location">Location</label>
+          <select id="pref-location" name="location" class="select w-full"><option value="">All locations</option><option selected>Main</option></select></fieldset>
+        <fieldset class="fieldset"><label class="label"><input type="checkbox" class="toggle" name="arrival_open"> Show arrival instructions</label></fieldset>
+        <div class="flex gap-2">
+          <button type="submit" class="btn btn-primary" data-can-standard-submit>Save</button>
+          <button type="submit" class="btn btn-ghost" name="_reset" value="1">Reset to defaults</button>
+        </div>
+      </form>
+    </section>
+  </div>
+</div>
+
+<!-- 1899-1903: Cancel booking -->
+<dialog class="modal" id="booking-cancel-arrival" aria-labelledby="booking-cancel-arrival-title" data-can-panel="modal"><div class="modal-box">
+  <header class="can-panel-heading"><h3 id="booking-cancel-arrival-title" class="text-lg font-bold">Cancel booking</h3><a href="#" class="btn btn-sm btn-circle" aria-label="Close">✕</a></header>
+  <p>Example company · Desk pool · today 10:30–17:00. Any refund follows the frozen terms.</p>
+  <form class="can-form" method="POST" action="#">
+    <fieldset class="fieldset"><label class="label" for="ca-reason">Reason</label><textarea id="ca-reason" name="ca-reason" class="textarea w-full" aria-required="true"></textarea></fieldset>
+    <div class="flex gap-2" data-can-form-actions><a href="#" class="btn btn-ghost">Keep booking</a><button type="submit" class="btn btn-primary">Cancel booking</button></div>
+  </form>
+</div></dialog>
+<!-- 1904-1910: Assign pool desk (a placed desk select plus interval inputs) -->
+<dialog class="modal" id="desk-assign" aria-labelledby="desk-assign-title" data-can-panel="modal"><div class="modal-box">
+  <header class="can-panel-heading"><h3 id="desk-assign-title" class="text-lg font-bold">Assign pool desk</h3><a href="#" class="btn btn-sm btn-circle" aria-label="Close">✕</a></header>
+  <form class="can-form" method="POST" action="#">
+    <fieldset class="fieldset"><label class="label" for="da-desk">Desk</label><select id="da-desk" name="da-desk" class="select w-full" aria-required="true" aria-describedby="da-desk-hint"><option>D1</option><option selected>D2</option><option>D3</option><option>D5</option></select><p id="da-desk-hint" class="label">Active desks in Desk pool. D4 is blocked for repair; D6 is inactive.</p></fieldset>
+    <fieldset class="fieldset"><label class="label" for="da-from">From</label><input id="da-from" name="da-from" type="datetime-local" class="input w-full" value="2026-11-09T10:30" aria-required="true"><span>Europe/Brussels</span></fieldset>
+    <fieldset class="fieldset"><label class="label" for="da-until">Until</label><input id="da-until" name="da-until" type="datetime-local" class="input w-full" value="2026-11-09T17:00" aria-required="true"><span>Europe/Brussels</span></fieldset>
+    <div class="flex gap-2" data-can-form-actions><a href="#" class="btn btn-ghost">Cancel</a><button type="submit" class="btn btn-primary">Assign pool desk</button></div>
+  </form>
+</div></dialog>
+</body>
+</html>

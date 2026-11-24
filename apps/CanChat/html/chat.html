@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<!--
+  Draft HTML: CanChat /chat, populated state.
+  Source: ../CanChat.can lines 189-291 (Then). Requirements: ../CanChat.md.
+  Shell: ../../../shared/html/shell.html. Rules: ../../../shared/html/README.md.
+  Scene: Sun 8 Nov 2026, 10:26. Jordan has three conversations; "Launch ideas"
+  and its "Original" branch are open. The first reply (run 1) succeeded with
+  100 of 10,240 reserved tokens used. The second (run 2) is still running with a
+  partial response, so sending is blocked and its tokens stay held.
+  Page polls every second (poll=1s); reconnecting never resubmits.
+-->
+<html lang="en" dir="ltr" data-theme="can-light-blue">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../../packages/ui/dist/browser/can-style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Read current authorized snapshots; reconnecting never resubmits a message.">
+<title>Conversations — CanChat</title>
+</head>
+<body class="density-comfortable">
+<div class="drawer lg:drawer-open">
+  <input id="can-drawer" type="checkbox" class="drawer-toggle">
+  <div class="drawer-content">
+    <div class="navbar lg:hidden">
+      <label for="can-drawer" class="btn btn-square btn-ghost">
+        <span class="sr-only">Open menu</span>
+        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+      </label>
+    </div>
+
+    <main id="can-main">
+      <!-- 192: page /chat title="Conversations" poll=1s; description from line 191 -->
+      <header class="can-page-heading">
+        <div class="can-page-heading-row">
+          <h1 class="text-3xl font-bold">Conversations</h1>
+          <!-- 195-197: primary "New conversation" action=open (input title, select profile) -->
+          <div class="can-heading-actions">
+            <div class="can-primary-actions"><a class="btn" href="#new-conversation">New conversation</a></div>
+          </div>
+        </div>
+        <p>Read current authorized snapshots; reconnecting never resubmits a message.</p>
+      </header>
+
+      <!-- 194: breadcrumbs -->
+      <nav aria-label="Breadcrumb"><div class="breadcrumbs"><ul>
+        <li><a href="#">CanChat</a></li>
+        <li><span aria-current="page">Conversations</span></li>
+      </ul></div></nav>
+
+      <!-- 198: list Conversation where conversation.active order=-updated -->
+      <ul class="list" aria-label="Conversations">
+        <!-- 200: title row.title / 201: details "Open conversation" display=drawer -->
+        <li class="list-row" data-can-row-actions aria-current="true">
+          <div class="can-row-content"><h2 class="text-lg font-bold">Launch ideas</h2></div>
+          <div class="can-row-actions"><a class="btn drawer-button" href="#conversation-launch">Open conversation</a></div>
+        </li>
+        <li class="list-row" data-can-row-actions>
+          <div class="can-row-content"><h2 class="text-lg font-bold">Q4 supplier summary</h2></div>
+          <div class="can-row-actions"><a class="btn drawer-button" href="#">Open conversation</a></div>
+        </li>
+        <li class="list-row" data-can-row-actions>
+          <div class="can-row-content"><h2 class="text-lg font-bold">Onboarding FAQ draft</h2></div>
+          <div class="can-row-actions"><a class="btn drawer-button" href="#">Open conversation</a></div>
+        </li>
+      </ul>
+      <!-- 199: pagination -->
+      <nav aria-label="Conversation pages"><div class="join">
+        <span class="join-item btn btn-disabled">Previous</span>
+        <span class="join-item btn btn-active" aria-current="page">1</span>
+        <span class="join-item btn btn-disabled">Next</span>
+      </div></nav>
+
+      <!-- 201: details "Open conversation" display=drawer.
+           ideal: the runtime renders display=drawer as an overlay panel up to 40rem wide
+           (packages/ui/src/groups.ts detailsDrawer), and here a branch drawer (206) opens inside the
+           conversation drawer, so the transcript, which the page's own style prompt (line 190) puts
+           first, sits two overlays deep. Ideal: the opened conversation and branch stack under the
+           list at full width, as below. -->
+      <section id="conversation-launch" class="card bg-base-100 shadow" data-can-card aria-labelledby="conversation-launch-title"><div class="card-body">
+        <header class="can-panel-heading">
+          <h2 id="conversation-launch-title" class="card-title">Launch ideas</h2>
+          <!-- 202: secondary "Revoke conversation" action=revoke -->
+          <div class="can-action-menu" data-can-action-menu>
+            <button type="button" class="btn btn-ghost can-action-menu-trigger" popovertarget="conversation-more" aria-label="More actions"><span aria-hidden="true">⋯</span></button>
+            <div id="conversation-more" popover class="can-action-menu-popover" data-can-action-menu-popover>
+              <ul class="menu" aria-label="More actions"><li><a class="btn" href="#revoke-conversation">Revoke conversation</a></li></ul>
+            </div>
+          </div>
+          <a class="btn" href="#">Close details</a>
+        </header>
+
+        <!-- 203: list row.Branch order=created -->
+        <ul class="list" aria-label="Branches">
+          <!-- 205: title row.title / 206: details "Open branch" display=drawer -->
+          <li class="list-row" data-can-row-actions aria-current="true">
+            <div class="can-row-content"><h3 class="text-lg font-bold">Original</h3></div>
+            <div class="can-row-actions"><a class="btn drawer-button" href="#branch-original">Open branch</a></div>
+          </li>
+          <li class="list-row" data-can-row-actions>
+            <div class="can-row-content"><h3 class="text-lg font-bold">Shorter themes</h3></div>
+            <div class="can-row-actions"><a class="btn drawer-button" href="#">Open branch</a></div>
+          </li>
+        </ul>
+        <!-- 204: pagination -->
+        <nav aria-label="Branch pages"><div class="join">
+          <span class="join-item btn btn-disabled">Previous</span>
+          <span class="join-item btn btn-active" aria-current="page">1</span>
+          <span class="join-item btn btn-disabled">Next</span>
+        </div></nav>
+
+        <!-- 206: the opened branch, stacked (see ideal note above) -->
+        <section id="branch-original" class="card bg-base-100" data-can-card aria-labelledby="branch-original-title"><div class="card-body">
+          <header class="can-panel-heading">
+            <h3 id="branch-original-title" class="card-title">Original</h3>
+            <a class="btn" href="#">Close details</a>
+          </header>
+
+          <!-- 207-208: divider "Earlier messages" / list row.prefix (empty on an original branch) -->
+          <div class="divider">Earlier messages</div>
+          <p>No earlier messages</p>
+
+          <!-- 216-217: divider "Messages" / list row.Turn order=position -->
+          <div class="divider">Messages</div>
+          <!-- ideal: the .can gives chat_bubble no side, so every bubble renders chat-start
+               (packages/ui/src/overlays.ts chatBubble defaults side to "start"). Ideal: your turns
+               on the end side, assistant turns on the start side. Proposed .can: chat_bubble side=... from row.role. -->
+          <!-- ideal: list + chat_bubble renders each turn in a daisyUI .list-row, a column grid: "You"
+               bubbles can't sit at the end and a turn's action lands beside the bubble. Ideal: the
+               transcript stacks, each turn's action under its bubble. -->
+          <div class="flex flex-col gap-4" role="list" aria-label="Messages">
+            <div role="listitem">
+              <!-- 219-224: chat_bubble with header text row.role, content row.content, text row.attachments -->
+              <div class="chat chat-end">
+                <div class="chat-header">You</div>
+                <div class="chat-bubble chat-bubble-primary">Suggest a launch theme</div>
+                <!-- 225-226: primary "Try another branch" action=regenerate (input title).
+                     Allowed: a user turn whose run has finished. Opens a dialog for its title field. -->
+                <div class="chat-footer"><a class="btn btn-sm" href="#regenerate-1">Try another branch</a></div>
+              </div>
+            </div>
+            <div role="listitem">
+              <div class="chat chat-start">
+                <div class="chat-header">Assistant</div>
+                <div class="chat-bubble">Use a quiet garden theme: soft greens, morning light and the line “Grow with us.”</div>
+              </div>
+              <!-- regenerate needs role user (line 110): no action on assistant turns. -->
+            </div>
+            <div role="listitem">
+              <div class="chat chat-end">
+                <div class="chat-header">You</div>
+                <div class="chat-bubble chat-bubble-primary">Give me three details for the stand.<br>
+                  <!-- 224: text row.attachments -->
+                  <a class="link" href="#">stand-floorplan.txt</a></div>
+              </div>
+              <!-- run 2 is unfinished, so regenerate is not allowed yet (line 110). -->
+            </div>
+          </div>
+          <!-- 218: pagination -->
+          <nav aria-label="Message pages"><div class="join">
+            <span class="join-item btn btn-disabled">Previous</span>
+            <span class="join-item btn btn-active" aria-current="page">1</span>
+            <span class="join-item btn btn-disabled">Next</span>
+          </div></nav>
+
+          <!-- 227-228: divider "Reply generations" / list row.Run order=created -->
+          <div class="divider">Reply generations</div>
+          <ul class="list" aria-label="Reply generations">
+
+            <!-- Run 1: succeeded -->
+            <li class="list-row">
+              <!-- 230: card "Reply status" -->
+              <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+                <h4 class="card-title">Reply status · 10:25</h4>
+                <!-- 231, 239, 247: status row.delivery_state / stop_delivery / reconcile_delivery.
+                     ideal: the runtime shows the dot and the value, and would show a caption before it, but the
+                     compiler passes none, so three statuses read "Succeeded / Not requested / Not requested".
+                     Ideal: the compiler passes each field's label as the caption, as shown. -->
+                <p class="can-card-meta">
+                  <span class="can-status"><span class="status status-success" aria-hidden="true"></span><span>Request delivery: Succeeded</span></span>
+                  <span class="can-status"><span class="status status-neutral" aria-hidden="true"></span><span>Stop request: Not requested</span></span>
+                  <span class="can-status"><span class="status status-neutral" aria-hidden="true"></span><span>Recovery request: Not requested</span></span>
+                </p>
+                <!-- 268: badge row.state -->
+                <p><span class="badge badge-success">Succeeded</span></p>
+                <!-- 269: text row.stop_requested,row.detail,row.reserved,row.used -->
+                <p class="can-card-meta"><strong>Stop requested</strong> No <span aria-hidden="true">·</span> <strong>Detail</strong> — <span aria-hidden="true">·</span> <strong>Reserved</strong> 10,240 <span aria-hidden="true">·</span> <strong>Used</strong> 100</p>
+                <!-- 271: progress row.used max=row.reserved -->
+                <label class="label" for="run1-usage">Tokens used 100 of 10,240</label>
+                <progress id="run1-usage" class="progress progress-primary" value="100" max="10240">1%</progress>
+                <!-- 282: content row.partial.
+                     ideal: for a succeeded run this repeats the assistant message above word for word.
+                     Show the partial text only while a run is unfinished or ended without success. -->
+              </div></section>
+            </li>
+
+            <!-- Run 2: running, partial response, usage unknown -->
+            <li class="list-row">
+              <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+                <div class="can-card-heading">
+                  <h4 class="card-title">Reply status · 10:26</h4>
+                  <!-- 283-285: secondary actions. Allowed now: Stop reply (unfinished, no pending stop)
+                       and Check outcome (unfinished). Release unsent request needs a skipped request. -->
+                  <div class="can-heading-actions">
+                    <div class="can-action-menu" data-can-action-menu>
+                      <button type="button" class="btn btn-ghost can-action-menu-trigger" popovertarget="run2-more" aria-label="More actions"><span aria-hidden="true">⋯</span></button>
+                      <div id="run2-more" popover class="can-action-menu-popover" data-can-action-menu-popover>
+                        <ul class="menu" aria-label="More actions">
+                          <li><form method="POST" action="#"><button type="submit" class="btn">Stop reply</button></form></li>
+                          <li><form method="POST" action="#"><button type="submit" class="btn">Check outcome</button></form></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <p class="can-card-meta">
+                  <span class="can-status"><span class="status status-success" aria-hidden="true"></span><span>Request delivery: Succeeded</span></span>
+                  <span class="can-status"><span class="status status-neutral" aria-hidden="true"></span><span>Stop request: Not requested</span></span>
+                  <span class="can-status"><span class="status status-neutral" aria-hidden="true"></span><span>Recovery request: Not requested</span></span>
+                </p>
+                <p><span class="badge badge-info">Running</span>
+                  <!-- 272: loading row.unfinished -->
+                  <span class="loading loading-dots" role="status" aria-label="Reply still generating"></span></p>
+                <p class="can-card-meta"><strong>Stop requested</strong> No <span aria-hidden="true">·</span> <strong>Detail</strong> — <span aria-hidden="true">·</span> <strong>Reserved</strong> 10,240 <span aria-hidden="true">·</span> <strong>Used</strong> Unavailable</p>
+                <!-- 270-271: null usage uses the catalog's unavailable presentation -->
+                <p>Token usage unavailable until the provider reports it.</p>
+                <!-- 276-278: alert tone=warning when partial non-success text exists -->
+                <div role="alert" class="alert alert-warning"><span>Partial response</span></div>
+                <!-- 282: content row.partial -->
+                <div class="chat chat-start">
+                  <div class="chat-bubble">Start with a calm entrance: a low hedge of potted herbs, a bench…</div>
+                </div>
+              </div></section>
+            </li>
+          </ul>
+          <!-- 229: pagination -->
+          <nav aria-label="Reply generation pages"><div class="join">
+            <span class="join-item btn btn-disabled">Previous</span>
+            <span class="join-item btn btn-active" aria-current="page">1</span>
+            <span class="join-item btn btn-disabled">Next</span>
+          </div></nav>
+
+          <!-- 286-289: tooltip "Send message and reserve tokens" around form ask display=inline (textarea prompt; attachments generated).
+               The runtime wraps block content in a div tooltip that names the group; the tip shows on hover
+               or when a control inside has focus.
+               ideal: the tip still hides the token cost until then. Ideal: the same fact as a visible hint
+               under the button (#ask-hint).
+               ideal: run 2 is unfinished, so ask would be refused (line 74). Ideal: keep the draft
+               editable, disable Send and say why, instead of letting the member submit into an error. -->
+          <div class="tooltip" data-tip="Send message and reserve tokens" role="group" aria-label="Send message and reserve tokens">
+          <form class="can-form" method="POST" action="#" aria-label="Send message">
+            <fieldset class="fieldset"><label class="label" for="ask-prompt">Message</label>
+              <textarea id="ask-prompt" name="prompt" class="textarea w-full" aria-required="true" aria-describedby="ask-hint"></textarea></fieldset>
+            <fieldset class="fieldset"><label class="label" for="ask-attachments">Attachments</label>
+              <input id="ask-attachments" name="attachments" type="file" multiple class="file-input w-full" aria-describedby="ask-attachments-hint">
+              <p id="ask-attachments-hint">Up to 8 files.</p></fieldset>
+            <div class="flex gap-2"><button type="submit" class="btn btn-primary" data-can-standard-submit disabled>Send message</button></div>
+            <p id="ask-hint">Sending reserves 10,240 tokens. Wait for the current reply to finish or stop it first.</p>
+          </form>
+          </div>
+        </div></section>
+      </div></section>
+
+      <!-- 290: table Allowance columns=cap,spent,held,running,active (members see only their own row) -->
+      <h2 class="text-xl font-bold">Token allowance</h2>
+      <div class="can-table-scroll"><table class="table">
+        <thead><tr><th scope="col">Cap</th><th scope="col">Spent</th><th scope="col">Held</th><th scope="col">Running</th><th scope="col">Active</th></tr></thead>
+        <tbody><tr><td>50,000</td><td>100</td><td>10,240</td><td>1</td><td>Yes</td></tr></tbody>
+      </table></div>
+      <!-- 291: pagination -->
+      <nav aria-label="Allowance pages"><div class="join">
+        <span class="join-item btn btn-disabled">Previous</span>
+        <span class="join-item btn btn-active" aria-current="page">1</span>
+        <span class="join-item btn btn-disabled">Next</span>
+      </div></nav>
+    </main>
+  </div>
+
+  <div class="drawer-side">
+    <label for="can-drawer" class="drawer-overlay" aria-label="Close menu"></label>
+    <aside class="can-sidebar w-64 min-h-full bg-base-200 flex flex-col">
+      <div class="can-brand px-4 py-3 text-lg font-bold">CanChat</div>
+      <nav class="flex-1 overflow-y-auto" aria-label="Pages">
+        <ul class="menu">
+          <li><a href="chat.html" class="menu-active" aria-current="page">Conversations</a></li>
+          <li><a href="recovery.html">Unresolved usage</a></li>
+          <li><a href="admin.html">AI access and limits</a></li>
+        </ul>
+      </nav>
+      <div class="can-account dropdown dropdown-top p-4">
+        <button type="button" class="can-account-toggle btn btn-ghost btn-block" title="Jordan Smith" aria-label="Jordan Smith — Settings">
+          <span class="can-account-avatar badge badge-neutral" aria-hidden="true">J</span>
+          <span class="can-account-label">Jordan Smith · Riverside Workspace</span>
+          <svg class="can-account-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3h6l1 3 3 1 2 5-2 5-3 1-1 3H9l-1-3-3-1-2-5 2-5 3-1 1-3Z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+        <ul tabindex="0" class="dropdown-content menu bg-base-100 rounded-box w-64 p-2 shadow">
+          <li><label for="can-settings">Settings</label></li>
+          <li><form method="POST" action="#"><button type="submit">Sign out</button></form></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- Settings (shared shell; CanChat declares no personal preferences) -->
+<input id="can-settings" type="checkbox" class="modal-toggle">
+<div class="modal">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="can-settings-title">
+    <label for="can-settings" class="btn btn-sm btn-circle absolute right-2 top-2" aria-label="Close">✕</label>
+    <h2 id="can-settings-title" class="text-xl font-bold">Settings</h2>
+    <section class="can-settings-sidebar">
+      <ul class="menu">
+        <li><button type="button" aria-current="true">Account</button></li>
+        <li><button type="button">Language</button></li>
+        <li><button type="button">Appearance</button></li>
+      </ul>
+    </section>
+    <section class="can-settings-panel" role="region" aria-label="Account"><p>Jordan Smith · jordan@riverside.example</p></section>
+  </div>
+</div>
+
+<!-- ===== Dialogs (opened by href="#id"; closed by href="#") ===== -->
+
+<!-- 195-197: New conversation (open: title, profile; only active profiles) -->
+<dialog class="modal" id="new-conversation" aria-labelledby="new-conversation-title" data-can-panel="modal"><div class="modal-box">
+  <header class="can-panel-heading"><h3 id="new-conversation-title" class="text-lg font-bold">New conversation</h3><a href="#" class="btn btn-sm btn-circle" aria-label="Close">✕</a></header>
+  <form class="can-form" method="POST" action="#">
+    <fieldset class="fieldset"><label class="label" for="nc-title">Title</label><input id="nc-title" name="title" class="input w-full" maxlength="200" aria-required="true"></fieldset>
+    <fieldset class="fieldset"><label class="label" for="nc-profile">Model profile</label>
+      <select id="nc-profile" name="profile" class="select w-full" aria-required="true"><option selected>Company assistant</option><option>Long documents</option></select></fieldset>
+    <div class="flex gap-2" data-can-form-actions><a href="#" class="btn btn-ghost">Cancel</a><button type="submit" class="btn btn-primary">New conversation</button></div>
+  </form>
+</div></dialog>
+
+<!-- 225-226: Try another branch from "Suggest a launch theme" -->
+<dialog class="modal" id="regenerate-1" aria-labelledby="regenerate-1-title" data-can-panel="modal"><div class="modal-box">
+  <header class="can-panel-heading"><h3 id="regenerate-1-title" class="text-lg font-bold">Try another branch</h3><a href="#" class="btn btn-sm btn-circle" aria-label="Close">✕</a></header>
+  <p>Starts a new branch from “Suggest a launch theme” and sends it again, reserving 10,240 tokens. The original branch stays as it is.</p>
+  <form class="can-form" method="POST" action="#">
+    <fieldset class="fieldset"><label class="label" for="regen-1-title">Title</label><input id="regen-1-title" name="title" class="input w-full" maxlength="200" aria-required="true"></fieldset>
+    <div class="flex gap-2" data-can-form-actions><a href="#" class="btn btn-ghost">Cancel</a><button type="submit" class="btn btn-primary">Try another branch</button></div>
+  </form>
+</div></dialog>
+
+<!-- 202: Revoke conversation.
+     ideal: the .can submits revoke directly; it is irreversible (there is no un-revoke), so ideal asks first. -->
+<dialog class="modal" id="revoke-conversation" aria-labelledby="revoke-conversation-title" data-can-panel="modal"><div class="modal-box">
+  <header class="can-panel-heading"><h3 id="revoke-conversation-title" class="text-lg font-bold">Revoke conversation</h3><a href="#" class="btn btn-sm btn-circle" aria-label="Close">✕</a></header>
+  <p>“Launch ideas” and its messages and files stop being readable, and stop requests go to its 1 active reply. Replies already running may still finish; their token usage still settles and shows under Unresolved usage.</p>
+  <form method="POST" action="#">
+    <div class="flex gap-2" data-can-form-actions><a href="#" class="btn btn-ghost">Keep conversation</a><button type="submit" class="btn btn-primary">Revoke conversation</button></div>
+  </form>
+</div></dialog>
+
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<!--
+Draft HTML: CanRent /workspace (Available workspace), populated state.
+  Source: ../CanRent.can lines 1593-1638. Requirements: ../CanRent.md, "Pages and Interactions".
+  Scene: Mon 9 Nov 2026, 10:20 at location Main (Europe/Brussels). Jordan Smith books for Example company.
+  Room (fixture test_room, €10.00/hour) is selected; a Wed 11 Nov 09:00-11:00 check came back available.
+  Shell: ../../../shared/html/shell.html. Rules: ../../../shared/html/README.md.
+-->
+<html lang="en" dir="ltr" data-theme="can-light-blue">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../../packages/ui/dist/browser/can-style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Discover space and enter local-time intervals before creating a hold.">
+<title>Available workspace — CanRent</title>
+</head>
+<body class="density-comfortable">
+<div class="drawer lg:drawer-open">
+  <input id="can-drawer" type="checkbox" class="drawer-toggle">
+  <div class="drawer-content">
+    <div class="navbar lg:hidden">
+      <label for="can-drawer" class="btn btn-square btn-ghost">
+        <span class="sr-only">Open menu</span>
+        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+      </label>
+    </div>
+
+    <main id="can-main">
+      <header class="can-page-heading">
+        <h1 class="text-3xl font-bold">Available workspace</h1>
+        <p>Discover space and enter local-time intervals before creating a hold.</p>
+      </header>
+      <!-- 1595: breadcrumbs -->
+      <nav aria-label="Breadcrumb"><div class="breadcrumbs"><ul>
+        <li><a href="workspace.html">CanRent</a></li>
+        <li><span aria-current="page">Available workspace</span></li>
+      </ul></div></nav>
+      <!-- 1596: card "Discover workspace" -->
+      <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+        <h2 class="card-title">Discover workspace</h2>
+          <!-- 1597: accordion of two policy collapses (one open at a time) -->
+          <div class="join join-vertical w-full">
+            <div class="collapse collapse-arrow join-item">
+              <input type="radio" name="workspace-guide" checked />
+              <div class="collapse-title">Holds and confirmation</div>
+              <div class="collapse-content"><p>A hold expires at its shown expiry.</p><p>Confirmation needs payment and any allowance.</p></div>
+            </div>
+            <div class="collapse collapse-arrow join-item">
+              <input type="radio" name="workspace-guide" />
+              <div class="collapse-title">Cancellation and refunds</div>
+              <div class="collapse-content"><p>Cancellation stops future access.</p><p>Refunds follow the frozen terms.</p></div>
+            </div>
+          </div>
+          <!-- 1604: divider -->
+          <div class="divider"></div>
+          <!-- 1605: filter=location,kind,pooled defaults={location=preferences.location} search=name -->
+          <form method="get" action="#" role="search" class="can-search">
+            <label class="fieldset-label">Location<select name="location" class="select w-full"><option>All locations</option><option selected>Main</option></select></label>
+            <label class="fieldset-label">Resource type<select name="kind" class="select w-full"><option selected>Any type</option><option>Desk</option><option>Office</option><option>Meeting room</option><option>Event space</option></select></label>
+            <label class="fieldset-label">Shared capacity<select name="pooled" class="select w-full"><option selected>Any</option><option>Yes</option><option>No</option></select></label>
+            <label class="fieldset-label">Search<input type="search" name="q" class="input w-full"></label>
+            <button type="submit" class="btn">Search</button>
+          </form>
+          <!-- 1605: table Resource where active, display=split.
+               ideal: the .can lists 11 columns (location,name,kind,pooled,capacity,party_limit,hourly,daily,
+               price_unit,amenities,accessibility). Location repeats the filter and amenities/accessibility are
+               long text, so they move into the selected resource's policy details. Proposed .can change:
+               columns=name,kind,pooled,capacity,party_limit,hourly,daily,price_unit
+               and add row.location,row.amenities,row.accessibility to the text on line 1607. -->
+          <div class="can-table-scroll"><table class="table">
+            <thead><tr><th>Name</th><th>Resource type</th><th>Shared capacity</th><th>Capacity</th><th>Attendee limit</th><th>Hourly rate</th><th>Day rate</th><th>Price unit</th></tr></thead>
+            <tbody>
+              <tr aria-current="true"><td><a href="#resource-details">Room</a></td><td>Meeting room</td><td>No</td><td>1</td><td>1</td><td>€10.00</td><td>—</td><td>Hour</td></tr>
+              <tr><td><a href="#">Board room</a></td><td>Meeting room</td><td>No</td><td>1</td><td>10</td><td>€45.00</td><td>€300.00</td><td>Hour</td></tr>
+              <tr><td><a href="#">Desk pool</a></td><td>Desk</td><td>Yes</td><td>6</td><td>1</td><td>€4.00</td><td>€25.00</td><td>Day</td></tr>
+              <tr><td><a href="#">Studio office</a></td><td>Office</td><td>No</td><td>1</td><td>4</td><td>€18.00</td><td>€120.00</td><td>Day</td></tr>
+            </tbody>
+          </table></div>
+          <nav aria-label="Resource pages"><div class="join">
+            <span class="join-item btn btn-disabled">Previous</span>
+            <span class="join-item btn btn-active" aria-current="page">1</span>
+            <span class="join-item btn btn-disabled">Next</span>
+          </div></nav>
+
+          <!-- Selected resource (the split panel's content, stacked under the table as in the CanTable pilot). -->
+          <section id="resource-details" class="card bg-base-100" data-can-card aria-labelledby="resource-details-title"><div class="card-body">
+            <h3 id="resource-details-title" class="card-title">Room</h3>
+              <!-- 1606-1607: collapse policy_title -->
+              <details class="collapse collapse-arrow bg-base-200">
+                <summary class="collapse-title">Commercial policy and access</summary>
+                <div class="collapse-content">
+                  <p class="can-card-meta"><strong>Location</strong> Main, 1 Example Road <span aria-hidden="true">·</span> <strong>Timezone</strong> Europe/Brussels <span aria-hidden="true">·</span> <strong>Currency</strong> EUR</p>
+                  <p class="can-card-meta"><strong>Booking increment</strong> 30 minutes <span aria-hidden="true">·</span> <strong>Minimum duration</strong> 1 hour <span aria-hidden="true">·</span> <strong>Refund notice period</strong> 1 day</p>
+                  <p class="can-card-meta"><strong>Commercial terms</strong> Full balance before admission</p>
+                  <p class="can-card-meta"><strong>Amenities</strong> Screen, whiteboard <span aria-hidden="true">·</span> <strong>Accessibility</strong> Step-free</p>
+                </div>
+              </details>
+              <!-- 1608-1610: card "Check an hourly interval" (row.price_unit==hour) / form available -->
+              <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+                <h3 class="card-title">Check an hourly interval</h3>
+                <form class="can-form" method="POST" action="#" aria-label="Check workspace availability">
+                  <div class="grid gap-4 sm:grid-cols-2">
+                    <fieldset class="fieldset"><label class="label" for="av-from">From</label><input id="av-from" name="av-from" type="datetime-local" class="input w-full" value="2026-11-11T09:00" aria-required="true"><span>Europe/Brussels</span></fieldset>
+                    <fieldset class="fieldset"><label class="label" for="av-until">Until</label><input id="av-until" name="av-until" type="datetime-local" class="input w-full" value="2026-11-11T11:00" aria-required="true"><span>Europe/Brussels</span></fieldset>
+                    <fieldset class="fieldset"><label class="label" for="av-quantity">Quantity</label><input id="av-quantity" name="av-quantity" type="number" class="input w-full" value="1" min="1"></fieldset>
+                    <fieldset class="fieldset"><label class="label" for="av-attendees">Attendees</label><input id="av-attendees" name="av-attendees" type="number" class="input w-full" value="1" min="1"></fieldset>
+                  </div>
+                  <div class="flex gap-2"><button type="submit" class="btn btn-primary" data-can-standard-submit>Check workspace availability</button></div>
+                </form>
+                <!-- 1611-1615: the check's result -->
+                <p role="status"><strong>Availability</strong> <span class="badge badge-success">Available</span></p>
+                <div class="stats"><div class="stat"><div class="stat-title">Total</div><div class="stat-value">€20.00</div></div></div>
+                <p>Full balance before admission</p>
+                <p class="can-card-meta"><strong>Refund deadline</strong> <time datetime="2026-11-10T09:00">Tue 10 Nov 2026, 09:00</time></p>
+
+                <!-- 1616-1624: card "Hold this interval" (result.available) / form hold, interval fixed from the check -->
+                <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+                  <h3 class="card-title">Hold this interval</h3>
+                  <p>Room · Wed 11 Nov 2026, 09:00–11:00 (Europe/Brussels) · 1 place · 1 attendee</p>
+                  <form class="can-form" method="POST" action="#" aria-label="Hold workspace">
+                    <fieldset class="fieldset">
+                      <div class="grid gap-4 sm:grid-cols-2">
+                        <fieldset class="fieldset"><label class="label" for="hold-customer">Customer</label><select id="hold-customer" name="hold-customer" class="select w-full" aria-required="true"><option selected>Example company</option></select></fieldset>
+                        <fieldset class="fieldset"><label class="label" for="hold-email">Email</label><input id="hold-email" name="email" type="email" class="input w-full" value="jordan.smith@example.test" aria-required="true" aria-describedby="hold-email-outlet">
+                          <!-- 1624: validator email (outlet is always present) -->
+                          <div id="hold-email-outlet"></div></fieldset>
+                      </div>
+                      <fieldset class="fieldset"><label class="label"><input id="hold-allowance" name="hold-allowance" type="checkbox" class="checkbox"> Use membership allowance</label></fieldset>
+                    </fieldset>
+                    <div class="flex gap-2"><button type="submit" class="btn btn-primary" data-can-standard-submit>Hold workspace</button></div>
+                  </form>
+                </div></section>
+              </div></section>
+              <!-- 1625-1637: "Check local workspace days" needs row.price_unit==day; absent for Room. -->
+
+          </div></section>
+
+      </div></section>
+    </main>
+  </div>
+
+  <div class="drawer-side">
+    <label for="can-drawer" class="drawer-overlay" aria-label="Close menu"></label>
+    <aside class="can-sidebar w-64 min-h-full bg-base-200 flex flex-col">
+      <div class="can-brand px-4 py-3 text-lg font-bold">CanRent</div>
+      <nav class="flex-1 overflow-y-auto" aria-label="Pages">
+        <!-- Sidebar order from CanRent.md "Pages and Interactions"; pages without a draft link to #. -->
+        <ul class="menu">
+          <li><a href="workspace.html" class="menu-active" aria-current="page">Available workspace</a></li>
+          <li><a href="my-bookings.html">My bookings</a></li>
+          <li><a href="arrivals.html">Workspace arrivals</a></li>
+          <li><a href="#">Local occupancy</a></li>
+          <li><a href="reservations.html">Reservations</a></li>
+          <li><a href="#">Workspace catalog</a></li>
+          <li><a href="#">Resource catalog</a></li>
+          <li><a href="#">Booking finance exceptions</a></li>
+          <li><a href="#">Historical booking evidence</a></li>
+        </ul>
+      </nav>
+      <div class="can-account dropdown dropdown-top p-4">
+        <button type="button" class="can-account-toggle btn btn-ghost btn-block" title="Jordan Smith" aria-label="Jordan Smith — Settings">
+          <span class="can-account-avatar badge badge-neutral" aria-hidden="true">J</span>
+          <span class="can-account-label">Jordan Smith · Main</span>
+          <svg class="can-account-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3h6l1 3 3 1 2 5-2 5-3 1-1 3H9l-1-3-3-1-2-5 2-5 3-1 1-3Z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+        <ul tabindex="0" class="dropdown-content menu bg-base-100 rounded-box w-64 p-2 shadow">
+          <li><label for="can-settings">Settings</label></li>
+          <li><form method="POST" action="#"><button type="submit">Sign out</button></form></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- Settings, with CanRent's personal preferences (lines 1463, 1921: location; line 12: arrival instructions). -->
+<input id="can-settings" type="checkbox" class="modal-toggle">
+<div class="modal">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="can-settings-title">
+    <label for="can-settings" class="btn btn-sm btn-circle absolute right-2 top-2" aria-label="Close">✕</label>
+    <h2 id="can-settings-title" class="text-xl font-bold">Settings</h2>
+    <section class="can-settings-sidebar">
+      <ul class="menu">
+        <li><button type="button">Account</button></li>
+        <li><button type="button">Language</button></li>
+        <li><button type="button">Appearance</button></li>
+        <li><button type="button" aria-current="true">Workspace</button></li>
+      </ul>
+    </section>
+    <section class="can-settings-panel" role="region" aria-label="Workspace">
+      <form class="can-form" method="POST" action="#">
+        <fieldset class="fieldset"><label class="label" for="pref-location">Location</label>
+          <select id="pref-location" name="location" class="select w-full"><option value="">All locations</option><option selected>Main</option></select></fieldset>
+        <fieldset class="fieldset"><label class="label"><input type="checkbox" class="toggle" name="arrival_open"> Show arrival instructions</label></fieldset>
+        <div class="flex gap-2">
+          <button type="submit" class="btn btn-primary" data-can-standard-submit>Save</button>
+          <button type="submit" class="btn btn-ghost" name="_reset" value="1">Reset to defaults</button>
+        </div>
+      </form>
+    </section>
+  </div>
+</div>
+
+</body>
+</html>

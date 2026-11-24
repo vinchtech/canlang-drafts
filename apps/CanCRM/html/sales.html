@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<!--
+  Draft HTML: CanCRM /sales, populated state.
+  Source: ../CanCRM.can lines 164-427 (Then). Requirements: ../CanCRM.md.
+  Shell: ../../../shared/html/shell.html. Rules: ../../../shared/html/README.md.
+  Viewer: Jordan Smith, salesperson + customer_manager at Riverside Workspace (EUR).
+  A pure salesperson sees the directory read-only: Customer/Contact CRUD, alias and
+  recover need customer_manager (CanCustomer.can:72-73, 162, 171).
+  Scene: Sun 8 Nov 2026, 14:16. Acme Ltd's "Six-seat day office" deal is qualified,
+  its next action is overdue, a tour is pending and quote revision 2 has been sent.
+  That deal is selected, so its details show under the board.
+  Repeated rows are abbreviated where marked; the first row of each list is complete.
+-->
+<html lang="en" dir="ltr" data-theme="can-light-blue">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../../packages/ui/dist/browser/can-style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Review prospects, location needs and dated follow-up.">
+<title>Sales pipeline — CanCRM</title>
+</head>
+<body class="density-comfortable">
+<div class="drawer lg:drawer-open">
+  <input id="can-drawer" type="checkbox" class="drawer-toggle">
+  <div class="drawer-content">
+    <div class="navbar lg:hidden">
+      <label for="can-drawer" class="btn btn-square btn-ghost">
+        <span class="sr-only">Open menu</span>
+        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+      </label>
+    </div>
+
+    <main id="can-main">
+      <!-- 168: page /sales title="Sales pipeline"; description from line 167 -->
+      <header class="can-page-heading">
+        <h1 class="text-3xl font-bold">Sales pipeline</h1>
+        <p>Review prospects, location needs and dated follow-up.</p>
+      </header>
+
+      <!-- 171: breadcrumbs -->
+      <nav aria-label="Breadcrumb"><div class="breadcrumbs"><ul>
+        <li><a href="#">CanCRM</a></li>
+        <li><span aria-current="page">Sales pipeline</span></li>
+      </ul></div></nav>
+
+      <!-- 172: card "Customer opportunity intake" -->
+      <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+        <h2 class="card-title">Customer opportunity intake</h2>
+
+        <!-- 173: form Customer.create import=csv review=duplicate_customers (fields owned by CanCustomer: name, kind, locations) -->
+        <form class="can-form" method="POST" action="#" aria-label="Create Customer">
+          <div class="grid gap-4 sm:grid-cols-2">
+            <fieldset class="fieldset"><label class="label" for="cust-name">Name</label>
+              <input id="cust-name" name="name" class="input w-full" aria-required="true"></fieldset>
+            <fieldset class="fieldset"><label class="label" for="cust-kind">Customer kind</label>
+              <select id="cust-kind" name="kind" class="select w-full" aria-required="true"><option value="">Choose</option><option>Individual</option><option>Company</option></select></fieldset>
+          </div>
+          <fieldset class="fieldset"><legend class="fieldset-legend">Locations</legend>
+            <label class="label"><input type="checkbox" class="checkbox" name="locations" value="riverside" checked> Riverside Workspace</label>
+            <label class="label"><input type="checkbox" class="checkbox" name="locations" value="harbour"> Harbour Office</label>
+          </fieldset>
+          <div class="flex gap-2"><button type="submit" class="btn btn-primary" data-can-standard-submit>Create Customer</button></div>
+        </form>
+        <!-- import=csv: shared upload, then a row-validation preview (see sales-states.html, state 6) -->
+        <section>
+          <h3 class="text-lg font-bold">Import customers from CSV</h3>
+          <form class="flex gap-2" action="#" method="post" enctype="multipart/form-data">
+            <label class="label">CSV file <input type="file" name="file" accept=".csv,text/csv" class="file-input"></label>
+            <button type="submit" class="btn btn-primary">Upload</button>
+          </form>
+        </section>
+
+        <!-- 175: list Customer where active columns=name,kind search=name -->
+        <form class="can-search" role="search" action="#" method="get">
+          <label>Search Name<input type="search" name="q" class="input w-full"></label>
+          <button type="submit" class="btn">Search</button>
+        </form>
+        <ul class="list" aria-label="Customers">
+          <li class="list-row" data-can-row-actions>
+            <div class="can-row-content">
+              <!-- 177-178: badge row.kind, status row.active -->
+              <p><strong>Acme Ltd</strong> <span class="badge">Company</span>
+                <span class="can-status"><span class="status status-success" aria-hidden="true"></span><span>Active</span></span></p>
+
+              <!-- 181: form Contact.create arguments={parent=customer} import=csv review=duplicate_contacts -->
+              <details class="collapse collapse-arrow bg-base-200">
+                <summary class="collapse-title">Create Contact for Acme Ltd</summary>
+                <div class="collapse-content">
+                  <form class="can-form" method="POST" action="#">
+                    <div class="grid gap-4 sm:grid-cols-2">
+                      <fieldset class="fieldset"><label class="label" for="ct-name">Name</label><input id="ct-name" class="input w-full" aria-required="true"></fieldset>
+                      <fieldset class="fieldset"><label class="label" for="ct-email">Email</label><input id="ct-email" type="email" class="input w-full" aria-required="true"></fieldset>
+                      <fieldset class="fieldset"><label class="label" for="ct-phone">Phone</label><input id="ct-phone" class="input w-full"></fieldset>
+                      <fieldset class="fieldset"><label class="label" for="ct-ext">External identity</label><input id="ct-ext" class="input w-full"></fieldset>
+                    </div>
+                    <div class="flex gap-2"><button type="submit" class="btn btn-primary" data-can-standard-submit>Create Contact</button></div>
+                  </form>
+                  <form class="flex gap-2" action="#" method="post" enctype="multipart/form-data">
+                    <label class="label">CSV file <input type="file" name="file" accept=".csv,text/csv" class="file-input"></label>
+                    <button type="submit" class="btn">Upload</button>
+                  </form>
+                </div>
+              </details>
+
+              <!-- 182: collapse "Likely company duplicates" -->
+              <details class="collapse collapse-arrow bg-base-200" open>
+                <summary class="collapse-title">Likely company duplicates</summary>
+                <div class="collapse-content">
+                  <div role="alert" class="alert alert-info"><span>Reviewed aliases never rewrite history or transfer roles; candidates need staff confirmation.</span></div>
+                  <p>Candidates match same kind and case-folded name under current directory grants; not identity proof.</p>
+                  <!-- 185: list Customer archived=include as candidate, columns=name,kind -->
+                  <ul class="list">
+                    <li class="list-row" data-can-row-actions>
+                      <div class="can-row-content"><strong>ACME LTD</strong> · Company · <span class="badge badge-ghost">Archived</span></div>
+                      <!-- 186: primary "Record reviewed alias" action=customer_alias -->
+                      <div class="can-row-actions"><a class="btn btn-sm" href="#record-alias">Record reviewed alias</a></div>
+                    </li>
+                  </ul>
+                </div>
+              </details>
+
+              <!-- 190: list customer.CompanyRole columns=account,role,locations,active -->
+              <h3 class="text-lg font-bold">Company roles</h3>
+              <div class="can-table-scroll"><table class="table">
+                <thead><tr><th>Account</th><th>Role</th><th>Locations</th><th>Active</th></tr></thead>
+                <tbody>
+                  <tr><td>jane.smith@acme.example</td><td><span class="badge">Administrator</span></td><td>Riverside Workspace</td>
+                    <td><span class="can-status"><span class="status status-success" aria-hidden="true"></span><span>Yes</span></span></td></tr>
+                </tbody>
+              </table></div>
+              <!-- 193: secondary "Remove company role" needs a company administrator (CanCustomer.can:152); hidden for staff. -->
+
+              <!-- 194: list customer.Invitation columns=email,role,locations,status,expires -->
+              <h3 class="text-lg font-bold">Invitations</h3>
+              <div class="can-table-scroll"><table class="table">
+                <thead><tr><th>Email</th><th>Role</th><th>Locations</th><th>Status</th><th>Expires at</th></tr></thead>
+                <tbody>
+                  <tr><td>tom.lee@acme.example</td><td><span class="badge">Booker</span></td><td>Riverside Workspace</td>
+                    <td><span class="badge">Open</span></td><td><span class="badge">15 Nov 2026, 12:00</span></td></tr>
+                </tbody>
+              </table></div>
+              <!-- 198: primary "Accept invitation" only works for the invited person (CanCustomer.can:130); hidden for staff. -->
+
+              <!-- 199: list Alias where mapping touches this customer, columns=from_customer,to_customer,reason,approved_by -->
+              <h3 class="text-lg font-bold">Reviewed aliases</h3>
+              <p role="status">No reviewed aliases.</p>
+
+              <!-- 200: list customer.Contact as contact columns=name,email -->
+              <h3 class="text-lg font-bold">Contacts</h3>
+              <ul class="list" aria-label="Acme Ltd contacts">
+                <li class="list-row" data-can-row-actions>
+                  <div class="can-row-content">
+                    <strong>Jane Smith</strong> · jane.smith@acme.example
+                    <!-- 207: collapse "Likely contact duplicates" -->
+                    <details class="collapse collapse-arrow bg-base-200">
+                      <summary class="collapse-title">Likely contact duplicates</summary>
+                      <div class="collapse-content">
+                        <div role="alert" class="alert alert-info"><span>Exact-email candidates need staff review; never silently merge.</span></div>
+                        <p role="status">No contacts share this email.</p>
+                      </div>
+                    </details>
+                  </div>
+                  <!-- 202-204. 206 "Claim own contact" needs the contact's own verified email (CanCustomer.can:110); hidden. -->
+                  <div class="can-row-actions">
+                    <a class="btn btn-sm" href="#edit-contact">Edit Contact</a>
+                    <a class="btn btn-sm" href="#create-deal">Create Deal</a>
+                    <div class="can-action-menu" data-can-action-menu>
+                      <button type="button" class="btn btn-ghost can-action-menu-trigger" popovertarget="contact-more" aria-label="More actions"><span aria-hidden="true">⋯</span></button>
+                      <div id="contact-more" popover class="can-action-menu-popover" data-can-action-menu-popover>
+                        <ul class="menu" aria-label="More actions"><li><a class="btn" href="#delete-contact">Delete Contact</a></li></ul>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+              <!-- 201: pagination -->
+              <nav aria-label="Contact pages"><div class="join">
+                <span class="join-item btn btn-disabled">Previous</span><span class="join-item btn btn-active" aria-current="page">1</span><span class="join-item btn btn-disabled">Next</span>
+              </div></nav>
+            </div>
+            <!-- 179-180, 189. 188 "Invite company colleague" needs a company administrator (CanCustomer.can:123); hidden. -->
+            <div class="can-row-actions">
+              <a class="btn btn-sm" href="#edit-customer">Edit Customer</a>
+              <div class="can-action-menu" data-can-action-menu>
+                <button type="button" class="btn btn-ghost can-action-menu-trigger" popovertarget="customer-more" aria-label="More actions"><span aria-hidden="true">⋯</span></button>
+                <div id="customer-more" popover class="can-action-menu-popover" data-can-action-menu-popover>
+                  <ul class="menu" aria-label="More actions">
+                    <li><a class="btn" href="#recover-company">Recover company administration</a></li>
+                    <li><a class="btn" href="#delete-customer">Delete Customer</a></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </li>
+          <!-- Remaining customers: same children as Acme Ltd, collapsed here for length. -->
+          <li class="list-row" data-can-row-actions><div class="can-row-content"><strong>Cedar Studio</strong> <span class="badge">Company</span> <span class="can-status"><span class="status status-success" aria-hidden="true"></span><span>Active</span></span></div><div class="can-row-actions"><a class="btn btn-sm" href="#">Edit Customer</a></div></li>
+          <li class="list-row" data-can-row-actions><div class="can-row-content"><strong>Harbor Tech</strong> <span class="badge">Company</span> <span class="can-status"><span class="status status-success" aria-hidden="true"></span><span>Active</span></span></div><div class="can-row-actions"><a class="btn btn-sm" href="#">Edit Customer</a></div></li>
+          <li class="list-row" data-can-row-actions><div class="can-row-content"><strong>Maple Retail</strong> <span class="badge">Company</span> <span class="can-status"><span class="status status-success" aria-hidden="true"></span><span>Active</span></span></div><div class="can-row-actions"><a class="btn btn-sm" href="#">Edit Customer</a></div></li>
+          <li class="list-row" data-can-row-actions><div class="can-row-content"><strong>Sam Patel</strong> <span class="badge">Individual</span> <span class="can-status"><span class="status status-success" aria-hidden="true"></span><span>Active</span></span></div><div class="can-row-actions"><a class="btn btn-sm" href="#">Edit Customer</a></div></li>
+        </ul>
+        <!-- 176: pagination -->
+        <nav aria-label="Customer pages"><div class="join">
+          <span class="join-item btn btn-disabled">Previous</span><span class="join-item btn btn-active" aria-current="page">1</span><span class="join-item btn btn-disabled">Next</span>
+        </div></nav>
+      </div></section>
+
+      <!-- 210: board Deal by=stage columns=title,customer,contact,value,seats,next_action
+                filter=location,owner,stage defaults from preferences, search=title -->
+      <section aria-labelledby="board-title">
+        <h2 id="board-title" class="text-xl font-bold">Sales opportunities</h2>
+        <form class="can-search" role="search" action="#" method="get">
+          <label>Search Title<input type="search" name="q" class="input w-full"></label>
+          <label>Location<select name="location" class="select w-full"><option>Riverside Workspace</option><option value="">All locations</option></select></label>
+          <label>Responsible person<select name="owner" class="select w-full"><option value="">Everyone</option><option>Jordan Smith</option><option>Sam Lee</option></select></label>
+          <label>Sales stage<select name="stage" class="select w-full"><option value="">All stages</option><option>Lead</option><option>Qualified</option><option>Proposal</option><option>Won</option><option>Lost</option></select></label>
+          <button type="submit" class="btn">Apply</button>
+        </form>
+
+        <div class="can-board">
+          <section data-group="lead"><h2 class="text-lg font-bold">Lead</h2>
+            <ul class="list">
+              <li class="list-row">
+                <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+                  <h3 class="card-title">Office</h3>
+                  <p>Acme Ltd · Jane Smith</p>
+                  <!-- 211-214: badge stage, stat value, badge seats, badge next_action -->
+                  <p><span class="badge">Lead</span> <span class="badge">1 seat</span></p>
+                  <div class="stats"><div class="stat"><div class="stat-title">Value</div><div class="stat-value">€500</div></div></div>
+                  <p><span class="badge">Next 9 Nov, 10:00</span></p>
+                  <!-- 217: details "Deal needs and actions" display=drawer: opener only until selected -->
+                  <a class="btn drawer-button" href="#">Deal needs and actions</a>
+                </div></section>
+              </li>
+            </ul>
+          </section>
+          <section data-group="qualified"><h2 class="text-lg font-bold">Qualified</h2>
+            <ul class="list">
+              <li class="list-row" aria-current="true">
+                <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+                  <h3 class="card-title">Six-seat day office</h3>
+                  <p>Acme Ltd · Jane Smith</p>
+                  <p><span class="badge">Qualified</span> <span class="badge">6 seats</span></p>
+                  <div class="stats"><div class="stat"><div class="stat-title">Value</div><div class="stat-value">€800</div></div></div>
+                  <!-- ideal: a badge cannot wrap, so a long next-action caption spills out of it at board-column
+                       width. The date stays plain text; "Overdue" is the badge. -->
+                  <p>Next 6 Nov, 09:00 <span class="badge badge-warning">Overdue</span></p>
+                  <a class="btn drawer-button" href="#deal-details">Deal needs and actions</a>
+                </div></section>
+              </li>
+            </ul>
+          </section>
+          <section data-group="proposal"><h2 class="text-lg font-bold">Proposal</h2>
+            <ul class="list">
+              <li class="list-row">
+                <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+                  <h3 class="card-title">Team suite</h3>
+                  <p>Harbor Tech · Lina Park</p>
+                  <p><span class="badge">Proposal</span> <span class="badge">10 seats</span></p>
+                  <div class="stats"><div class="stat"><div class="stat-title">Value</div><div class="stat-value">€2,400</div></div></div>
+                  <p><span class="badge">Next 12 Nov, 15:00</span></p>
+                  <a class="btn drawer-button" href="#">Deal needs and actions</a>
+                </div></section>
+              </li>
+            </ul>
+          </section>
+          <section data-group="won"><h2 class="text-lg font-bold">Won</h2>
+            <ul class="list">
+              <li class="list-row">
+                <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+                  <h3 class="card-title">Coworking</h3>
+                  <p>Cedar Studio · Omar Haddad</p>
+                  <p><span class="badge">Won</span> <span class="badge">6 seats</span></p>
+                  <div class="stats"><div class="stat"><div class="stat-title">Value</div><div class="stat-value">€500</div></div></div>
+                  <!-- 215: copy row.outcome_reference -->
+                  <label class="label" for="ref-cedar">Confirmed outcome reference</label>
+                  <input type="text" class="input w-full" id="ref-cedar" readonly value="term-2026-10-cedar">
+                  <a class="btn drawer-button" href="#">Deal needs and actions</a>
+                </div></section>
+              </li>
+            </ul>
+          </section>
+          <section data-group="lost"><h2 class="text-lg font-bold">Lost</h2>
+            <ul class="list">
+              <li class="list-row">
+                <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+                  <h3 class="card-title">Studio desk</h3>
+                  <p>Maple Retail · Ana Ruiz</p>
+                  <p><span class="badge">Lost</span> <span class="badge">2 seats</span></p>
+                  <div class="stats"><div class="stat"><div class="stat-title">Value</div><div class="stat-value">€300</div></div></div>
+                  <a class="btn drawer-button" href="#">Deal needs and actions</a>
+                </div></section>
+              </li>
+            </ul>
+          </section>
+        </div>
+
+        <!-- 217: details "Deal needs and actions" for the selected deal.
+             ideal: the runtime opens an overlay drawer up to 40rem wide (groups.ts details drawer). Its
+             content here (edit form, activity form, tour calendar tables, quote revisions and items,
+             timeline) is a whole working page, and an overlay hides the board it came from, so the
+             selected deal's details stack under the board, as in CanTable. -->
+        <section id="deal-details" class="card bg-base-100" data-can-card aria-labelledby="deal-details-title"><div class="card-body">
+          <header class="can-panel-heading">
+            <h2 id="deal-details-title" class="card-title">Deal needs and actions · Six-seat day office</h2>
+            <a class="btn" href="#">Close details</a>
+          </header>
+
+          <!-- 218: text desired_start, duration, workspace, notes, lost_reason -->
+          <p class="can-card-meta">
+            <strong>Desired start date</strong> 1 Dec 2026 <span aria-hidden="true">·</span>
+            <strong>Desired duration</strong> 3 months <span aria-hidden="true">·</span>
+            <strong>Workspace needs</strong> Day office for six, close to meeting rooms
+          </p>
+          <p class="can-card-meta"><strong>Notes</strong> Wants natural light; decision by end of November. <span aria-hidden="true">·</span> <strong>Loss reason</strong> —</p>
+
+          <!-- 219-234: edit. Placed fieldset for title/start/workspace/notes; generated controls for the rest. -->
+          <form class="can-form" method="POST" action="#" aria-label="Edit Sales opportunity">
+            <fieldset class="fieldset">
+              <legend class="fieldset-legend">Deal context</legend>
+              <div class="grid gap-4 sm:grid-cols-2">
+                <div><label class="label" for="dl-title">Title</label><input id="dl-title" class="input w-full" value="Six-seat day office" aria-required="true"></div>
+                <div><label class="label" for="dl-start">Desired start date</label><input id="dl-start" type="date" class="input w-full" value="2026-12-01"></div>
+              </div>
+              <label class="label" for="dl-workspace">Workspace needs</label><textarea id="dl-workspace" class="textarea w-full">Day office for six, close to meeting rooms</textarea>
+              <label class="label" for="dl-notes">Notes</label><textarea id="dl-notes" class="textarea w-full">Wants natural light; decision by end of November.</textarea>
+            </fieldset>
+            <div class="grid gap-4 sm:grid-cols-2">
+              <fieldset class="fieldset"><label class="label" for="dl-owner">Responsible person</label>
+                <select id="dl-owner" class="select w-full"><option selected>Jordan Smith</option><option>Sam Lee</option></select></fieldset>
+              <fieldset class="fieldset"><label class="label" for="dl-value">Value (EUR)</label><input id="dl-value" type="number" step="0.01" min="0" class="input w-full" value="800.00"></fieldset>
+              <fieldset class="fieldset"><label class="label" for="dl-seats">Seats</label><input id="dl-seats" type="number" min="1" class="input w-full" value="6"></fieldset>
+              <fieldset class="fieldset"><label class="label" for="dl-duration">Desired duration</label><input id="dl-duration" class="input w-full" value="3 months"></fieldset>
+              <fieldset class="fieldset"><label class="label" for="dl-source">Source reference</label><input id="dl-source" class="input w-full" value="Website enquiry"></fieldset>
+              <fieldset class="fieldset"><label class="label" for="dl-next">Next action time</label><input id="dl-next" type="datetime-local" class="input w-full" value="2026-11-06T09:00"></fieldset>
+            </div>
+            <div class="flex gap-2"><button type="submit" class="btn btn-primary" data-can-standard-submit>Save deal</button></div>
+          </form>
+
+          <!-- 235, 245, 259, 278. 268 "Reopen opportunity" needs a won or lost deal; hidden. -->
+          <div class="can-primary-actions">
+            <a class="btn" href="#advance-stage">Advance stage</a>
+            <a class="btn" href="#record-win">Record won opportunity</a>
+            <a class="btn" href="#record-loss">Record lost opportunity</a>
+            <a class="btn" href="#reviewed-link">Record reviewed link</a>
+          </div>
+
+          <!-- 294-302: form Activity.create (calls, emails and notes only) -->
+          <form class="can-form" method="POST" action="#" aria-label="Create Sales activity">
+            <fieldset class="fieldset">
+              <legend class="fieldset-legend">Sales activity</legend>
+              <span class="label">Kind</span>
+              <div class="flex gap-4">
+                <label class="label"><input type="radio" class="radio" name="kind" value="call" checked> Call</label>
+                <label class="label"><input type="radio" class="radio" name="kind" value="email"> Email</label>
+                <label class="label"><input type="radio" class="radio" name="kind" value="note"> Note</label>
+              </div>
+              <label class="label" for="act-body">Body</label><textarea id="act-body" class="textarea w-full" aria-required="true"></textarea>
+            </fieldset>
+            <div class="flex gap-2"><button type="submit" class="btn btn-primary" data-can-standard-submit>Create Activity</button></div>
+          </form>
+
+          <!-- 304: collapse "Schedule a tour" -->
+          <details class="collapse collapse-arrow bg-base-200" open>
+            <summary class="collapse-title">Schedule a tour</summary>
+            <div class="collapse-content">
+              <div role="alert" class="alert alert-info"><span>Pending host or room coordination is not a confirmed tour.</span></div>
+              <!-- 306: steps (read-only stages) -->
+              <ol class="steps">
+                <li class="step step-primary">Find published calendar</li>
+                <li class="step step-primary">Book with deal customer and contact</li>
+                <li class="step">Record linked appointment</li>
+              </ol>
+              <!-- 314: list Calendar at the deal location, columns=location,timezone,hours,instructions,cutoff -->
+              <h3 class="text-lg font-bold">Riverside Workspace tours</h3>
+              <p class="can-card-meta"><strong>Timezone</strong> Europe/Amsterdam · <strong>Opening hours</strong> Mon–Fri 09:00–17:00 · <strong>Cancellation cutoff</strong> 1 hour</p>
+              <p>Meet the host at the ground-floor reception.</p>
+              <!-- 315: table calendar.Window columns=from,until,available order=from -->
+              <div class="can-table-scroll"><table class="table">
+                <thead><tr><th>From</th><th>Until</th><th>Available</th></tr></thead>
+                <tbody>
+                  <tr><td>12 Nov, 10:00</td><td>12 Nov, 12:00</td><td><span class="can-status"><span class="status status-success" aria-hidden="true"></span><span>Yes</span></span></td></tr>
+                  <tr><td>12 Nov, 14:00</td><td>12 Nov, 16:00</td><td><span class="can-status"><span class="status status-success" aria-hidden="true"></span><span>Yes</span></span></td></tr>
+                  <tr><td>13 Nov, 10:00</td><td>13 Nov, 12:00</td><td><span class="can-status"><span class="status status-error" aria-hidden="true"></span><span>No</span></span></td></tr>
+                </tbody>
+              </table></div>
+              <nav aria-label="Window pages"><div class="join">
+                <span class="join-item btn btn-disabled">Previous</span><span class="join-item btn btn-active" aria-current="page">1</span><span class="join-item btn btn-disabled">Next</span>
+              </div></nav>
+              <!-- 318: list calendar.Type columns=name,duration,room -->
+              <ul class="list" aria-label="Appointment types">
+                <li class="list-row" data-can-row-actions>
+                  <div class="can-row-content"><strong>Office tour</strong> · 30 minutes · Meeting room 2</div>
+                  <!-- 319: primary "Book appointment" action=book_tour -->
+                  <div class="can-row-actions"><a class="btn btn-sm" href="#book-tour">Book appointment</a></div>
+                </li>
+              </ul>
+              <!-- 321: list Appointment for this customer/contact/location, columns=from,until,state,reason,host_ok,room_ok -->
+              <h3 class="text-lg font-bold">Tour appointments</h3>
+              <ul class="list" aria-label="Tour appointments">
+                <li class="list-row" data-can-row-actions>
+                  <div class="can-row-content">
+                    12 Nov, 10:00–10:30 <span class="badge badge-warning">Pending</span>
+                    · Host confirmed <span class="can-status"><span class="status status-success" aria-hidden="true"></span><span>Yes</span></span>
+                    · Room confirmed <span class="can-status"><span class="status status-warning" aria-hidden="true"></span><span>No</span></span>
+                  </div>
+                  <!-- 326 secondary "Cancel tour". 327 "Record attendance" needs host_manager and a confirmed, started tour; hidden.
+                       328 record_tour: this appointment is already linked (activity 5 Nov), so the form is hidden. -->
+                  <div class="can-row-actions">
+                    <div class="can-action-menu" data-can-action-menu>
+                      <button type="button" class="btn btn-ghost can-action-menu-trigger" popovertarget="tour-more" aria-label="More actions"><span aria-hidden="true">⋯</span></button>
+                      <div id="tour-more" popover class="can-action-menu-popover" data-can-action-menu-popover>
+                        <ul class="menu" aria-label="More actions"><li><a class="btn" href="#cancel-tour">Cancel tour</a></li></ul>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </details>
+
+          <!-- 335: collapse "Prepare and issue a quote" / 336: card -->
+          <details class="collapse collapse-arrow bg-base-200" open>
+            <summary class="collapse-title">Prepare and issue a quote</summary>
+            <div class="collapse-content">
+              <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+                <h3 class="card-title">Prepare and issue a quote</h3>
+                <ol class="steps">
+                  <li class="step step-primary">Draft proposal</li>
+                  <li class="step step-primary">Issue priced revision</li>
+                  <li class="step">Record issued evidence</li>
+                </ol>
+                <!-- 347: list Proposal for this customer/contact/location, columns=title,current,currency -->
+                <ul class="list" aria-label="Proposals">
+                  <li class="list-row">
+                    <div class="can-row-content">
+                      <p><strong>Six-seat day office</strong> · Current revision 2 · EUR</p>
+                      <!-- 348-349 -->
+                      <div class="can-primary-actions">
+                        <a class="btn btn-sm" href="#edit-proposal">Edit Proposal</a>
+                        <a class="btn btn-sm" href="#create-revision">Create revision</a>
+                      </div>
+                      <!-- 350: list proposal.Revision order=-number columns=number,state,total,expires,handoff,booking -->
+                      <div class="can-table-scroll"><table class="table">
+                        <thead><tr><th>Offer revision number</th><th>State</th><th>Total</th><th>Expires at</th><th>Booking handoff</th><th>Booking reference</th></tr></thead>
+                        <tbody>
+                          <tr aria-current="true"><td>2</td><td><span class="badge badge-info">Sent</span></td><td>€2,400.00</td><td>21 Nov, 23:59</td><td>None</td><td>—</td></tr>
+                          <tr><td>1</td><td><span class="badge badge-ghost">Withdrawn</span></td><td>€2,700.00</td><td>14 Nov, 23:59</td><td>None</td><td>—</td></tr>
+                        </tbody>
+                      </table></div>
+                      <nav aria-label="Revision pages"><div class="join">
+                        <span class="join-item btn btn-disabled">Previous</span><span class="join-item btn btn-active" aria-current="page">1</span><span class="join-item btn btn-disabled">Next</span>
+                      </div></nav>
+
+                      <!-- Revision 2 children (351-375). Revision 1 has the same children; omitted for length. -->
+                      <h4 class="font-bold">Revision 2</h4>
+                      <div class="stats"><div class="stat"><div class="stat-title">Total</div><div class="stat-value">€2,400.00</div></div></div>
+                      <p class="can-card-meta"><strong>Start</strong> 1 Dec 2026 · <strong>End</strong> 28 Feb 2027 · <strong>Seats</strong> 6 · <strong>Terms</strong> Day office, three months, monthly invoicing · <strong>PDF document</strong> quote-acme-r2.pdf</p>
+                      <!-- 356: diff, deal value before, revision total after.
+                           ideal: daisyUI diff is an overlaid image-comparison slider (groups.ts diff); two money
+                           values rendered in it overlap and become unreadable. Two stats side by side say the
+                           same thing. Proposed .can change: replace `diff` with two `stat` leaves. -->
+                      <div class="stats">
+                        <div class="stat"><div class="stat-title">Deal value</div><div class="stat-value">€800.00</div></div>
+                        <div class="stat"><div class="stat-title">Revision total</div><div class="stat-value">€2,400.00</div></div>
+                      </div>
+                      <!-- 363: list revision.Item columns=title,quantity,unit,price,tax,discount.
+                           362/364/365 Item create/edit/delete need a draft revision (CanPropose.can:69); hidden for a sent one. -->
+                      <div class="can-table-scroll"><table class="table">
+                        <thead><tr><th>Title</th><th>Quantity</th><th>Unit</th><th>Price</th><th>Tax</th><th>Discount</th></tr></thead>
+                        <tbody>
+                          <tr><td>Day office, 6 seats</td><td>3</td><td>month</td><td>€800.00</td><td>€168.00</td><td>€0.00</td></tr>
+                          <tr><td>Meeting room credits</td><td>1</td><td>pack</td><td>€0.00</td><td>€0.00</td><td>€0.00</td></tr>
+                        </tbody>
+                      </table></div>
+                      <!-- 355, 367. 366 "Send offer" needs a draft; 368 "Request booking" needs an accepted revision; hidden. -->
+                      <div class="can-primary-actions">
+                        <a class="btn btn-sm" href="#">Open quote PDF</a>
+                        <form method="POST" action="#"><button type="submit" class="btn btn-sm">Generate quote document</button></form>
+                      </div>
+                      <!-- 369-374: form record_quote arguments={deal,revision} -->
+                      <form class="can-form" method="POST" action="#" aria-label="Record issued quote">
+                        <fieldset class="fieldset">
+                          <legend class="fieldset-legend">Quote evidence note</legend>
+                          <label class="label" for="rq-body">Body</label><textarea id="rq-body" class="textarea w-full" aria-required="true"></textarea>
+                        </fieldset>
+                        <div class="flex gap-2"><button type="submit" class="btn btn-primary" data-can-standard-submit>Record issued quote</button></div>
+                      </form>
+                    </div>
+                  </li>
+                </ul>
+                <!-- 345: primary "Create Proposal" -->
+                <footer class="can-card-footer"><div class="can-primary-actions"><a class="btn" href="#create-proposal">Create Proposal</a></div></footer>
+              </div></section>
+            </div>
+          </details>
+
+          <!-- 376: timeline row.Activity order=-occurred, each item a chat bubble -->
+          <h3 class="text-lg font-bold">Sales activity</h3>
+          <ul class="timeline timeline-vertical timeline-compact">
+            <li><div class="timeline-middle">•</div><div class="timeline-end">
+              <div class="chat chat-start">
+                <div class="chat-header"><span class="badge">Tour</span> Jordan Smith · 5 Nov, 11:00</div>
+                <div class="chat-bubble">Tour booked for Thursday 12 November with Jane.</div>
+                <div class="chat-footer">Tour appointment: 12 Nov, 10:00 (Pending)</div>
+              </div>
+            </div><hr></li>
+            <li><hr><div class="timeline-middle">•</div><div class="timeline-end">
+              <div class="chat chat-start">
+                <div class="chat-header"><span class="badge">Call</span> Jordan Smith · 4 Nov, 09:30</div>
+                <div class="chat-bubble">Discussed six seats from December; budget around €800 a month.</div>
+              </div>
+            </div><hr></li>
+            <li><hr><div class="timeline-middle">•</div><div class="timeline-end">
+              <div class="chat chat-start">
+                <div class="chat-header"><span class="badge">Note</span> Sam Lee · 3 Nov, 15:10</div>
+                <div class="chat-bubble">Enquiry came in through the website form.</div>
+              </div>
+            </div></li>
+          </ul>
+
+          <!-- 388: list Sale for this deal, columns=booking,term,recorded_by,recorded_at -->
+          <h3 class="text-lg font-bold">Confirmed sale evidence</h3>
+          <p role="status">No confirmed sale evidence.</p>
+
+          <!-- 390: history -->
+          <details class="collapse collapse-arrow bg-base-200">
+            <summary class="collapse-title">Sales opportunity history</summary>
+            <div class="collapse-content">
+              <ul class="timeline timeline-vertical timeline-compact">
+                <li><div class="timeline-middle">•</div><div class="timeline-end">4 Nov, 09:35 · Jordan Smith · Stage Lead → Qualified</div><hr></li>
+                <li><hr><div class="timeline-middle">•</div><div class="timeline-end">3 Nov, 15:12 · Sam Lee · Created; responsible person Jordan Smith</div></li>
+              </ul>
+            </div>
+          </details>
+        </div></section>
+      </section>
+
+      <!-- 391: card "Selected currency pipeline" -->
+      <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+        <h2 class="card-title">Selected currency pipeline</h2>
+        <form class="can-form" method="POST" action="#" aria-label="Read pipeline">
+          <fieldset class="fieldset">
+            <legend class="fieldset-legend">Pipeline currency</legend>
+            <label class="label" for="pl-currency">Currency</label>
+            <input id="pl-currency" name="currency" class="input w-full" value="EUR" aria-required="true">
+          </fieldset>
+          <div class="flex gap-2"><button type="submit" class="btn btn-primary" data-can-standard-submit>Read pipeline</button></div>
+        </form>
+        <!-- 397-398: stat result.count, stat result.total -->
+        <div class="stats">
+          <div class="stat"><div class="stat-title">Open opportunities (EUR)</div><div class="stat-value">3</div></div>
+          <div class="stat"><div class="stat-title">Pipeline total (EUR)</div><div class="stat-value">€3,700.00</div></div>
+        </div>
+        <!-- 401 -->
+        <div role="alert" class="alert alert-info"><span>Pipeline groups by selected currency; unlike amounts never add.</span></div>
+      </div></section>
+
+      <!-- 402: card "Customer timeline" -->
+      <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+        <h2 class="card-title">Customer timeline</h2>
+        <form class="can-search" role="search" action="#" method="get">
+          <label>Search Name<input type="search" name="q" class="input w-full"></label>
+          <button type="submit" class="btn">Search</button>
+        </form>
+        <!-- 403: list Customer archived=include columns=name,kind,active,archived_at -->
+        <ul class="list" aria-label="Customer timeline">
+          <li class="list-row">
+            <div class="can-row-content">
+              <p><strong>Acme Ltd</strong> <span class="badge">Company</span> <span class="can-status"><span class="status status-success" aria-hidden="true"></span><span>Active</span></span></p>
+              <!-- 407: list Deal for this customer, columns=title,contact,stage,next_action order=-updated -->
+              <ul class="list">
+                <li class="list-row">
+                  <div class="can-row-content">
+                    <p><strong>Six-seat day office</strong> · Jane Smith · <span class="badge">Qualified</span> · next 6 Nov, 09:00</p>
+                    <!-- 409: list deal.Activity order=-occurred -->
+                    <ul class="list">
+                      <li class="list-row"><div class="can-row-content"><span class="badge">Tour</span> Tour booked for Thursday 12 November with Jane. · Jordan Smith · 5 Nov, 11:00</div></li>
+                      <li class="list-row"><div class="can-row-content"><span class="badge">Call</span> Discussed six seats from December. · Jordan Smith · 4 Nov, 09:30</div></li>
+                      <li class="list-row"><div class="can-row-content"><span class="badge">Note</span> Enquiry came in through the website form. · Sam Lee · 3 Nov, 15:10</div></li>
+                    </ul>
+                  </div>
+                </li>
+                <li class="list-row"><div class="can-row-content"><p><strong>Office</strong> · Jane Smith · <span class="badge">Lead</span> · next 9 Nov, 10:00</p><p role="status">No activity yet.</p></div></li>
+              </ul>
+              <!-- 413: history -->
+              <details class="collapse collapse-arrow bg-base-200">
+                <summary class="collapse-title">Customer history</summary>
+                <div class="collapse-content"><p>3 Nov, 15:00 · Sam Lee · Created Acme Ltd</p></div>
+              </details>
+            </div>
+          </li>
+          <!-- Archived customers stay identifiable on their history. -->
+          <li class="list-row"><div class="can-row-content"><p><strong>ACME LTD</strong> <span class="badge">Company</span> <span class="can-status"><span class="status" aria-hidden="true"></span><span>Inactive</span></span> · archived 2 Nov 2026</p><p role="status">No opportunities.</p></div></li>
+        </ul>
+        <nav aria-label="Customer timeline pages"><div class="join">
+          <span class="join-item btn btn-disabled">Previous</span><span class="join-item btn btn-active" aria-current="page">1</span><a class="join-item btn" href="#">Next</a>
+        </div></nav>
+      </div></section>
+
+      <!-- 414: card "Next actions" -->
+      <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+        <h2 class="card-title">Next actions</h2>
+        <!-- 415: tabs preferences.followup -->
+        <form action="#" method="post" class="can-preference-tabs">
+          <fieldset><legend>Next-action view</legend>
+            <div class="tabs tabs-border">
+              <input type="radio" class="tab" name="followup" value="overdue" aria-label="Overdue next actions" checked>
+              <input type="radio" class="tab" name="followup" value="upcoming" aria-label="Upcoming next actions">
+            </div>
+          </fieldset>
+          <div class="flex gap-2"><button type="submit" class="btn btn-primary" data-can-standard-submit>Save</button></div>
+        </form>
+        <!-- 416: filter=location,owner, search=title -->
+        <form class="can-search" role="search" action="#" method="get">
+          <label>Search Title<input type="search" name="q" class="input w-full"></label>
+          <label>Location<select class="select w-full"><option>Riverside Workspace</option></select></label>
+          <label>Responsible person<select class="select w-full"><option value="">Everyone</option><option>Jordan Smith</option></select></label>
+          <button type="submit" class="btn">Apply</button>
+        </form>
+        <!-- 416: table columns=title,customer,contact,next_action,owner order=next_action -->
+        <div class="can-table-scroll"><table class="table">
+          <thead><tr><th>Title</th><th>Customer</th><th>Contact</th><th>Next action time</th><th>Responsible person</th><th><span class="sr-only">Follow-up</span></th></tr></thead>
+          <tbody>
+            <tr>
+              <td>Six-seat day office</td><td>Acme Ltd</td><td>Jane Smith</td><td>6 Nov, 09:00</td><td>Jordan Smith</td>
+              <!-- 418-422: swap on next_action>=now; off = overdue alert, on = countdown -->
+              <td><div class="swap" data-can-swap-static><div class="swap-off"><div role="alert" class="alert alert-warning"><span>Overdue follow-up needs action.</span></div></div></div></td>
+            </tr>
+          </tbody>
+        </table></div>
+        <nav aria-label="Next action pages"><div class="join">
+          <span class="join-item btn btn-disabled">Previous</span><span class="join-item btn btn-active" aria-current="page">1</span><span class="join-item btn btn-disabled">Next</span>
+        </div></nav>
+      </div></section>
+
+      <!-- 424: footer -->
+      <footer class="footer">
+        <span class="footer-title">Tours, quotes and accounts use their owning operations; a sales role alone grants no host, proposal or customer-manager authority.</span>
+        <div><p>CSV import previews invalid and duplicate rows; winning records references without reserving space or confirming payment.</p></div>
+      </footer>
+    </main>
+  </div>
+
+  <div class="drawer-side">
+    <label for="can-drawer" class="drawer-overlay" aria-label="Close menu"></label>
+    <aside class="can-sidebar w-64 min-h-full bg-base-200 flex flex-col">
+      <div class="can-brand px-4 py-3 text-lg font-bold">CanCRM</div>
+      <nav class="flex-1 overflow-y-auto" aria-label="Pages">
+        <ul class="menu">
+          <li><a href="sales.html" class="menu-active" aria-current="page">Sales pipeline</a></li>
+        </ul>
+      </nav>
+      <div class="can-account dropdown dropdown-top p-4">
+        <button type="button" class="can-account-toggle btn btn-ghost btn-block" title="Jordan Smith" aria-label="Jordan Smith — Settings">
+          <span class="can-account-avatar badge badge-neutral" aria-hidden="true">J</span>
+          <span class="can-account-label">Jordan Smith · Riverside Workspace</span>
+          <svg class="can-account-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3h6l1 3 3 1 2 5-2 5-3 1-1 3H9l-1-3-3-1-2-5 2-5 3-1 1-3Z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+        <ul tabindex="0" class="dropdown-content menu bg-base-100 rounded-box w-64 p-2 shadow">
+          <li><label for="can-settings">Settings</label></li>
+          <li><form method="POST" action="#"><button type="submit">Sign out</button></form></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- Settings, with this app's personal preferences (line 165) as its own section. -->
+<input id="can-settings" type="checkbox" class="modal-toggle">
+<div class="modal">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="can-settings-title">
+    <label for="can-settings" class="btn btn-sm btn-circle absolute right-2 top-2" aria-label="Close">✕</label>
+    <h2 id="can-settings-title" class="text-xl font-bold">Settings</h2>
+    <section class="can-settings-sidebar">
+      <ul class="menu">
+        <li><button type="button">Account</button></li>
+        <li><button type="button">Language</button></li>
+        <li><button type="button">Appearance</button></li>
+        <li><button type="button" aria-current="true">Sales</button></li>
+      </ul>
+    </section>
+    <section class="can-settings-panel" role="region" aria-label="Sales">
+      <form class="can-form" method="POST" action="#">
+        <!-- 166: only locations the member may work at -->
+        <fieldset class="fieldset"><label class="label" for="pref-location">Location</label>
+          <select id="pref-location" class="select w-full"><option value="">Any location</option><option selected>Riverside Workspace</option></select></fieldset>
+        <fieldset class="fieldset"><label class="label" for="pref-stage">Sales stage</label>
+          <select id="pref-stage" class="select w-full"><option value="" selected>Any stage</option><option>Lead</option><option>Qualified</option><option>Proposal</option><option>Won</option><option>Lost</option></select></fieldset>
+        <fieldset class="fieldset"><label class="label" for="pref-followup">Next-action view</label>
+          <select id="pref-followup" class="select w-full"><option selected>Overdue next actions</option><option>Upcoming next actions</option></select></fieldset>
+        <div class="flex gap-2">
+          <button type="submit" class="btn btn-primary" data-can-standard-submit>Save</button>
+          <button type="submit" class="btn btn-ghost" name="_reset" value="1">Reset to defaults</button>
+        </div>
+      </form>
+    </section>
+  </div>
+</div>
+
+<!-- ===== Dialogs (opened by href="#id"; closed by href="#") ===== -->
+
+<!-- 179: Edit Customer (CanCustomer fields name, locations, active) -->
+<dialog class="modal" id="edit-customer" aria-labelledby="edit-customer-title" data-can-panel="modal"><div class="modal-box">
+  <header class="can-panel-heading"><h3 id="edit-customer-title" class="text-lg font-bold">Edit Customer</h3><a href="#" class="btn btn-sm btn-circle" aria-label="Close">✕</a></header>
+  <form class="can-form" method="POST" action="#">
+    <fieldset class="fieldset"><label class="label" for="ec-name">Name</label><input id="ec-name" class="input w-full" value="Acme Ltd" aria-required="true"></fieldset>
+    <fieldset class="fieldset"><legend class="fieldset-legend">Locations</legend>
+      <label class="label"><input type="checkbox" class="checkbox" checked> Riverside Workspace</label>
+      <label class="label"><input type="checkbox" class="checkbox"> Harbour Office</label></fieldset>
+    <fieldset class="fieldset"><label class="label"><input type="checkbox" class="checkbox" checked> Active</label></fieldset>
+    <div class="flex gap-2" data-can-form-actions><a href="#" class="btn btn-ghost">Cancel</a><button type="submit" class="btn btn-primary">Save</button></div>
+  </form>
+</div></dialog>
+
+<!-- 180: Delete Customer (archives; deals keep the reference) -->
+<dialog class="modal" id="delete-customer" aria-labelledby="delete-customer-title" data-can-panel="modal"><div class="modal-box">
+  <header class="can-panel-heading"><h3 id="delete-customer-title" class="text-lg font-bold">Delete Customer</h3><a href="#" class="btn btn-sm btn-circle" aria-label="Close">✕</a></header>
+  <p>Delete Acme Ltd? Existing deals and history keep showing this customer.</p>
+  <form method="POST" action="#"><div class="flex gap-2" data-can-form-actions><a href="#" class="btn btn-ghost">Cancel</a><button type="submit" class="btn btn-error">Delete Customer</button></div></form>
+</div></dialog>
+
+<!-- 186: Record reviewed alias (source=ACME LTD, target=Acme Ltd bound; reason entered) -->
+<dialog class="modal" id="record-alias" aria-labelledby="record-alias-title" data-can-panel="modal"><div class="modal-box">
+  <header class="can-panel-heading"><h3 id="record-alias-title" class="text-lg font-bold">Record reviewed alias</h3><a href="#" class="btn btn-sm btn-circle" aria-label="Close">✕</a></header>
+  <p class="can-card-meta"><strong>Source reference</strong> ACME LTD (archived) <span aria-hidden="true">→</span> <strong>Target customer</strong> Acme Ltd</p>
+  <form class="can-form" method="POST" action="#">
+    <fieldset class="fieldset"><label class="label" for="al-reason">Reason</label><textarea id="al-reason" class="textarea w-full" aria-required="true"></textarea></fieldset>
+    <div class="flex gap-2" data-can-form-actions><a href="#" class="btn btn-ghost">Cancel</a><button type="submit" class="btn btn-primary">Record reviewed alias</button></div>
+  </form>
+</div></dialog>
+
+<!-- 189: Recover company administration (account, reason) -->
+<dialog class="modal" id="recover-company" aria-labelledby="recover-company-title" data-can-panel="modal"><div class="modal-box">
+  <header class="can-panel-heading"><h3 id="recover-company-title" class="text-lg font-bold">Recover company administration</h3><a href="#" class="btn btn-sm btn-circle" aria-label="Close">✕</a></header>
+  <form class="can-form" method="POST" action="#">
+    <fieldset class="fieldset"><label class="label" for="rc-account">Account</label>
+      <select id="rc-account" class="select w-full" aria-required="true"><option value="">Choose an account</option><option>jane.smith@acme.example</option></select></fieldset>
+    <fieldset class="fieldset"><label class="label" for="rc-reason">Reason</label><textarea id="rc-reason" class="textarea w-full" aria-required="true"></textarea></fieldset>
+    <div class="flex gap-2" data-can-form-actions><a href="#" class="btn btn-ghost">Cancel</a><button type="submit" class="btn btn-primary">Recover company administration</button></div>
+  </form>
+</div></dialog>
+
+<!-- 202: Edit Contact (name, email, phone, external_id) -->
+<dialog class="modal" id="edit-contact" aria-labelledby="edit-contact-title" data-can-panel="modal"><div class="modal-box">
+  <header class="can-panel-heading"><h3 id="edit-contact-title" class="text-lg font-bold">Edit Contact</h3><a href="#" class="btn btn-sm btn-circle" aria-label="Close">✕</a></header>
+  <form class="can-form" method="POST" action="#">
+    <fieldset class="fieldset"><label class="label" for="ect-name">Name</label><input id="ect-name" class="input w-full" value="Jane Smith"></fieldset>
+    <fieldset class="fieldset"><label class="label" for="ect-email">Email</label><input id="ect-email" type="email" class="input w-full" value="jane.smith@acme.example"></fieldset>
+    <fieldset class="fieldset"><label class="label" for="ect-phone">Phone</label><input id="ect-phone" class="input w-full" value="+31 20 555 0101"></fieldset>
+    <fieldset class="fieldset"><label class="label" for="ect-ext">External identity</label><input id="ect-ext" class="input w-full"></fieldset>
+    <div class="flex gap-2" data-can-form-actions><a href="#" class="btn btn-ghost">Cancel</a><button type="submit" class="btn btn-primary">Save</button></div>
+  </form>
+</div></dialog>
+
+<!-- 203: Delete Contact -->
+<dialog class="modal" id="delete-contact" aria-labelledby="delete-contact-title" data-can-panel="modal"><div class="modal-box">
+  <header class="can-panel-heading"><h3 id="delete-contact-title" class="text-lg font-bold">Delete Contact</h3><a href="#" class="btn btn-sm btn-circle" aria-label="Close">✕</a></header>
+  <p>Delete Jane Smith? Deals and activity that mention her stay attributable.</p>
+  <form method="POST" action="#"><div class="flex gap-2" data-can-form-actions><a href="#" class="btn btn-ghost">Cancel</a><button type="submit" class="btn btn-error">Delete Contact</button></div></form>
+</div></dialog>
+
+<!-- 204: Create Deal (customer, contact bound; create_fields title, location, value, seats, desired_start, duration, workspace, source, next_action, notes) -->
+<dialog class="modal" id="create-deal" aria-labelledby="create-deal-title" data-can-panel="modal"><div class="modal-box">
+  <header class="can-panel-heading"><h3 id="create-deal-title" class="text-lg font-bold">Create Deal</h3><a href="#" class="btn btn-sm btn-circle" aria-label="Close">✕</a></header>
+  <p class="can-card-meta"><strong>Customer</strong> Acme Ltd · <strong>Contact</strong> Jane Smith</p>
+  <form class="can-form" method="POST" action="#">
+    <fieldset class="fieldset"><label class="label" for="cd-title">Title</label><input id="cd-title" class="input w-full" aria-required="true"></fieldset>
+    <fieldset class="fieldset"><label class="label" for="cd-location">Location</label><select id="cd-location" class="select w-full" aria-required="true"><option>Riverside Workspace</option></select></fieldset>
+    <fieldset class="fieldset"><label class="label" for="cd-value">Value (EUR)</label><input id="cd-value" type="number" step="0.01" min="0" class="input w-full" aria-required="true"></fieldset>
+    <fieldset class="fieldset"><label class="label" for="cd-seats">Seats</label><input id="cd-seats" type="number" min="1" class="input w-full" value="1"></fieldset>
+    <fieldset class="fieldset"><label class="label" for="cd-start">Desired start date</label><input id="cd-start" type="date" class="input w-full"></fieldset>
+    <fieldset class="fieldset"><label class="label" for="cd-duration">Desired duration</label><input id="cd-duration" class="input w-full"></fieldset>
+    <fieldset class="fieldset"><label class="label" for="cd-workspace">Workspace needs</label><textarea id="cd-workspace" class="textarea w-full"></textarea></fieldset>
+    <fieldset class="fieldset"><label class="label" for="cd-source">Source reference</label><input id="cd-source" class="input w-full"></fieldset>
+    <fieldset class="fieldset"><label class="label" for="cd-next">Next action time</label><input id="cd-next" type="datetime-local" class="input w-full"></fieldset>
+    <fieldset class="fieldset"><label class="label" for="cd-notes">Notes</label><textarea id="cd-notes" class="textarea w-full"></textarea></fieldset>
+    <div class="flex gap-2" data-can-form-actions><a href="#" class="btn btn-ghost">Cancel</a><button type="submit" class="btn btn-primary">Create Deal</button></div>
+  </form>
+</div></dialog>
+
+<!-- 235-244: Advance stage -->
+<dialog class="modal" id="advance-stage" aria-labelledby="advance-stage-title" data-can-panel="modal"><div class="modal-box">
+  <header class="can-panel-heading"><h3 id="advance-stage-title" class="text-lg font-bold">Advance stage</h3><a href="#" class="btn btn-sm btn-circle" aria-label="Close">✕</a></header>
+  <form class="can-form" method="POST" action="#">
+    <fieldset class="fieldset">
+      <legend class="fieldset-legend">New stage</legend>
+      <span class="label">Sales stage</span>
+      <label class="label"><input type="radio" class="radio" name="stage" value="lead"> Lead</label>
+      <label class="label"><input type="radio" class="radio" name="stage" value="qualified"> Qualified</label>
+      <label class="label"><input type="radio" class="radio" name="stage" value="proposal" checked> Proposal</label>
+      <label class="label"><input type="radio" class="radio" name="stage" value="won"> Won</label>
+      <label class="label"><input type="radio" class="radio" name="stage" value="lost"> Lost</label>
+    </fieldset>
+    <div class="flex gap-2" data-can-form-actions><a href="#" class="btn btn-ghost">Cancel</a><button type="submit" class="btn btn-primary">Advance stage</button></div>
+  </form>
+</div></dialog>
+
+<!-- 245-258: Record won opportunity (exactly one of booking or term) -->
+<dialog class="modal" id="record-win" aria-labelledby="record-win-title" data-can-panel="modal"><div class="modal-box">
+  <header class="can-panel-heading"><h3 id="record-win-title" class="text-lg font-bold">Record won opportunity</h3><a href="#" class="btn btn-sm btn-circle" aria-label="Close">✕</a></header>
+  <div role="alert" class="alert alert-info"><span>Winning records an existing booking or paid term; it reserves no space and confirms no payment.</span></div>
+  <form class="can-form" method="POST" action="#">
+    <fieldset class="fieldset">
+      <legend class="fieldset-legend">Sale evidence</legend>
+      <label class="label" for="win-booking">Booking</label>
+      <select id="win-booking" name="booking" class="select w-full"><option value="" selected>None</option><option>Day office 3, 1 Dec 2026 – 28 Feb 2027 (confirmed)</option></select>
+      <label class="label" for="win-term">Membership term</label>
+      <select id="win-term" name="term" class="select w-full"><option value="" selected>None</option></select>
+      <p class="label">Choose exactly one.</p>
+    </fieldset>
+    <div class="flex gap-2" data-can-form-actions><a href="#" class="btn btn-ghost">Cancel</a><button type="submit" class="btn btn-primary">Record won opportunity</button></div>
+  </form>
+</div></dialog>
+
+<!-- 259-267: Record lost opportunity -->
+<dialog class="modal" id="record-loss" aria-labelledby="record-loss-title" data-can-panel="modal"><div class="modal-box">
+  <header class="can-panel-heading"><h3 id="record-loss-title" class="text-lg font-bold">Record lost opportunity</h3><a href="#" class="btn btn-sm btn-circle" aria-label="Close">✕</a></header>
+  <form class="can-form" method="POST" action="#">
+    <fieldset class="fieldset"><legend class="fieldset-legend">Loss reason</legend>
+      <label class="label" for="loss-reason">Reason</label><textarea id="loss-reason" class="textarea w-full" aria-required="true"></textarea></fieldset>
+    <div class="flex gap-2" data-can-form-actions><a href="#" class="btn btn-ghost">Cancel</a><button type="submit" class="btn btn-primary">Record lost opportunity</button></div>
+  </form>
+</div></dialog>
+
+<!-- 278-292: Record reviewed link (kind, link, body) -->
+<dialog class="modal" id="reviewed-link" aria-labelledby="reviewed-link-title" data-can-panel="modal"><div class="modal-box">
+  <header class="can-panel-heading"><h3 id="reviewed-link-title" class="text-lg font-bold">Record reviewed link</h3><a href="#" class="btn btn-sm btn-circle" aria-label="Close">✕</a></header>
+  <form class="can-form" method="POST" action="#">
+    <fieldset class="fieldset">
+      <legend class="fieldset-legend">Reviewed link</legend>
+      <span class="label">Kind</span>
+      <!-- ideal: radio kind offers all six Activity kinds; only Tour and Quote pass record_link's guard (line 79). -->
+      <label class="label"><input type="radio" class="radio" name="kind" value="tour" checked> Tour</label>
+      <label class="label"><input type="radio" class="radio" name="kind" value="quote"> Quote</label>
+      <label class="label" for="rl-link">Reviewed source link</label><input id="rl-link" type="url" class="input w-full" aria-required="true">
+      <label class="label" for="rl-body">Body</label><textarea id="rl-body" class="textarea w-full" aria-required="true"></textarea>
+    </fieldset>
+    <div class="flex gap-2" data-can-form-actions><a href="#" class="btn btn-ghost">Cancel</a><button type="submit" class="btn btn-primary">Record reviewed link</button></div>
+  </form>
+</div></dialog>
+
+<!-- 319: Book appointment (type, customer, contact bound; from entered) -->
+<dialog class="modal" id="book-tour" aria-labelledby="book-tour-title" data-can-panel="modal"><div class="modal-box">
+  <header class="can-panel-heading"><h3 id="book-tour-title" class="text-lg font-bold">Book appointment</h3><a href="#" class="btn btn-sm btn-circle" aria-label="Close">✕</a></header>
+  <p class="can-card-meta"><strong>Office tour</strong> · 30 minutes · Acme Ltd · Jane Smith</p>
+  <form class="can-form" method="POST" action="#">
+    <fieldset class="fieldset"><label class="label" for="bk-from">From</label><input id="bk-from" type="datetime-local" class="input w-full" aria-required="true"></fieldset>
+    <div class="flex gap-2" data-can-form-actions><a href="#" class="btn btn-ghost">Cancel</a><button type="submit" class="btn btn-primary">Book appointment</button></div>
+  </form>
+</div></dialog>
+
+<!-- 326: Cancel tour (reason) -->
+<dialog class="modal" id="cancel-tour" aria-labelledby="cancel-tour-title" data-can-panel="modal"><div class="modal-box">
+  <header class="can-panel-heading"><h3 id="cancel-tour-title" class="text-lg font-bold">Cancel tour</h3><a href="#" class="btn btn-sm btn-circle" aria-label="Close">✕</a></header>
+  <form class="can-form" method="POST" action="#">
+    <fieldset class="fieldset"><label class="label" for="ctour-reason">Reason</label><textarea id="ctour-reason" class="textarea w-full" aria-required="true"></textarea></fieldset>
+    <div class="flex gap-2" data-can-form-actions><a href="#" class="btn btn-ghost">Keep tour</a><button type="submit" class="btn btn-primary">Cancel tour</button></div>
+  </form>
+</div></dialog>
+
+<!-- 345: Create Proposal (customer, contact, location, currency bound; issuer, title, valid_days entered) -->
+<dialog class="modal" id="create-proposal" aria-labelledby="create-proposal-title" data-can-panel="modal"><div class="modal-box">
+  <header class="can-panel-heading"><h3 id="create-proposal-title" class="text-lg font-bold">Create Proposal</h3><a href="#" class="btn btn-sm btn-circle" aria-label="Close">✕</a></header>
+  <p class="can-card-meta"><strong>Customer</strong> Acme Ltd · <strong>Contact</strong> Jane Smith · <strong>Location</strong> Riverside Workspace · EUR</p>
+  <form class="can-form" method="POST" action="#">
+    <fieldset class="fieldset"><label class="label" for="cp-title">Title</label><input id="cp-title" class="input w-full" aria-required="true"></fieldset>
+    <fieldset class="fieldset"><label class="label" for="cp-issuer">Issuer</label><input id="cp-issuer" class="input w-full" value="Riverside Workspace B.V." aria-required="true"></fieldset>
+    <fieldset class="fieldset"><label class="label" for="cp-valid">Validity in days</label><input id="cp-valid" type="number" min="1" class="input w-full" value="14"></fieldset>
+    <div class="flex gap-2" data-can-form-actions><a href="#" class="btn btn-ghost">Cancel</a><button type="submit" class="btn btn-primary">Create Proposal</button></div>
+  </form>
+</div></dialog>
+
+<!-- 348: Edit Proposal (title, valid_days) -->
+<dialog class="modal" id="edit-proposal" aria-labelledby="edit-proposal-title" data-can-panel="modal"><div class="modal-box">
+  <header class="can-panel-heading"><h3 id="edit-proposal-title" class="text-lg font-bold">Edit Proposal</h3><a href="#" class="btn btn-sm btn-circle" aria-label="Close">✕</a></header>
+  <form class="can-form" method="POST" action="#">
+    <fieldset class="fieldset"><label class="label" for="ep-title">Title</label><input id="ep-title" class="input w-full" value="Six-seat day office"></fieldset>
+    <fieldset class="fieldset"><label class="label" for="ep-valid">Validity in days</label><input id="ep-valid" type="number" min="1" class="input w-full" value="14"></fieldset>
+    <div class="flex gap-2" data-can-form-actions><a href="#" class="btn btn-ghost">Cancel</a><button type="submit" class="btn btn-primary">Save</button></div>
+  </form>
+</div></dialog>
+
+<!-- 349: Create revision (proposal, seats=deal.seats bound; terms, resource, from, until, quantity entered) -->
+<dialog class="modal" id="create-revision" aria-labelledby="create-revision-title" data-can-panel="modal"><div class="modal-box">
+  <header class="can-panel-heading"><h3 id="create-revision-title" class="text-lg font-bold">Create revision</h3><a href="#" class="btn btn-sm btn-circle" aria-label="Close">✕</a></header>
+  <p class="can-card-meta"><strong>Seats</strong> 6 (from the deal)</p>
+  <form class="can-form" method="POST" action="#">
+    <fieldset class="fieldset"><label class="label" for="cr-terms">Terms</label><textarea id="cr-terms" class="textarea w-full" aria-required="true"></textarea></fieldset>
+    <fieldset class="fieldset"><label class="label" for="cr-resource">Resource reference</label><input id="cr-resource" class="input w-full"></fieldset>
+    <fieldset class="fieldset"><label class="label" for="cr-from">Start</label><input id="cr-from" type="datetime-local" class="input w-full" aria-required="true"></fieldset>
+    <fieldset class="fieldset"><label class="label" for="cr-until">End</label><input id="cr-until" type="datetime-local" class="input w-full" aria-required="true"></fieldset>
+    <fieldset class="fieldset"><label class="label" for="cr-qty">Capacity units</label><input id="cr-qty" type="number" min="1" class="input w-full" value="1"></fieldset>
+    <div class="flex gap-2" data-can-form-actions><a href="#" class="btn btn-ghost">Cancel</a><button type="submit" class="btn btn-primary">Create revision</button></div>
+  </form>
+</div></dialog>
+</body>
+</html>

@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<!--
+Draft HTML: CanRent /workspace/reservations, populated state.
+  Source: ../CanRent.can lines 1639-1734. Requirements: ../CanRent.md, "Pages and Interactions".
+  Scene: Mon 9 Nov 2026, 10:20 at Main. Jordan Smith is a reservation manager. Desk pool is selected;
+  a repair block on desk row B from Thu 12 Nov conflicts with a Harbour Legal booking.
+  Only the first tab panel is visible until another tab is chosen; every panel is populated.
+  Shell: ../../../shared/html/shell.html. Rules: ../../../shared/html/README.md.
+-->
+<html lang="en" dir="ltr" data-theme="can-light-blue">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../../packages/ui/dist/browser/can-style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Manage availability, current holds and affected downtime.">
+<title>Reservations — CanRent</title>
+</head>
+<body class="density-comfortable">
+<div class="drawer lg:drawer-open">
+  <input id="can-drawer" type="checkbox" class="drawer-toggle">
+  <div class="drawer-content">
+    <div class="navbar lg:hidden">
+      <label for="can-drawer" class="btn btn-square btn-ghost">
+        <span class="sr-only">Open menu</span>
+        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+      </label>
+    </div>
+
+    <main id="can-main">
+      <header class="can-page-heading">
+        <h1 class="text-3xl font-bold">Reservations</h1>
+        <p>Manage availability, current holds and affected downtime.</p>
+      </header>
+      <!-- 1642: breadcrumbs -->
+      <nav aria-label="Breadcrumb"><div class="breadcrumbs"><ul>
+        <li><a href="workspace.html">CanRent</a></li>
+        <li><span aria-current="page">Reservations</span></li>
+      </ul></div></nav>
+      <!-- 1643: card "Availability and booking evidence" -->
+      <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+        <h2 class="card-title">Availability and booking evidence</h2>
+          <!-- 1644: filter=location,active defaults={location=preferences.location} -->
+          <form method="get" action="#" role="search" class="can-search">
+            <label class="fieldset-label">Location<select name="location" class="select w-full"><option>All locations</option><option selected>Main</option></select></label>
+            <label class="fieldset-label">Active<select name="active" class="select w-full"><option selected>Any</option><option>Yes</option><option>No</option></select></label>
+            <button type="submit" class="btn">Apply</button>
+          </form>
+          <!-- 1644: list Resource display=split -->
+          <ul class="list" aria-label="Resources">
+            <li class="list-row"><div class="can-row-content"><a href="#">Room</a> · Meeting room · capacity 1</div></li>
+            <li class="list-row"><div class="can-row-content"><a href="#">Board room</a> · Meeting room · capacity 1</div></li>
+            <li class="list-row" aria-current="true"><div class="can-row-content"><a href="#resource-details">Desk pool</a> · Desk · shared capacity 6</div></li>
+            <li class="list-row"><div class="can-row-content"><a href="#">Studio office</a> · Office · capacity 1</div></li>
+          </ul>
+          <nav aria-label="Resource pages"><div class="join">
+            <span class="join-item btn btn-disabled">Previous</span>
+            <span class="join-item btn btn-active" aria-current="page">1</span>
+            <span class="join-item btn btn-disabled">Next</span>
+          </div></nav>
+
+          <!-- Selected resource (the split panel's content, stacked under the list). -->
+          <section id="resource-details" class="card bg-base-100" data-can-card aria-labelledby="resource-details-title"><div class="card-body">
+            <h3 id="resource-details-title" class="card-title">Desk pool</h3>
+            <p class="can-card-meta"><strong>Location</strong> Main <span aria-hidden="true">·</span> <strong>Resource type</strong> Desk <span aria-hidden="true">·</span> <strong>Shared capacity</strong> Yes, 6 desks <span aria-hidden="true">·</span> <strong>Timezone</strong> Europe/Brussels</p>
+            <!-- 1645: primary "Edit Resource" action=Resource.update.
+                 ideal: Resource CRUD is by=catalog_owner (CanRent.can:336) but this page requires reservation_manager
+                 (line 1641), so a manager who isn't also a catalog owner gets a button that is always refused.
+                 Hidden here; proposed .can change: drop it from this page, or gate it with require catalog_owner. -->
+            <!-- 1646: tabs. The runtime's tabs binder keeps aria-selected on the checked tab. -->
+            <div class="tabs tabs-border" role="tablist" data-can-tabs>
+            <input type="radio" class="tab" role="tab" id="rt-windows" name="resource-tabs" value="windows" aria-label="Resource windows" aria-controls="rp-windows" aria-selected="true" checked />
+            <div class="tab-content" role="tabpanel" id="rp-windows" aria-labelledby="rt-windows">
+              <!-- 1648: card "Resource windows" -->
+              <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+                <h4 class="card-title">Resource windows</h4>
+                <!-- 1649-1655: primary "Create DayCalendar" (calendar day, opens, closes, closed, radio fold) -->
+                <form class="can-form" method="POST" action="#" aria-label="Create DayCalendar">
+                  <fieldset class="fieldset">
+                    <legend class="fieldset-legend">Create DayCalendar</legend>
+                    <div class="grid gap-4 sm:grid-cols-2">
+                    <fieldset class="fieldset"><label class="label" for="dc-day">Day</label><input id="dc-day" name="dc-day" type="date" class="input w-full" aria-required="true"></fieldset>
+                    <fieldset class="fieldset"><label class="label" for="dc-opens">Opens</label><input id="dc-opens" name="dc-opens" type="text" class="input w-full" value="09:00"></fieldset>
+                    <fieldset class="fieldset"><label class="label" for="dc-closes">Closes</label><input id="dc-closes" name="dc-closes" type="text" class="input w-full" value="18:00"></fieldset>
+                    <fieldset class="fieldset"><label class="label"><input id="dc-closed" name="dc-closed" type="checkbox" class="checkbox"> Closed</label></fieldset>
+                    <fieldset class="fieldset"><legend class="fieldset-legend">Repeated local time</legend>
+                      <label class="label"><input type="radio" class="radio" name="fold" value="earlier" checked> Earlier occurrence</label>
+                      <label class="label"><input type="radio" class="radio" name="fold" value="later"> Later occurrence</label></fieldset>
+                    </div>
+                  </fieldset>
+                  <div class="flex gap-2"><button type="submit" class="btn btn-primary" data-can-standard-submit>Create DayCalendar</button></div>
+                </form>
+                <!-- 1656: table row.DayCalendar columns=day,opens,closes,closed -->
+                <div class="can-table-scroll"><table class="table">
+                  <thead><tr><th>Day</th><th>Opens</th><th>Closes</th><th>Closed</th><th><span class="sr-only">Actions</span></th></tr></thead>
+                  <tbody>
+                    <tr><td><time datetime="2026-12-24">Thu 24 Dec 2026</time></td><td>09:00</td><td>13:00</td><td>No</td><td><div class="can-row-actions"><a class="btn btn-sm" href="#edit-day-1">Edit DayCalendar</a></div></td></tr>
+                    <tr><td><time datetime="2026-12-25">Fri 25 Dec 2026</time></td><td>09:00</td><td>18:00</td><td>Yes</td><td><div class="can-row-actions"><a class="btn btn-sm" href="#edit-day-2">Edit DayCalendar</a></div></td></tr>
+                  </tbody>
+                </table></div>
+                <nav aria-label="Day calendar pages"><div class="join">
+                  <span class="join-item btn btn-disabled">Previous</span>
+                  <span class="join-item btn btn-active" aria-current="page">1</span>
+                  <span class="join-item btn btn-disabled">Next</span>
+                </div></nav>
+                <!-- 1659-1664: primary "Create Window" -->
+                <form class="can-form" method="POST" action="#" aria-label="Create Window">
+                  <fieldset class="fieldset">
+                    <legend class="fieldset-legend">Create Window</legend>
+                    <div class="grid gap-4 sm:grid-cols-2">
+                    <fieldset class="fieldset"><label class="label" for="w-from">From</label><input id="w-from" name="w-from" type="datetime-local" class="input w-full" aria-required="true"><span>Europe/Brussels</span></fieldset>
+                    <fieldset class="fieldset"><label class="label" for="w-until">Until</label><input id="w-until" name="w-until" type="datetime-local" class="input w-full" aria-required="true"><span>Europe/Brussels</span></fieldset>
+                    <fieldset class="fieldset"><label class="label"><input id="w-closed" name="w-closed" type="checkbox" class="checkbox"> Closed</label></fieldset>
+                    <fieldset class="fieldset"><label class="label" for="w-reason">Reason</label><textarea id="w-reason" name="w-reason" class="textarea w-full"></textarea></fieldset>
+                    </div>
+                  </fieldset>
+                  <div class="flex gap-2"><button type="submit" class="btn btn-primary" data-can-standard-submit>Create Window</button></div>
+                </form>
+                <!-- 1665: table row.Window columns=from,until,closed,reason -->
+                <div class="can-table-scroll"><table class="table">
+                  <thead><tr><th>From</th><th>Until</th><th>Closed</th><th>Reason</th><th><span class="sr-only">Actions</span></th></tr></thead>
+                  <tbody>
+                    <tr><td><time datetime="2026-10-01T00:00">Thu 1 Oct 2026, 00:00</time></td><td><time datetime="2027-01-01T00:00">Fri 1 Jan 2027, 00:00</time></td><td>No</td><td>—</td><td><div class="can-row-actions"><a class="btn btn-sm" href="#edit-window-1">Edit Window</a></div></td></tr>
+                    <tr><td><time datetime="2026-12-28T00:00">Mon 28 Dec 2026, 00:00</time></td><td><time datetime="2027-01-02T00:00">Sat 2 Jan 2027, 00:00</time></td><td>Yes</td><td>Year-end closure</td><td><div class="can-row-actions"><a class="btn btn-sm" href="#edit-window-2">Edit Window</a></div></td></tr>
+                  </tbody>
+                </table></div>
+                <nav aria-label="Window pages"><div class="join">
+                  <span class="join-item btn btn-disabled">Previous</span>
+                  <span class="join-item btn btn-active" aria-current="page">1</span>
+                  <span class="join-item btn btn-disabled">Next</span>
+                </div></nav>
+              </div></section>
+            </div>
+            <input type="radio" class="tab" role="tab" id="rt-outcomes" name="resource-tabs" value="outcomes" aria-label="Booking outcomes" aria-controls="rp-outcomes" aria-selected="false" />
+            <div class="tab-content" role="tabpanel" id="rp-outcomes" aria-labelledby="rt-outcomes">
+              <!-- 1670: board row.Booking by=status columns=customer,from,until,quantity,payment,allowance -->
+              <div class="can-board">
+                <section data-group="held"><h4 class="font-bold">Held</h4><ul class="list"><li class="card bg-base-100" data-can-card><div class="card-body"><strong>Example company</strong><span>Fri 13 Nov 09:00–18:00</span><span>Quantity 1</span><span>Unpaid · Not required</span></div></li></ul></section>
+                <section data-group="confirmed"><h4 class="font-bold">Confirmed</h4><ul class="list"><li class="card bg-base-100" data-can-card><div class="card-body"><strong>Example company</strong><span>Mon 9 Nov 10:30–17:00</span><span>Quantity 1</span><span>Paid · Not required</span></div></li><li class="card bg-base-100" data-can-card><div class="card-body"><strong>Example company</strong><span>Thu 12 Nov 09:00–Fri 13 Nov 18:00</span><span>Quantity 1</span><span>Included or free · Consumed</span></div></li></ul></section>
+                <section data-group="occupied"><h4 class="font-bold">Occupied</h4><ul class="list"><li class="card bg-base-100" data-can-card><div class="card-body"><strong>Northwind Studio</strong><span>Mon 9 Nov 08:00–18:00</span><span>Quantity 3</span><span>On approved account · Not required</span></div></li></ul></section>
+                <section data-group="review"><h4 class="font-bold">Review required</h4><ul class="list"><li class="card bg-base-100" data-can-card><div class="card-body"><strong>Harbour Legal</strong><span>Thu 12 Nov 09:00–18:00</span><span>Quantity 1</span><span>Paid · Not required</span></div></li></ul></section>
+              </div>
+              <details class="collapse collapse-arrow bg-base-200">
+                <summary class="collapse-title">Booking history</summary>
+                <div class="collapse-content">
+                  <ul class="timeline timeline-vertical timeline-compact">
+                    <li><div class="timeline-middle">•</div><div class="timeline-end">10:24 · Sam Lee · Checked in Northwind Studio (3 desks)</div></li>
+                    <li><hr><div class="timeline-middle">•</div><div class="timeline-end">08:12 · Conflict recorded: Harbour Legal on Thu 12 Nov overlaps the desk row B repair block</div></li>
+                  </ul>
+                </div>
+              </details>
+              <nav aria-label="Booking pages"><div class="join">
+                <span class="join-item btn btn-disabled">Previous</span>
+                <span class="join-item btn btn-active" aria-current="page">1</span>
+                <span class="join-item btn btn-disabled">Next</span>
+              </div></nav>
+            </div>
+            <input type="radio" class="tab" role="tab" id="rt-capacity" name="resource-tabs" value="capacity" aria-label="Capacity and desks" aria-controls="rp-capacity" aria-selected="false" />
+            <div class="tab-content" role="tabpanel" id="rp-capacity" aria-labelledby="rt-capacity">
+              <!-- 1674: card "Capacity and desks" -->
+              <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+                <h4 class="card-title">Capacity and desks</h4>
+                <!-- 1675-1679: primary "Revise pooled capacity" (capacity input placed) -->
+                <form class="can-form" method="POST" action="#" aria-label="Revise pooled capacity">
+                  <fieldset class="fieldset">
+                    <legend class="fieldset-legend">Revise pooled capacity</legend>
+                    <div class="grid gap-4 sm:grid-cols-2">
+                    <fieldset class="fieldset"><label class="label" for="rc-capacity">Capacity</label><input id="rc-capacity" name="rc-capacity" type="number" class="input w-full" value="6" aria-required="true" min="1"></fieldset>
+                    <fieldset class="fieldset"><label class="label" for="rc-reason">Reason</label><textarea id="rc-reason" name="rc-reason" class="textarea w-full" aria-required="true"></textarea></fieldset>
+                    </div>
+                  </fieldset>
+                  <div class="flex gap-2"><button type="submit" class="btn btn-primary" data-can-standard-submit>Revise pooled capacity</button></div>
+                </form>
+                <!-- 1680: table row.CapacityRevision columns=capacity,effective,reason -->
+                <div class="can-table-scroll"><table class="table">
+                  <thead><tr><th>Capacity</th><th>Effective at</th><th>Reason</th></tr></thead>
+                  <tbody>
+                    <tr><td>6</td><td><time datetime="2026-10-01T09:00">Thu 1 Oct 2026, 09:00</time></td><td>Opened desk row B</td></tr>
+                  </tbody>
+                </table></div>
+                <nav aria-label="Capacity revision pages"><div class="join">
+                  <span class="join-item btn btn-disabled">Previous</span>
+                  <span class="join-item btn btn-active" aria-current="page">1</span>
+                  <span class="join-item btn btn-disabled">Next</span>
+                </div></nav>
+                <!-- 1682-1685: primary "Create Desk" -->
+                <form class="can-form" method="POST" action="#" aria-label="Create Desk">
+                  <fieldset class="fieldset">
+                    <legend class="fieldset-legend">Create Desk</legend>
+                    <div class="grid gap-4 sm:grid-cols-2">
+                    <fieldset class="fieldset"><label class="label" for="dk-name">Name</label><input id="dk-name" name="dk-name" type="text" class="input w-full" aria-required="true"></fieldset>
+                    <fieldset class="fieldset"><label class="label"><input id="dk-active" name="dk-active" type="checkbox" class="checkbox" checked> Active</label></fieldset>
+                    </div>
+                  </fieldset>
+                  <div class="flex gap-2"><button type="submit" class="btn btn-primary" data-can-standard-submit>Create Desk</button></div>
+                </form>
+                <!-- 1686: table row.Desk columns=name,active -->
+                <div class="can-table-scroll"><table class="table">
+                  <thead><tr><th>Name</th><th>Active</th><th><span class="sr-only">Actions</span></th></tr></thead>
+                  <tbody>
+                    <tr><td>D1</td><td>Yes</td><td><div class="can-row-actions"><a class="btn btn-sm" href="#edit-desk-1">Edit Desk</a></div></td></tr>
+                    <tr><td>D2</td><td>Yes</td><td><div class="can-row-actions"><a class="btn btn-sm" href="#edit-desk-2">Edit Desk</a></div></td></tr>
+                    <tr><td>D3</td><td>Yes</td><td><div class="can-row-actions"><a class="btn btn-sm" href="#edit-desk-3">Edit Desk</a></div></td></tr>
+                    <tr><td>D4</td><td>Yes</td><td><div class="can-row-actions"><a class="btn btn-sm" href="#edit-desk-4">Edit Desk</a></div></td></tr>
+                    <tr><td>D5</td><td>Yes</td><td><div class="can-row-actions"><a class="btn btn-sm" href="#edit-desk-5">Edit Desk</a></div></td></tr>
+                    <tr><td>D6</td><td>No</td><td><div class="can-row-actions"><a class="btn btn-sm" href="#edit-desk-6">Edit Desk</a></div></td></tr>
+                  </tbody>
+                </table></div>
+                <nav aria-label="Desk pages"><div class="join">
+                  <span class="join-item btn btn-disabled">Previous</span>
+                  <span class="join-item btn btn-active" aria-current="page">1</span>
+                  <span class="join-item btn btn-disabled">Next</span>
+                </div></nav>
+                <!-- 1689-1693: list row.VenueReservation -->
+                <h5 class="font-bold">Appointment venue reservations</h5>
+                <p role="status">No venue reservations</p>
+                <!-- 1694-1698: list row.QuoteHold -->
+                <h5 class="font-bold">Quoted capacity holds</h5>
+                <p role="status">No quote holds</p>
+                <!-- 1699-1702: list row.ReservationFence -->
+                <h5 class="font-bold">Closed quote revisions</h5>
+                <p role="status">No closed quote revisions</p>
+                <!-- 1703: alert "Conflicts need manager review".
+                     ideal: the alert is unconditional, so it also shows when there are no conflicts.
+                     Proposed .can change: require any(row.Conflict as c, not c.resolved) on the alert. -->
+                <div role="alert" class="alert alert-warning"><span>Conflicts need manager review</span></div>
+                <!-- 1704-1712: list row.Conflict where not resolved -->
+                <ul class="list" aria-label="Unresolved conflicts">
+                  <li class="list-row" data-can-row-actions><div class="can-row-content"><strong>Harbour Legal · Thu 12 Nov, 09:00–18:00</strong><br>Desk row B is blocked for repair; 1 of 1 desks can't be guaranteed.</div>
+                    <div class="can-row-actions"><a class="btn btn-sm" href="#conflict-resolve">Resolve reservation conflict</a></div></li>
+                </ul>
+                <nav aria-label="Conflict pages"><div class="join">
+                  <span class="join-item btn btn-disabled">Previous</span>
+                  <span class="join-item btn btn-active" aria-current="page">1</span>
+                  <span class="join-item btn btn-disabled">Next</span>
+                </div></nav>
+              </div></section>
+            </div>
+            <input type="radio" class="tab" role="tab" id="rt-repair" name="resource-tabs" value="repair" aria-label="Repair blocks and restoration" aria-controls="rp-repair" aria-selected="false" />
+            <div class="tab-content" role="tabpanel" id="rp-repair" aria-labelledby="rt-repair">
+              <!-- 1714: card "Repair blocks and restoration" -->
+              <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+                <h4 class="card-title">Repair blocks and restoration</h4>
+                <!-- 1715: primary "Block for repair" opens=repair_block -->
+                <div class="can-primary-actions"><a class="btn" href="#repair-block">Block for repair</a></div>
+                <!-- 1723-1733: list row.Downtime -->
+                <ul class="list" aria-label="Repair blocks">
+                  <li class="list-row" data-can-row-actions><div class="can-row-content">
+                    <!-- 1724: text row.active renders a bare Yes/No. ideal: caption it ("Active block"). -->
+                    <p><span class="badge badge-warning">Active</span> <time datetime="2026-11-12T08:00">Thu 12 Nov 2026, 08:00</time> – until restored</p>
+                    <p>Leaking ceiling over desk row B · verified by — · verification —</p>
+                    <label for="downtime-source">Source reference</label><input type="text" class="input" id="downtime-source" readonly value="repair-desk-row-b">
+                  </div>
+                    <div class="can-row-actions"><div class="can-action-menu" data-can-action-menu>
+                      <button type="button" class="btn btn-ghost can-action-menu-trigger" popovertarget="downtime-more" aria-label="More actions"><span aria-hidden="true">⋯</span></button>
+                      <div id="downtime-more" popover class="can-action-menu-popover" data-can-action-menu-popover>
+                        <ul class="menu" aria-label="More actions"><li><a class="btn" href="#downtime-restore">Restore availability</a></li></ul>
+                      </div></div></div></li>
+                </ul>
+                <nav aria-label="Repair block pages"><div class="join">
+                  <span class="join-item btn btn-disabled">Previous</span>
+                  <span class="join-item btn btn-active" aria-current="page">1</span>
+                  <span class="join-item btn btn-disabled">Next</span>
+                </div></nav>
+              </div></section>
+            </div>
+            </div>
+          </div></section>
+      </div></section>
+    </main>
+  </div>
+
+  <div class="drawer-side">
+    <label for="can-drawer" class="drawer-overlay" aria-label="Close menu"></label>
+    <aside class="can-sidebar w-64 min-h-full bg-base-200 flex flex-col">
+      <div class="can-brand px-4 py-3 text-lg font-bold">CanRent</div>
+      <nav class="flex-1 overflow-y-auto" aria-label="Pages">
+        <!-- Sidebar order from CanRent.md "Pages and Interactions"; pages without a draft link to #. -->
+        <ul class="menu">
+          <li><a href="workspace.html">Available workspace</a></li>
+          <li><a href="my-bookings.html">My bookings</a></li>
+          <li><a href="arrivals.html">Workspace arrivals</a></li>
+          <li><a href="#">Local occupancy</a></li>
+          <li><a href="reservations.html" class="menu-active" aria-current="page">Reservations</a></li>
+          <li><a href="#">Workspace catalog</a></li>
+          <li><a href="#">Resource catalog</a></li>
+          <li><a href="#">Booking finance exceptions</a></li>
+          <li><a href="#">Historical booking evidence</a></li>
+        </ul>
+      </nav>
+      <div class="can-account dropdown dropdown-top p-4">
+        <button type="button" class="can-account-toggle btn btn-ghost btn-block" title="Jordan Smith" aria-label="Jordan Smith — Settings">
+          <span class="can-account-avatar badge badge-neutral" aria-hidden="true">J</span>
+          <span class="can-account-label">Jordan Smith · Main</span>
+          <svg class="can-account-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3h6l1 3 3 1 2 5-2 5-3 1-1 3H9l-1-3-3-1-2-5 2-5 3-1 1-3Z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+        <ul tabindex="0" class="dropdown-content menu bg-base-100 rounded-box w-64 p-2 shadow">
+          <li><label for="can-settings">Settings</label></li>
+          <li><form method="POST" action="#"><button type="submit">Sign out</button></form></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- Settings, with CanRent's personal preferences (lines 1463, 1921: location; line 12: arrival instructions). -->
+<input id="can-settings" type="checkbox" class="modal-toggle">
+<div class="modal">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="can-settings-title">
+    <label for="can-settings" class="btn btn-sm btn-circle absolute right-2 top-2" aria-label="Close">✕</label>
+    <h2 id="can-settings-title" class="text-xl font-bold">Settings</h2>
+    <section class="can-settings-sidebar">
+      <ul class="menu">
+        <li><button type="button">Account</button></li>
+        <li><button type="button">Language</button></li>
+        <li><button type="button">Appearance</button></li>
+        <li><button type="button" aria-current="true">Workspace</button></li>
+      </ul>
+    </section>
+    <section class="can-settings-panel" role="region" aria-label="Workspace">
+      <form class="can-form" method="POST" action="#">
+        <fieldset class="fieldset"><label class="label" for="pref-location">Location</label>
+          <select id="pref-location" name="location" class="select w-full"><option value="">All locations</option><option selected>Main</option></select></fieldset>
+        <fieldset class="fieldset"><label class="label"><input type="checkbox" class="toggle" name="arrival_open"> Show arrival instructions</label></fieldset>
+        <div class="flex gap-2">
+          <button type="submit" class="btn btn-primary" data-can-standard-submit>Save</button>
+          <button type="submit" class="btn btn-ghost" name="_reset" value="1">Reset to defaults</button>
+        </div>
+      </form>
+    </section>
+  </div>
+</div>
+
+<!-- 1657: Edit DayCalendar 2026-12-24 -->
+<dialog class="modal" id="edit-day-1" aria-labelledby="edit-day-1-title" data-can-panel="modal"><div class="modal-box">
+  <header class="can-panel-heading"><h3 id="edit-day-1-title" class="text-lg font-bold">Edit DayCalendar</h3><a href="#" class="btn btn-sm btn-circle" aria-label="Close">✕</a></header>
+  <form class="can-form" method="POST" action="#">
+    <fieldset class="fieldset"><label class="label" for="ed1-day">Day</label><input id="ed1-day" name="ed1-day" type="date" class="input w-full" value="2026-12-24"></fieldset>
+    <fieldset class="fieldset"><label class="label" for="ed1-opens">Opens</label><input id="ed1-opens" name="ed1-opens" type="text" class="input w-full" value="09:00"></fieldset>
+    <fieldset class="fieldset"><label class="label" for="ed1-closes">Closes</label><input id="ed1-closes" name="ed1-closes" type="text" class="input w-full" value="13:00"></fieldset>
+    <fieldset class="fieldset"><label class="label"><input id="ed1-closed" name="ed1-closed" type="checkbox" class="checkbox"> Closed</label></fieldset>
+    <fieldset class="fieldset"><legend class="fieldset-legend">Repeated local time</legend>
+                      <label class="label"><input type="radio" class="radio" name="ed1-fold" value="earlier" checked> Earlier occurrence</label>
+                      <label class="label"><input type="radio" class="radio" name="ed1-fold" value="later"> Later occurrence</label></fieldset>
+    <div class="flex gap-2" data-can-form-actions><a href="#" class="btn btn-ghost">Cancel</a><button type="submit" class="btn btn-primary">Save</button></div>
+  </form>
+</div></dialog>
+<!-- 1657: Edit DayCalendar 2026-12-25 -->
+<dialog class="modal" id="edit-day-2" aria-labelledby="edit-day-2-title" data-can-panel="modal"><div class="modal-box">
+  <header class="can-panel-heading"><h3 id="edit-day-2-title" class="text-lg font-bold">Edit DayCalendar</h3><a href="#" class="btn btn-sm btn-circle" aria-label="Close">✕</a></header>
+  <form class="can-form" method="POST" action="#">
+    <fieldset class="fieldset"><label class="label" for="ed2-day">Day</label><input id="ed2-day" name="ed2-day" type="date" class="input w-full" value="2026-12-25"></fieldset>
+    <fieldset class="fieldset"><label class="label" for="ed2-opens">Opens</label><input id="ed2-opens" name="ed2-opens" type="text" class="input w-full" value="09:00"></fieldset>
+    <fieldset class="fieldset"><label class="label" for="ed2-closes">Closes</label><input id="ed2-closes" name="ed2-closes" type="text" class="input w-full" value="18:00"></fieldset>
+    <fieldset class="fieldset"><label class="label"><input id="ed2-closed" name="ed2-closed" type="checkbox" class="checkbox" checked> Closed</label></fieldset>
+    <fieldset class="fieldset"><legend class="fieldset-legend">Repeated local time</legend>
+                      <label class="label"><input type="radio" class="radio" name="ed2-fold" value="earlier" checked> Earlier occurrence</label>
+                      <label class="label"><input type="radio" class="radio" name="ed2-fold" value="later"> Later occurrence</label></fieldset>
+    <div class="flex gap-2" data-can-form-actions><a href="#" class="btn btn-ghost">Cancel</a><button type="submit" class="btn btn-primary">Save</button></div>
+  </form>
+</div></dialog>
+<!-- 1666: Edit Window 1 -->
+<dialog class="modal" id="edit-window-1" aria-labelledby="edit-window-1-title" data-can-panel="modal"><div class="modal-box">
+  <header class="can-panel-heading"><h3 id="edit-window-1-title" class="text-lg font-bold">Edit Window</h3><a href="#" class="btn btn-sm btn-circle" aria-label="Close">✕</a></header>
+  <form class="can-form" method="POST" action="#">
+    <fieldset class="fieldset"><label class="label" for="ew1-from">From</label><input id="ew1-from" name="ew1-from" type="datetime-local" class="input w-full" value="2026-10-01T00:00"><span>Europe/Brussels</span></fieldset>
+    <fieldset class="fieldset"><label class="label" for="ew1-until">Until</label><input id="ew1-until" name="ew1-until" type="datetime-local" class="input w-full" value="2027-01-01T00:00"><span>Europe/Brussels</span></fieldset>
+    <fieldset class="fieldset"><label class="label"><input id="ew1-closed" name="ew1-closed" type="checkbox" class="checkbox"> Closed</label></fieldset>
+    <fieldset class="fieldset"><label class="label" for="ew1-reason">Reason</label><textarea id="ew1-reason" name="ew1-reason" class="textarea w-full"></textarea></fieldset>
+    <div class="flex gap-2" data-can-form-actions><a href="#" class="btn btn-ghost">Cancel</a><button type="submit" class="btn btn-primary">Save</button></div>
+  </form>
+</div></dialog>
+<!-- 1666: Edit Window 2 -->
+<dialog class="modal" id="edit-window-2" aria-labelledby="edit-window-2-title" data-can-panel="modal"><div class="modal-box">
+  <header class="can-panel-heading"><h3 id="edit-window-2-title" class="text-lg font-bold">Edit Window</h3><a href="#" class="btn btn-sm btn-circle" aria-label="Close">✕</a></header>
+  <form class="can-form" method="POST" action="#">
+    <fieldset class="fieldset"><label class="label" for="ew2-from">From</label><input id="ew2-from" name="ew2-from" type="datetime-local" class="input w-full" value="2026-12-28T00:00"><span>Europe/Brussels</span></fieldset>
+    <fieldset class="fieldset"><label class="label" for="ew2-until">Until</label><input id="ew2-until" name="ew2-until" type="datetime-local" class="input w-full" value="2027-01-02T00:00"><span>Europe/Brussels</span></fieldset>
+    <fieldset class="fieldset"><label class="label"><input id="ew2-closed" name="ew2-closed" type="checkbox" class="checkbox" checked> Closed</label></fieldset>
+    <fieldset class="fieldset"><label class="label" for="ew2-reason">Reason</label><textarea id="ew2-reason" name="ew2-reason" class="textarea w-full">Year-end closure</textarea></fieldset>
+    <div class="flex gap-2" data-can-form-actions><a href="#" class="btn btn-ghost">Cancel</a><button type="submit" class="btn btn-primary">Save</button></div>
+  </form>
+</div></dialog>
+<!-- 1687: Edit Desk D1 -->
+<dialog class="modal" id="edit-desk-1" aria-labelledby="edit-desk-1-title" data-can-panel="modal"><div class="modal-box">
+  <header class="can-panel-heading"><h3 id="edit-desk-1-title" class="text-lg font-bold">Edit Desk D1</h3><a href="#" class="btn btn-sm btn-circle" aria-label="Close">✕</a></header>
+  <form class="can-form" method="POST" action="#">
+    <fieldset class="fieldset"><label class="label" for="edk1-name">Name</label><input id="edk1-name" name="edk1-name" type="text" class="input w-full" value="D1"></fieldset>
+    <fieldset class="fieldset"><label class="label"><input id="edk1-active" name="edk1-active" type="checkbox" class="checkbox" checked> Active</label></fieldset>
+    <div class="flex gap-2" data-can-form-actions><a href="#" class="btn btn-ghost">Cancel</a><button type="submit" class="btn btn-primary">Save</button></div>
+  </form>
+</div></dialog>
+<!-- 1687: Edit Desk D2 -->
+<dialog class="modal" id="edit-desk-2" aria-labelledby="edit-desk-2-title" data-can-panel="modal"><div class="modal-box">
+  <header class="can-panel-heading"><h3 id="edit-desk-2-title" class="text-lg font-bold">Edit Desk D2</h3><a href="#" class="btn btn-sm btn-circle" aria-label="Close">✕</a></header>
+  <form class="can-form" method="POST" action="#">
+    <fieldset class="fieldset"><label class="label" for="edk2-name">Name</label><input id="edk2-name" name="edk2-name" type="text" class="input w-full" value="D2"></fieldset>
+    <fieldset class="fieldset"><label class="label"><input id="edk2-active" name="edk2-active" type="checkbox" class="checkbox" checked> Active</label></fieldset>
+    <div class="flex gap-2" data-can-form-actions><a href="#" class="btn btn-ghost">Cancel</a><button type="submit" class="btn btn-primary">Save</button></div>
+  </form>
+</div></dialog>
+<!-- 1687: Edit Desk D3 -->
+<dialog class="modal" id="edit-desk-3" aria-labelledby="edit-desk-3-title" data-can-panel="modal"><div class="modal-box">
+  <header class="can-panel-heading"><h3 id="edit-desk-3-title" class="text-lg font-bold">Edit Desk D3</h3><a href="#" class="btn btn-sm btn-circle" aria-label="Close">✕</a></header>
+  <form class="can-form" method="POST" action="#">
+    <fieldset class="fieldset"><label class="label" for="edk3-name">Name</label><input id="edk3-name" name="edk3-name" type="text" class="input w-full" value="D3"></fieldset>
+    <fieldset class="fieldset"><label class="label"><input id="edk3-active" name="edk3-active" type="checkbox" class="checkbox" checked> Active</label></fieldset>
+    <div class="flex gap-2" data-can-form-actions><a href="#" class="btn btn-ghost">Cancel</a><button type="submit" class="btn btn-primary">Save</button></div>
+  </form>
+</div></dialog>
+<!-- 1687: Edit Desk D4 -->
+<dialog class="modal" id="edit-desk-4" aria-labelledby="edit-desk-4-title" data-can-panel="modal"><div class="modal-box">
+  <header class="can-panel-heading"><h3 id="edit-desk-4-title" class="text-lg font-bold">Edit Desk D4</h3><a href="#" class="btn btn-sm btn-circle" aria-label="Close">✕</a></header>
+  <form class="can-form" method="POST" action="#">
+    <fieldset class="fieldset"><label class="label" for="edk4-name">Name</label><input id="edk4-name" name="edk4-name" type="text" class="input w-full" value="D4"></fieldset>
+    <fieldset class="fieldset"><label class="label"><input id="edk4-active" name="edk4-active" type="checkbox" class="checkbox" checked> Active</label></fieldset>
+    <div class="flex gap-2" data-can-form-actions><a href="#" class="btn btn-ghost">Cancel</a><button type="submit" class="btn btn-primary">Save</button></div>
+  </form>
+</div></dialog>
+<!-- 1687: Edit Desk D5 -->
+<dialog class="modal" id="edit-desk-5" aria-labelledby="edit-desk-5-title" data-can-panel="modal"><div class="modal-box">
+  <header class="can-panel-heading"><h3 id="edit-desk-5-title" class="text-lg font-bold">Edit Desk D5</h3><a href="#" class="btn btn-sm btn-circle" aria-label="Close">✕</a></header>
+  <form class="can-form" method="POST" action="#">
+    <fieldset class="fieldset"><label class="label" for="edk5-name">Name</label><input id="edk5-name" name="edk5-name" type="text" class="input w-full" value="D5"></fieldset>
+    <fieldset class="fieldset"><label class="label"><input id="edk5-active" name="edk5-active" type="checkbox" class="checkbox" checked> Active</label></fieldset>
+    <div class="flex gap-2" data-can-form-actions><a href="#" class="btn btn-ghost">Cancel</a><button type="submit" class="btn btn-primary">Save</button></div>
+  </form>
+</div></dialog>
+<!-- 1687: Edit Desk D6 -->
+<dialog class="modal" id="edit-desk-6" aria-labelledby="edit-desk-6-title" data-can-panel="modal"><div class="modal-box">
+  <header class="can-panel-heading"><h3 id="edit-desk-6-title" class="text-lg font-bold">Edit Desk D6</h3><a href="#" class="btn btn-sm btn-circle" aria-label="Close">✕</a></header>
+  <form class="can-form" method="POST" action="#">
+    <fieldset class="fieldset"><label class="label" for="edk6-name">Name</label><input id="edk6-name" name="edk6-name" type="text" class="input w-full" value="D6"></fieldset>
+    <fieldset class="fieldset"><label class="label"><input id="edk6-active" name="edk6-active" type="checkbox" class="checkbox"> Active</label></fieldset>
+    <div class="flex gap-2" data-can-form-actions><a href="#" class="btn btn-ghost">Cancel</a><button type="submit" class="btn btn-primary">Save</button></div>
+  </form>
+</div></dialog>
+<!-- 1707-1711: Resolve reservation conflict -->
+<dialog class="modal" id="conflict-resolve" aria-labelledby="conflict-resolve-title" data-can-panel="modal"><div class="modal-box">
+  <header class="can-panel-heading"><h3 id="conflict-resolve-title" class="text-lg font-bold">Resolve reservation conflict</h3><a href="#" class="btn btn-sm btn-circle" aria-label="Close">✕</a></header>
+  <p>Harbour Legal · Desk pool · Thu 12 Nov, 09:00–18:00. Existing reservations are kept; this records how the conflict was handled.</p>
+  <form class="can-form" method="POST" action="#">
+    <fieldset class="fieldset"><label class="label" for="cr-evidence">Evidence</label><textarea id="cr-evidence" name="cr-evidence" class="textarea w-full" aria-required="true" aria-describedby="cr-evidence-hint"></textarea><p id="cr-evidence-hint" class="label">Record what you did, for example the desk you moved the booking to.</p></fieldset>
+    <div class="flex gap-2" data-can-form-actions><a href="#" class="btn btn-ghost">Cancel</a><button type="submit" class="btn btn-primary">Resolve reservation conflict</button></div>
+  </form>
+</div></dialog>
+<!-- 1716-1722: Block for repair -->
+<dialog class="modal" id="repair-block" aria-labelledby="repair-block-title" data-can-panel="modal"><div class="modal-box">
+  <header class="can-panel-heading"><h3 id="repair-block-title" class="text-lg font-bold">Block for repair</h3><a href="#" class="btn btn-sm btn-circle" aria-label="Close">✕</a></header>
+  <form class="can-form" method="POST" action="#">
+    <fieldset class="fieldset"><label class="label" for="rb-from">From</label><input id="rb-from" name="rb-from" type="datetime-local" class="input w-full" aria-required="true"><span>Europe/Brussels</span></fieldset>
+    <fieldset class="fieldset"><label class="label" for="rb-until">Until</label><input id="rb-until" name="rb-until" type="datetime-local" class="input w-full" aria-describedby="rb-until-hint"><span>Europe/Brussels</span><p id="rb-until-hint" class="label">Leave empty for an open-ended block.</p></fieldset>
+    <fieldset class="fieldset"><label class="label" for="rb-reason">Reason</label><textarea id="rb-reason" name="rb-reason" class="textarea w-full" aria-required="true"></textarea></fieldset>
+    <div class="flex gap-2" data-can-form-actions><a href="#" class="btn btn-ghost">Cancel</a><button type="submit" class="btn btn-primary">Block for repair</button></div>
+  </form>
+</div></dialog>
+<!-- 1728-1732: Restore availability -->
+<dialog class="modal" id="downtime-restore" aria-labelledby="downtime-restore-title" data-can-panel="modal"><div class="modal-box">
+  <header class="can-panel-heading"><h3 id="downtime-restore-title" class="text-lg font-bold">Restore availability</h3><a href="#" class="btn btn-sm btn-circle" aria-label="Close">✕</a></header>
+  <p>Desk pool · repair block since Thu 12 Nov, 08:00 · Leaking ceiling over desk row B</p>
+  <form class="can-form" method="POST" action="#">
+    <fieldset class="fieldset"><label class="label" for="dr-evidence">Evidence</label><textarea id="dr-evidence" name="dr-evidence" class="textarea w-full" aria-required="true"></textarea></fieldset>
+    <div class="flex gap-2" data-can-form-actions><a href="#" class="btn btn-ghost">Cancel</a><button type="submit" class="btn btn-primary">Restore availability</button></div>
+  </form>
+</div></dialog>
+</body>
+</html>

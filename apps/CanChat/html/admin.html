@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<!--
+  Draft HTML: CanChat /chat/admin, populated state (AI administrator).
+  Source: ../CanChat.can lines 339-367. Requirements: ../CanChat.md
+  ("Complete member workflow": profiles are immutable except activation;
+  allowances edit cap, parallel and active).
+  Scene: three profiles (one disabled) and three member allowances (one disabled).
+  The administrator sees allowances but never anyone's conversations.
+-->
+<html lang="en" dir="ltr" data-theme="can-light-blue">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../../packages/ui/dist/browser/can-style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI access and limits — CanChat</title>
+</head>
+<body class="density-comfortable">
+<div class="drawer lg:drawer-open">
+  <input id="can-drawer" type="checkbox" class="drawer-toggle">
+  <div class="drawer-content">
+    <div class="navbar lg:hidden">
+      <label for="can-drawer" class="btn btn-square btn-ghost">
+        <span class="sr-only">Open menu</span>
+        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+      </label>
+    </div>
+
+    <main id="can-main">
+      <!-- 339: page /chat/admin title="AI access and limits" -->
+      <header class="can-page-heading">
+        <div class="can-page-heading-row">
+          <h1 class="text-3xl font-bold">AI access and limits</h1>
+          <!-- 342 and 356: both page-level primaries move into the heading (runtime partitionActionGroups). -->
+          <div class="can-heading-actions">
+            <div class="can-primary-actions">
+              <a class="btn" href="#create-profile">Create Profile</a>
+              <a class="btn" href="#create-allowance">Create Allowance</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- 341: breadcrumbs -->
+      <nav aria-label="Breadcrumb"><div class="breadcrumbs"><ul>
+        <li><a href="chat.html">Conversations</a></li>
+        <li><span aria-current="page">AI access and limits</span></li>
+      </ul></div></nav>
+
+      <!-- 352: table Profile columns=name,provider_key,policy_revision,input_tokens,output_tokens,duration,active -->
+      <h2 class="text-xl font-bold">Model profiles</h2>
+      <div class="can-table-scroll"><table class="table">
+        <thead><tr>
+          <th scope="col">Name</th><th scope="col">Provider key</th><th scope="col">Policy revision</th><th scope="col">Input tokens</th>
+          <th scope="col">Output tokens</th><th scope="col">Duration</th><th scope="col">Active</th><th scope="col">Actions</th>
+        </tr></thead>
+        <tbody>
+          <tr><td>Company assistant</td><td>company-chat-v1</td><td>policy-1</td><td>8,192</td><td>2,048</td><td>2 min</td><td>Yes</td>
+            <!-- 354: primary "Edit Profile" fields=active -->
+            <td><div class="can-row-actions"><a class="btn btn-sm" href="#edit-profile-1">Edit Profile</a></div></td></tr>
+          <tr><td>Long documents</td><td>company-chat-long-v1</td><td>policy-2</td><td>32,768</td><td>4,096</td><td>5 min</td><td>Yes</td>
+            <td><div class="can-row-actions"><a class="btn btn-sm" href="#">Edit Profile</a></div></td></tr>
+          <tr><td>Old assistant</td><td>company-chat-v0</td><td>policy-0</td><td>4,096</td><td>1,024</td><td>1 min</td><td>No</td>
+            <td><div class="can-row-actions"><a class="btn btn-sm" href="#">Edit Profile</a></div></td></tr>
+        </tbody>
+      </table></div>
+      <!-- 353: pagination -->
+      <nav aria-label="Model profile pages"><div class="join">
+        <span class="join-item btn btn-disabled">Previous</span>
+        <span class="join-item btn btn-active" aria-current="page">1</span>
+        <span class="join-item btn btn-disabled">Next</span>
+      </div></nav>
+
+      <!-- 360: table Allowance columns=account,cap,parallel,spent,held,running,active -->
+      <h2 class="text-xl font-bold">Token allowances</h2>
+      <div class="can-table-scroll"><table class="table">
+        <thead><tr>
+          <th scope="col">Account</th><th scope="col">Cap</th><th scope="col">Parallel</th><th scope="col">Spent</th>
+          <th scope="col">Held</th><th scope="col">Running</th><th scope="col">Active</th><th scope="col">Actions</th>
+        </tr></thead>
+        <tbody>
+          <tr><td>Jordan Smith</td><td>50,000</td><td>2</td><td>100</td><td>10,240</td><td>1</td><td>Yes</td>
+            <!-- 362: primary "Edit Allowance" fields=cap,parallel,active -->
+            <td><div class="can-row-actions"><a class="btn btn-sm" href="#edit-allowance-1">Edit Allowance</a></div></td></tr>
+          <tr><td>Sam Lee</td><td>20,000</td><td>1</td><td>4,312</td><td>0</td><td>0</td><td>Yes</td>
+            <td><div class="can-row-actions"><a class="btn btn-sm" href="#">Edit Allowance</a></div></td></tr>
+          <tr><td>Alex Kim</td><td>10,000</td><td>1</td><td>10,000</td><td>0</td><td>0</td><td>No</td>
+            <td><div class="can-row-actions"><a class="btn btn-sm" href="#">Edit Allowance</a></div></td></tr>
+        </tbody>
+      </table></div>
+      <!-- 361: pagination -->
+      <nav aria-label="Token allowance pages"><div class="join">
+        <span class="join-item btn btn-disabled">Previous</span>
+        <span class="join-item btn btn-active" aria-current="page">1</span>
+        <span class="join-item btn btn-disabled">Next</span>
+      </div></nav>
+    </main>
+  </div>
+
+  <div class="drawer-side">
+    <label for="can-drawer" class="drawer-overlay" aria-label="Close menu"></label>
+    <aside class="can-sidebar w-64 min-h-full bg-base-200 flex flex-col">
+      <div class="can-brand px-4 py-3 text-lg font-bold">CanChat</div>
+      <nav class="flex-1 overflow-y-auto" aria-label="Pages">
+        <ul class="menu">
+          <li><a href="chat.html">Conversations</a></li>
+          <li><a href="recovery.html">Unresolved usage</a></li>
+          <li><a href="admin.html" class="menu-active" aria-current="page">AI access and limits</a></li>
+        </ul>
+      </nav>
+      <div class="can-account dropdown dropdown-top p-4">
+        <button type="button" class="can-account-toggle btn btn-ghost btn-block" title="Jordan Smith" aria-label="Jordan Smith — Settings">
+          <span class="can-account-avatar badge badge-neutral" aria-hidden="true">J</span>
+          <span class="can-account-label">Jordan Smith · Riverside Workspace</span>
+          <svg class="can-account-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3h6l1 3 3 1 2 5-2 5-3 1-1 3H9l-1-3-3-1-2-5 2-5 3-1 1-3Z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+        <ul tabindex="0" class="dropdown-content menu bg-base-100 rounded-box w-64 p-2 shadow">
+          <li><label for="can-settings">Settings</label></li>
+          <li><form method="POST" action="#"><button type="submit">Sign out</button></form></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- ===== Dialogs ===== -->
+
+<!-- 342-351: Create Profile, fieldsets "Model" and "Limits" -->
+<dialog class="modal" id="create-profile" aria-labelledby="create-profile-title" data-can-panel="modal"><div class="modal-box">
+  <header class="can-panel-heading"><h3 id="create-profile-title" class="text-lg font-bold">Create Profile</h3><a href="#" class="btn btn-sm btn-circle" aria-label="Close">✕</a></header>
+  <form class="can-form" method="POST" action="#">
+    <fieldset class="fieldset">
+      <legend class="fieldset-legend">Model</legend>
+      <label class="label" for="cp-name">Name</label><input id="cp-name" name="name" class="input w-full" aria-required="true">
+      <label class="label" for="cp-key">Provider key</label><input id="cp-key" name="provider_key" class="input w-full" aria-required="true">
+      <label class="label" for="cp-policy">Policy revision</label><input id="cp-policy" name="policy_revision" class="input w-full" aria-required="true">
+      <label class="label" for="cp-prompt">System prompt</label><textarea id="cp-prompt" name="system_prompt" class="textarea w-full" maxlength="8192" aria-required="true"></textarea>
+    </fieldset>
+    <fieldset class="fieldset">
+      <legend class="fieldset-legend">Limits</legend>
+      <!-- 349-350: range input_tokens 1-32768 (default 8192), output_tokens 1-8192 (default 2048).
+           ideal: a bare slider can't set an exact token count; ideal shows the current value beside it. -->
+      <label class="label" for="cp-in">Input tokens: 8,192</label><input id="cp-in" name="input_tokens" type="range" min="1" max="32768" value="8192" class="range range-primary">
+      <label class="label" for="cp-out">Output tokens: 2,048</label><input id="cp-out" name="output_tokens" type="range" min="1" max="8192" value="2048" class="range range-primary">
+      <label class="label" for="cp-duration">Duration</label><input id="cp-duration" name="duration" class="input w-full" value="120s" aria-describedby="cp-duration-hint">
+      <p id="cp-duration-hint">Between 1 second and 10 minutes.</p>
+    </fieldset>
+    <p>Profiles can't be changed after creation except to turn them on or off. To change a model or policy, create a new profile.</p>
+    <div class="flex gap-2" data-can-form-actions><a href="#" class="btn btn-ghost">Cancel</a><button type="submit" class="btn btn-primary">Create Profile</button></div>
+  </form>
+</div></dialog>
+
+<!-- 354-355: Edit Profile, active only -->
+<dialog class="modal" id="edit-profile-1" aria-labelledby="edit-profile-1-title" data-can-panel="modal"><div class="modal-box">
+  <header class="can-panel-heading"><h3 id="edit-profile-1-title" class="text-lg font-bold">Edit Company assistant</h3><a href="#" class="btn btn-sm btn-circle" aria-label="Close">✕</a></header>
+  <form class="can-form" method="POST" action="#">
+    <fieldset class="fieldset"><label class="label"><input name="active" type="checkbox" class="checkbox" checked> Active</label></fieldset>
+    <div class="flex gap-2" data-can-form-actions><a href="#" class="btn btn-ghost">Cancel</a><button type="submit" class="btn btn-primary">Save</button></div>
+  </form>
+</div></dialog>
+
+<!-- 356-359: Create Allowance. account keeps its generated entry (line 357). -->
+<dialog class="modal" id="create-allowance" aria-labelledby="create-allowance-title" data-can-panel="modal"><div class="modal-box">
+  <header class="can-panel-heading"><h3 id="create-allowance-title" class="text-lg font-bold">Create Allowance</h3><a href="#" class="btn btn-sm btn-circle" aria-label="Close">✕</a></header>
+  <form class="can-form" method="POST" action="#">
+    <fieldset class="fieldset"><label class="label" for="ca-account">Account</label>
+      <select id="ca-account" name="account" class="select w-full" aria-required="true"><option value="">Choose a member</option><option>Priya Shah</option><option>Noor Haddad</option></select></fieldset>
+    <fieldset class="fieldset"><label class="label" for="ca-cap">Cap</label><input id="ca-cap" name="cap" type="number" min="1" class="input w-full" aria-required="true"></fieldset>
+    <fieldset class="fieldset"><label class="label" for="ca-parallel">Parallel: 2</label><input id="ca-parallel" name="parallel" type="range" min="1" max="10" value="2" class="range range-primary"></fieldset>
+    <div class="flex gap-2" data-can-form-actions><a href="#" class="btn btn-ghost">Cancel</a><button type="submit" class="btn btn-primary">Create Allowance</button></div>
+  </form>
+</div></dialog>
+
+<!-- 362-367: Edit Allowance with placed label, input, validator for cap -->
+<dialog class="modal" id="edit-allowance-1" aria-labelledby="edit-allowance-1-title" data-can-panel="modal"><div class="modal-box">
+  <header class="can-panel-heading"><h3 id="edit-allowance-1-title" class="text-lg font-bold">Edit allowance · Jordan Smith</h3><a href="#" class="btn btn-sm btn-circle" aria-label="Close">✕</a></header>
+  <p class="can-card-meta"><strong>Spent</strong> 100 <span aria-hidden="true">·</span> <strong>Held</strong> 10,240 <span aria-hidden="true">·</span> <strong>Running</strong> 1</p>
+  <form class="can-form" method="POST" action="#">
+    <fieldset class="fieldset">
+      <label class="label" for="ea-cap">Cap</label>
+      <input id="ea-cap" name="cap" type="number" min="1" class="input w-full" value="50000" aria-describedby="ea-cap-validator">
+      <div id="ea-cap-validator"></div>
+    </fieldset>
+    <fieldset class="fieldset"><label class="label" for="ea-parallel">Parallel: 2</label><input id="ea-parallel" name="parallel" type="range" min="1" max="10" value="2" class="range range-primary"></fieldset>
+    <fieldset class="fieldset"><label class="label"><input name="active" type="checkbox" class="checkbox" checked> Active</label></fieldset>
+    <div class="flex gap-2" data-can-form-actions><a href="#" class="btn btn-ghost">Cancel</a><button type="submit" class="btn btn-primary">Save</button></div>
+  </form>
+</div></dialog>
+</body>
+</html>

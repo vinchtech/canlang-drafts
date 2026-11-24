@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<!--
+  Draft HTML: CanPromptLab /catalogs, the states catalogs.html does not show.
+  Each section replaces one region of catalogs.html; the heading names which.
+  Requirements: ../CanPromptLab.md (key, checksum, byte-budget and permission tables).
+  Message wording is illustrative; the error kinds (conflict, validation,
+  rule_failed, forbidden) come from the .can examples.
+-->
+<html lang="en" dir="ltr" data-theme="can-light-blue">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../../packages/ui/dist/browser/can-style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catalogs states — CanPromptLab</title>
+<style>
+/* GENERATED-BEGIN */
+/* generated: Workspace (named style, .can:116) — unit 2c01f326-d9de-4799-9fd2-df9acaa13192 */
+:is([data-can-style-root^="2c01f326-d9de-4799-9fd2-df9acaa13192:"],[data-can-style-root*=" 2c01f326-d9de-4799-9fd2-df9acaa13192:"]):where([data-can-style~="2c01f326-d9de-4799-9fd2-df9acaa13192"],[data-can-style-host~="2c01f326-d9de-4799-9fd2-df9acaa13192"]) { display: grid; gap: .75rem; max-inline-size: 100%; overflow-wrap: anywhere; }
+:is([data-can-style-root^="2c01f326-d9de-4799-9fd2-df9acaa13192:"],[data-can-style-root*=" 2c01f326-d9de-4799-9fd2-df9acaa13192:"]):where([data-can-style~="2c01f326-d9de-4799-9fd2-df9acaa13192"],[data-can-style-host~="2c01f326-d9de-4799-9fd2-df9acaa13192"]):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+/* generated: FieldSurface (named style, .can:117) — unit ce6cb0e3-40bb-43e1-a5af-b4577d5fb73c */
+:is([data-can-style-root^="ce6cb0e3-40bb-43e1-a5af-b4577d5fb73c:"],[data-can-style-root*=" ce6cb0e3-40bb-43e1-a5af-b4577d5fb73c:"]):where([data-can-style~="ce6cb0e3-40bb-43e1-a5af-b4577d5fb73c"],[data-can-style-host~="ce6cb0e3-40bb-43e1-a5af-b4577d5fb73c"]) { max-inline-size: 100%; padding: .5rem; }
+:is([data-can-style-root^="ce6cb0e3-40bb-43e1-a5af-b4577d5fb73c:"],[data-can-style-root*=" ce6cb0e3-40bb-43e1-a5af-b4577d5fb73c:"]):where([data-can-style~="ce6cb0e3-40bb-43e1-a5af-b4577d5fb73c"],[data-can-style-host~="ce6cb0e3-40bb-43e1-a5af-b4577d5fb73c"]):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+/* generated: card "Catalog entries" inline $ (.can:145) — unit 514c292f-e6f5-4ea4-ab59-393ca07c0ef1 */
+:is([data-can-style-root^="514c292f-e6f5-4ea4-ab59-393ca07c0ef1:"],[data-can-style-root*=" 514c292f-e6f5-4ea4-ab59-393ca07c0ef1:"]):where([data-can-style~="514c292f-e6f5-4ea4-ab59-393ca07c0ef1"],[data-can-style-host~="514c292f-e6f5-4ea4-ab59-393ca07c0ef1"]) { display: grid; gap: .75rem; max-inline-size: 100%; overflow-wrap: anywhere; }
+:is([data-can-style-root^="514c292f-e6f5-4ea4-ab59-393ca07c0ef1:"],[data-can-style-root*=" 514c292f-e6f5-4ea4-ab59-393ca07c0ef1:"]):where([data-can-style~="514c292f-e6f5-4ea4-ab59-393ca07c0ef1"],[data-can-style-host~="514c292f-e6f5-4ea4-ab59-393ca07c0ef1"]):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+/* generated: input barcode inline $ (.can:151) — unit f42e149e-3567-4a38-a5e7-b0383be0712c */
+:is([data-can-style-root^="f42e149e-3567-4a38-a5e7-b0383be0712c:"],[data-can-style-root*=" f42e149e-3567-4a38-a5e7-b0383be0712c:"]):where([data-can-style~="f42e149e-3567-4a38-a5e7-b0383be0712c"],[data-can-style-host~="f42e149e-3567-4a38-a5e7-b0383be0712c"]) { max-inline-size: 100%; font-family: monospace; letter-spacing: .04em; }
+:is([data-can-style-root^="f42e149e-3567-4a38-a5e7-b0383be0712c:"],[data-can-style-root*=" f42e149e-3567-4a38-a5e7-b0383be0712c:"]):where([data-can-style~="f42e149e-3567-4a38-a5e7-b0383be0712c"],[data-can-style-host~="f42e149e-3567-4a38-a5e7-b0383be0712c"]):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+/* generated: textarea summary inline $ (.can:152) — unit 1ecb0b4d-6e0f-4c4f-8948-9ca1708838d5 */
+:is([data-can-style-root^="1ecb0b4d-6e0f-4c4f-8948-9ca1708838d5:"],[data-can-style-root*=" 1ecb0b4d-6e0f-4c4f-8948-9ca1708838d5:"]):where([data-can-style~="1ecb0b4d-6e0f-4c4f-8948-9ca1708838d5"],[data-can-style-host~="1ecb0b4d-6e0f-4c4f-8948-9ca1708838d5"]) { max-inline-size: 65ch; min-block-size: 6rem; }
+:is([data-can-style-root^="1ecb0b4d-6e0f-4c4f-8948-9ca1708838d5:"],[data-can-style-root*=" 1ecb0b4d-6e0f-4c4f-8948-9ca1708838d5:"]):where([data-can-style~="1ecb0b4d-6e0f-4c4f-8948-9ca1708838d5"],[data-can-style-host~="1ecb0b4d-6e0f-4c4f-8948-9ca1708838d5"]):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+/* generated: view EntryTile root inline $ (.can:119, second literal) — unit 2176e06f-ce36-471c-b615-46964907e8e2 */
+:is([data-can-style-root^="2176e06f-ce36-471c-b615-46964907e8e2:"],[data-can-style-root*=" 2176e06f-ce36-471c-b615-46964907e8e2:"]):where([data-can-style~="2176e06f-ce36-471c-b615-46964907e8e2"],[data-can-style-host~="2176e06f-ce36-471c-b615-46964907e8e2"]) { display: grid; gap: .75rem; max-inline-size: 100%; overflow-wrap: anywhere; }
+:is([data-can-style-root^="2176e06f-ce36-471c-b615-46964907e8e2:"],[data-can-style-root*=" 2176e06f-ce36-471c-b615-46964907e8e2:"]):where([data-can-style~="2176e06f-ce36-471c-b615-46964907e8e2"],[data-can-style-host~="2176e06f-ce36-471c-b615-46964907e8e2"]):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+/* GENERATED-END */
+</style>
+</head>
+<body class="density-comfortable">
+<div class="drawer lg:drawer-open">
+  <input id="can-drawer" type="checkbox" class="drawer-toggle">
+  <div class="drawer-content">
+    <div class="navbar lg:hidden">
+      <label for="can-drawer" class="btn btn-square btn-ghost">
+        <span class="sr-only">Open menu</span>
+        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+      </label>
+    </div>
+
+    <main id="can-main" data-can-style="2c01f326-d9de-4799-9fd2-df9acaa13192" data-can-style-root="2c01f326-d9de-4799-9fd2-df9acaa13192:page-catalogs-states">
+      <header class="can-page-heading">
+        <h1 class="text-3xl font-bold">Catalogs: states</h1>
+        <p>Regions of the Catalogs page when empty, loading, invalid, conflicting, pending, or seen by a member who is not a curator.</p>
+      </header>
+
+      <!-- 1. No catalogs (line 143 empty=) -->
+      <h2 class="text-xl font-bold">1. No catalogs yet</h2>
+      <ul class="list" aria-label="Catalogs"><li class="list-row"><p role="status">No catalogs yet.</p></li></ul>
+
+      <!-- 2. Loading -->
+      <h2 class="text-xl font-bold">2. Catalogs loading</h2>
+      <div role="status"><span class="loading loading-spinner" aria-hidden="true"></span><div class="skeleton h-4 w-full"></div><p>Loading catalogs…</p></div>
+
+      <!-- 3. Code collides with an existing canonical key (canonical_identity, lines 9, 14; .can:81-82) -->
+      <h2 class="text-xl font-bold">3. Entry code already taken in this catalog</h2>
+      <section class="card bg-base-100 shadow" data-can-card data-can-style="514c292f-e6f5-4ea4-ab59-393ca07c0ef1" data-can-style-root="514c292f-e6f5-4ea4-ab59-393ca07c0ef1:s3-entries"><div class="card-body">
+        <h2 class="card-title">Catalog entries</h2>
+        <h2 class="text-2xl font-bold">Reading room</h2>
+        <div role="alert" class="alert alert-error"><span>Nothing was created. Fix the highlighted field and try again.</span></div>
+        <form class="can-form" method="POST" action="#" aria-label="Create Catalog entry">
+          <div class="grid gap-4 sm:grid-cols-2">
+            <fieldset class="fieldset"><label class="label" for="s3-code">Catalog code</label>
+              <input id="s3-code" name="code" class="input w-full" value="ALICE" aria-invalid="true" aria-describedby="s3-code-error" data-can-style="ce6cb0e3-40bb-43e1-a5af-b4577d5fb73c" data-can-style-root="ce6cb0e3-40bb-43e1-a5af-b4577d5fb73c:s3-code">
+              <!-- ideal: name the existing spelling, since the stored "Ａlice" (fullwidth A) does not look like "ALICE" -->
+              <p id="s3-code-error" class="text-error">This catalog already has an entry with the same code: “Ａlice”. Codes match regardless of ASCII letter case and width.</p></fieldset>
+            <fieldset class="fieldset"><label class="label" for="s3-title">Title</label>
+              <input id="s3-title" name="title" class="input w-full" value="New item" data-can-style="ce6cb0e3-40bb-43e1-a5af-b4577d5fb73c" data-can-style-root="ce6cb0e3-40bb-43e1-a5af-b4577d5fb73c:s3-title"></fieldset>
+            <fieldset class="fieldset"><label class="label" for="s3-barcode">EAN-13 barcode</label>
+              <input id="s3-barcode" name="barcode" class="input w-full" value="4006381333931" data-can-style="f42e149e-3567-4a38-a5e7-b0383be0712c" data-can-style-root="f42e149e-3567-4a38-a5e7-b0383be0712c:s3-barcode"></fieldset>
+            <fieldset class="fieldset"><label class="label" for="s3-rank">Display rank</label>
+              <input id="s3-rank" name="rank" type="number" class="input w-full" value="0"></fieldset>
+          </div>
+          <fieldset class="fieldset"><label class="label" for="s3-summary">Summary</label>
+            <textarea id="s3-summary" name="summary" class="textarea w-full" data-can-style="1ecb0b4d-6e0f-4c4f-8948-9ca1708838d5" data-can-style-root="1ecb0b4d-6e0f-4c4f-8948-9ca1708838d5:s3-summary">A short description</textarea></fieldset>
+          <div class="flex gap-2"><button type="submit" class="btn btn-primary" data-can-standard-submit>Create Catalog entry</button></div>
+        </form>
+      </div></section>
+
+      <!-- 4. Field traits refuse: EAN-13 checksum (line 11 inline trait; .can:86-87) and the 128-byte code budget (key_text_budget, line 8) -->
+      <h2 class="text-xl font-bold">4. Barcode checksum and code byte budget fail</h2>
+      <section class="card bg-base-100 shadow" data-can-card data-can-style="514c292f-e6f5-4ea4-ab59-393ca07c0ef1" data-can-style-root="514c292f-e6f5-4ea4-ab59-393ca07c0ef1:s4-entries"><div class="card-body">
+        <h2 class="card-title">Catalog entries</h2>
+        <h2 class="text-2xl font-bold">Reading room</h2>
+        <div role="alert" class="alert alert-error"><span>Fix 2 fields to create this entry.</span></div>
+        <form class="can-form" method="POST" action="#" aria-label="Create Catalog entry">
+          <div class="grid gap-4 sm:grid-cols-2">
+            <fieldset class="fieldset"><label class="label" for="s4-code">Catalog code</label>
+              <input id="s4-code" name="code" class="input w-full" value="ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé" aria-invalid="true" aria-describedby="s4-code-error" data-can-style="ce6cb0e3-40bb-43e1-a5af-b4577d5fb73c" data-can-style-root="ce6cb0e3-40bb-43e1-a5af-b4577d5fb73c:s4-code">
+              <p id="s4-code-error" class="text-error">Catalog code is too long: at most 128 bytes when encoded (this one is 130).</p></fieldset>
+            <fieldset class="fieldset"><label class="label" for="s4-title">Title</label>
+              <input id="s4-title" name="title" class="input w-full" value="Reading lamp" data-can-style="ce6cb0e3-40bb-43e1-a5af-b4577d5fb73c" data-can-style-root="ce6cb0e3-40bb-43e1-a5af-b4577d5fb73c:s4-title"></fieldset>
+            <!-- entered digits stay exactly as typed: the trait never repairs or normalizes -->
+            <fieldset class="fieldset"><label class="label" for="s4-barcode">EAN-13 barcode</label>
+              <input id="s4-barcode" name="barcode" class="input w-full" value="4006381333932" aria-invalid="true" aria-describedby="s4-barcode-error" data-can-style="f42e149e-3567-4a38-a5e7-b0383be0712c" data-can-style-root="f42e149e-3567-4a38-a5e7-b0383be0712c:s4-barcode">
+              <p id="s4-barcode-error" class="text-error">Not a valid EAN-13 barcode: use 13 digits 0–9 with a correct final check digit.</p></fieldset>
+            <fieldset class="fieldset"><label class="label" for="s4-rank">Display rank</label>
+              <input id="s4-rank" name="rank" type="number" class="input w-full" value="0"></fieldset>
+          </div>
+          <fieldset class="fieldset"><label class="label" for="s4-summary">Summary</label>
+            <textarea id="s4-summary" name="summary" class="textarea w-full" data-can-style="1ecb0b4d-6e0f-4c4f-8948-9ca1708838d5" data-can-style-root="1ecb0b4d-6e0f-4c4f-8948-9ca1708838d5:s4-summary">Warm reading light</textarea></fieldset>
+          <div class="flex gap-2"><button type="submit" class="btn btn-primary" data-can-standard-submit>Create Catalog entry</button></div>
+        </form>
+      </div></section>
+
+      <!-- 5. Edit from a stale screen (version conflict) -->
+      <h2 class="text-xl font-bold">5. Entry edit refused from a stale screen</h2>
+      <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+        <h2 class="card-title">Edit Catalog entry</h2>
+        <div role="alert" class="alert alert-warning"><span>This entry changed after you opened it, so nothing was saved. Its current values are shown; your title is kept below.</span></div>
+        <p class="can-card-meta"><strong>Catalog code</strong> Bob <span aria-hidden="true">·</span> <strong>Title</strong> Notebook (A5) <span aria-hidden="true">·</span> <strong>Display rank</strong> 2</p>
+        <form class="can-form" method="POST" action="#">
+          <fieldset class="fieldset"><label class="label" for="s5-title">Title</label><input id="s5-title" name="title" class="input w-full" value="Notebook, lined"></fieldset>
+          <div class="flex gap-2" data-can-form-actions><a href="#" class="btn btn-ghost">Cancel</a><button type="submit" class="btn btn-primary">Save</button></div>
+        </form>
+      </div></section>
+
+      <!-- 6. Create pending: the form waits for the owner's answer -->
+      <h2 class="text-xl font-bold">6. Entry create pending</h2>
+      <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+        <h2 class="card-title">Catalog entries</h2>
+        <p role="status"><span class="loading loading-spinner" aria-hidden="true"></span> Creating “Carol”…</p>
+        <div class="flex gap-2"><button type="button" class="btn btn-primary" disabled>Create Catalog entry</button></div>
+      </div></section>
+
+      <!-- 7. Signed in as a member (not a curator): no catalog/entry intake or entry controls; notes stay open to members -->
+      <h2 class="text-xl font-bold">7. Member view of one entry</h2>
+      <section class="card bg-base-100 shadow" data-can-card data-can-style="514c292f-e6f5-4ea4-ab59-393ca07c0ef1" data-can-style-root="514c292f-e6f5-4ea4-ab59-393ca07c0ef1:s7-entries"><div class="card-body">
+        <h2 class="card-title">Catalog entries</h2>
+        <h2 class="text-2xl font-bold">Reading room</h2>
+        <!-- ideal: the "New catalog" card (line 140) holds only a curator action; for members it should not render as an empty card. -->
+        <ul class="list" aria-label="Catalog entries in Reading room">
+          <li class="list-row">
+            <p class="can-card-meta"><strong>Catalog code</strong> Ａlice <span aria-hidden="true">·</span> <strong>Title</strong> Desk lamp <span aria-hidden="true">·</span> <strong>Archived</strong> No</p>
+            <section data-can-view="s7-entrytile-alice" data-can-style="2176e06f-ce36-471c-b615-46964907e8e2" data-can-style-host="2c01f326-d9de-4799-9fd2-df9acaa13192" data-can-style-root="2176e06f-ce36-471c-b615-46964907e8e2:s7-entrytile-alice 2c01f326-d9de-4799-9fd2-df9acaa13192:s7-show-alice">
+              <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+                <h2 class="card-title">Catalog entry</h2>
+                <h2 class="text-2xl font-bold">Desk lamp</h2>
+                <p class="can-card-meta"><strong>Catalog code</strong> Ａlice <span aria-hidden="true">·</span> <strong>EAN-13 barcode</strong> 4006381333931 <span aria-hidden="true">·</span> <strong>Display rank</strong> 1</p>
+                <p class="can-card-meta"><strong>Archived</strong> No <span aria-hidden="true">·</span> <strong>Archived by</strong> — <span aria-hidden="true">·</span> <strong>Archive recorded at</strong> —</p>
+                <p>Warm reading light</p>
+              </div></section>
+            </section>
+            <ul class="list" aria-label="Notes on Ａlice">
+              <li class="list-row">
+                <div class="can-row-content">
+                  <p>Keep the original barcode label</p>
+                  <p class="can-card-meta"><strong>Author</strong> Jordan Smith <span aria-hidden="true">·</span> <strong>Pinned</strong> Yes</p>
+                </div>
+              </li>
+            </ul>
+            <form class="can-form" method="POST" action="#" aria-label="Create Entry note for Ａlice">
+              <fieldset class="fieldset"><label class="label" for="s7-note">Body</label><textarea id="s7-note" name="body" class="textarea w-full"></textarea></fieldset>
+              <div class="flex gap-2"><button type="submit" class="btn btn-primary" data-can-standard-submit>Create Entry note</button></div>
+            </form>
+          </li>
+        </ul>
+      </div></section>
+    </main>
+  </div>
+
+  <div class="drawer-side">
+    <label for="can-drawer" class="drawer-overlay" aria-label="Close menu"></label>
+    <aside class="can-sidebar w-64 min-h-full bg-base-200 flex flex-col">
+      <div class="can-brand px-4 py-3 text-lg font-bold">CanPromptLab</div>
+      <nav class="flex-1 overflow-y-auto" aria-label="Pages">
+        <ul class="menu">
+          <li><a href="catalogs.html" class="menu-active" aria-current="page">Catalogs</a></li>
+          <li><a href="tags.html">Catalog tags</a></li>
+          <li><a href="archived.html">Archived entries</a></li>
+        </ul>
+      </nav>
+      <div class="can-account dropdown dropdown-top p-4">
+        <button type="button" class="can-account-toggle btn btn-ghost btn-block" title="Jordan Smith" aria-label="Jordan Smith — Settings">
+          <span class="can-account-avatar badge badge-neutral" aria-hidden="true">J</span>
+          <span class="can-account-label">Jordan Smith · Riverside Workspace</span>
+        </button>
+      </div>
+    </aside>
+  </div>
+</div>
+</body>
+</html>

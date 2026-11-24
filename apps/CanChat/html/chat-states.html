@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<!--
+  Draft HTML: CanChat /chat, the states chat.html does not show.
+  Each section replaces one region of chat.html; the heading names which.
+  Requirements: ../CanChat.md. Wording of runtime messages is illustrative; the
+  run states (null, running, unknown, cancelled, failed, succeeded) and delivery
+  statuses (pending, succeeded, failed, unknown, skipped) come from the .can.
+-->
+<html lang="en" dir="ltr" data-theme="can-light-blue">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../../packages/ui/dist/browser/can-style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conversations states — CanChat</title>
+</head>
+<body class="density-comfortable">
+<div class="drawer lg:drawer-open">
+  <input id="can-drawer" type="checkbox" class="drawer-toggle">
+  <div class="drawer-content">
+    <div class="navbar lg:hidden">
+      <label for="can-drawer" class="btn btn-square btn-ghost">
+        <span class="sr-only">Open menu</span>
+        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+      </label>
+    </div>
+
+    <main id="can-main">
+      <header class="can-page-heading">
+        <h1 class="text-3xl font-bold">Conversations: states</h1>
+        <p>Regions of the Conversations page while empty, invalid, refused, waiting on the provider, failed, uncertain, stale or revoked.</p>
+      </header>
+
+      <!-- 1. No conversations (198 empty=) -->
+      <h2 class="text-xl font-bold">1. No conversations yet</h2>
+      <ul class="list" aria-label="Conversations"><li class="list-row"><p role="status">No conversations yet</p></li></ul>
+
+      <!-- 2. New branch with nothing in it yet (208, 217, 228 empty=) -->
+      <h2 class="text-xl font-bold">2. Freshly opened branch</h2>
+      <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+        <h3 class="card-title">Original</h3>
+        <div class="divider">Earlier messages</div><p>No earlier messages</p>
+        <div class="divider">Messages</div><p role="status">No messages yet</p>
+        <div class="divider">Reply generations</div><p role="status">No reply generations yet</p>
+        <form class="can-form" method="POST" action="#" aria-label="Send message">
+          <fieldset class="fieldset"><label class="label" for="s2-prompt">Message</label><textarea id="s2-prompt" class="textarea w-full" aria-describedby="s2-hint"></textarea></fieldset>
+          <div class="flex gap-2"><button type="submit" class="btn btn-primary" data-can-standard-submit>Send message</button></div>
+          <p id="s2-hint">Sending reserves 10,240 tokens.</p>
+        </form>
+      </div></section>
+
+      <!-- 3. New conversation refused: blank title, disabled profile (line 65 rule_failed) -->
+      <h2 class="text-xl font-bold">3. New conversation with invalid fields</h2>
+      <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+        <h3 class="card-title">New conversation</h3>
+        <div role="alert" class="alert alert-error"><span>Fix 2 fields to start this conversation.</span></div>
+        <form class="can-form" method="POST" action="#">
+          <fieldset class="fieldset"><label class="label" for="s3-title">Title</label>
+            <input id="s3-title" class="input w-full" value="   " aria-invalid="true" aria-describedby="s3-title-error">
+            <p id="s3-title-error" class="text-error">Enter a title.</p></fieldset>
+          <fieldset class="fieldset"><label class="label" for="s3-profile">Model profile</label>
+            <select id="s3-profile" class="select w-full" aria-invalid="true" aria-describedby="s3-profile-error"><option selected>Old assistant</option><option>Company assistant</option></select>
+            <p id="s3-profile-error" class="text-error">This profile was turned off. Choose another.</p></fieldset>
+          <div class="flex gap-2" data-can-form-actions><button type="submit" class="btn btn-primary">New conversation</button></div>
+        </form>
+      </div></section>
+
+      <!-- 4. Send refused: not enough allowance left (line 80) or too many parallel replies (line 78). Draft kept. -->
+      <h2 class="text-xl font-bold">4. Message refused by the token allowance</h2>
+      <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+        <div role="alert" class="alert alert-error"><span>Not enough tokens left. This message needs 10,240; your allowance has 6,400 of 50,000 free. Nothing was sent.</span></div>
+        <form class="can-form" method="POST" action="#" aria-label="Send message">
+          <fieldset class="fieldset"><label class="label" for="s4-prompt">Message</label><textarea id="s4-prompt" class="textarea w-full">Draft a short press note for the launch.</textarea></fieldset>
+          <div class="flex gap-2"><button type="submit" class="btn btn-primary" data-can-standard-submit>Send message</button></div>
+        </form>
+      </div></section>
+
+      <!-- 5. Just sent: run admitted, delivery pending, generation state still null (no progress observed yet) -->
+      <h2 class="text-xl font-bold">5. Sent, waiting for the provider</h2>
+      <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+        <h3 class="card-title">Reply status · 10:31</h3>
+        <p class="can-card-meta">
+          <span class="can-status"><span class="status status-info" aria-hidden="true"></span><span>Request delivery: Pending</span></span>
+          <span class="can-status"><span class="status status-neutral" aria-hidden="true"></span><span>Stop request: Not requested</span></span>
+          <span class="can-status"><span class="status status-neutral" aria-hidden="true"></span><span>Recovery request: Not requested</span></span>
+        </p>
+        <!-- badge row.state is null: no badge until verified progress exists (CanChat.md "does not guess") -->
+        <p><span class="loading loading-dots" role="status" aria-label="Waiting for the provider"></span> Waiting for the provider's first progress report.</p>
+        <p class="can-card-meta"><strong>Stop requested</strong> No <span aria-hidden="true">·</span> <strong>Reserved</strong> 10,240 <span aria-hidden="true">·</span> <strong>Used</strong> Unavailable</p>
+        <!-- 273-275 -->
+        <div role="alert" class="alert alert-info"><span>Response content unavailable.</span></div>
+      </div></section>
+
+      <!-- 6. Stop requested, provider confirmed cancellation; partial text kept; usage unknown so tokens stay held -->
+      <h2 class="text-xl font-bold">6. Stopped with a partial response</h2>
+      <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+        <div class="can-card-heading">
+          <h3 class="card-title">Reply status · 10:26</h3>
+          <div class="can-heading-actions">
+            <!-- finished but used is null: only Check outcome allowed -->
+            <div class="can-action-menu" data-can-action-menu>
+              <button type="button" class="btn btn-ghost can-action-menu-trigger" popovertarget="s6-more" aria-label="More actions"><span aria-hidden="true">⋯</span></button>
+              <div id="s6-more" popover class="can-action-menu-popover" data-can-action-menu-popover>
+                <ul class="menu" aria-label="More actions"><li><form method="POST" action="#"><button type="submit" class="btn">Check outcome</button></form></li></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="can-card-meta">
+          <span class="can-status"><span class="status status-success" aria-hidden="true"></span><span>Request delivery: Succeeded</span></span>
+          <span class="can-status"><span class="status status-success" aria-hidden="true"></span><span>Stop request: Succeeded</span></span>
+          <span class="can-status"><span class="status status-neutral" aria-hidden="true"></span><span>Recovery request: Not requested</span></span>
+        </p>
+        <p><span class="badge badge-ghost">Cancelled</span></p>
+        <p class="can-card-meta"><strong>Stop requested</strong> Yes <span aria-hidden="true">·</span> <strong>Reserved</strong> 10,240 <span aria-hidden="true">·</span> <strong>Used</strong> Unavailable</p>
+        <p>Token usage unavailable. The 10,240 reserved tokens stay held until the provider reports usage.</p>
+        <div role="alert" class="alert alert-warning"><span>Partial response</span></div>
+        <div class="chat chat-start"><div class="chat-bubble">Start with a calm entrance: a low hedge of potted herbs, a bench…</div></div>
+      </div></section>
+
+      <!-- 7. Submission failed with a provider diagnostic (232-235); failed state with zero usage settles -->
+      <h2 class="text-xl font-bold">7. Submission failed</h2>
+      <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+        <h3 class="card-title">Reply status · 09:58</h3>
+        <p class="can-card-meta">
+          <span class="can-status"><span class="status status-error" aria-hidden="true"></span><span>Request delivery: Failed</span></span>
+          <span class="can-status"><span class="status status-neutral" aria-hidden="true"></span><span>Stop request: Not requested</span></span>
+          <span class="can-status"><span class="status status-neutral" aria-hidden="true"></span><span>Recovery request: Not requested</span></span>
+        </p>
+        <div role="alert" class="alert alert-error"><span><strong>Submission diagnostic</strong> unsupported_attachment · The model can't read .xlsx files.</span></div>
+        <p><span class="badge badge-error">Failed</span></p>
+        <p class="can-card-meta"><strong>Stop requested</strong> No <span aria-hidden="true">·</span> <strong>Reserved</strong> 10,240 <span aria-hidden="true">·</span> <strong>Used</strong> 0</p>
+        <label class="label" for="s7-usage">Tokens used 0 of 10,240</label>
+        <progress id="s7-usage" class="progress progress-primary" value="0" max="10240">0%</progress>
+        <!-- 225: the failed user turn can now branch -->
+        <div class="can-primary-actions"><a class="btn" href="#">Try another branch</a></div>
+      </div></section>
+
+      <!-- 8. Delivery unknown with no error detail (236-238): uncertain, tokens held, recovery offered -->
+      <h2 class="text-xl font-bold">8. Delivery outcome unknown</h2>
+      <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+        <div class="can-card-heading">
+          <h3 class="card-title">Reply status · 09:40</h3>
+          <div class="can-heading-actions">
+            <div class="can-action-menu" data-can-action-menu>
+              <button type="button" class="btn btn-ghost can-action-menu-trigger" popovertarget="s8-more" aria-label="More actions"><span aria-hidden="true">⋯</span></button>
+              <div id="s8-more" popover class="can-action-menu-popover" data-can-action-menu-popover>
+                <ul class="menu" aria-label="More actions">
+                  <li><form method="POST" action="#"><button type="submit" class="btn">Stop reply</button></form></li>
+                  <li><form method="POST" action="#"><button type="submit" class="btn">Check outcome</button></form></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="can-card-meta">
+          <span class="can-status"><span class="status status-warning" aria-hidden="true"></span><span>Request delivery: Unknown</span></span>
+          <span class="can-status"><span class="status status-neutral" aria-hidden="true"></span><span>Stop request: Not requested</span></span>
+          <span class="can-status"><span class="status status-neutral" aria-hidden="true"></span><span>Recovery request: Not requested</span></span>
+        </p>
+        <div role="alert" class="alert alert-warning"><span>Submission details unavailable</span></div>
+        <p class="can-card-meta"><strong>Reserved</strong> 10,240 <span aria-hidden="true">·</span> <strong>Used</strong> Unavailable</p>
+        <span class="loading loading-dots" role="status" aria-label="Reply not finished"></span>
+      </div></section>
+
+      <!-- 9. Recovery check pending: Check outcome hidden while reconciliation is pending (line 129) -->
+      <h2 class="text-xl font-bold">9. Recovery check pending</h2>
+      <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+        <h3 class="card-title">Reply status · 09:40</h3>
+        <p class="can-card-meta">
+          <span class="can-status"><span class="status status-warning" aria-hidden="true"></span><span>Request delivery: Unknown</span></span>
+          <span class="can-status"><span class="status status-neutral" aria-hidden="true"></span><span>Stop request: Not requested</span></span>
+          <span class="can-status"><span class="status status-info" aria-hidden="true"></span><span>Recovery request: Pending</span></span>
+        </p>
+        <p role="status"><span class="loading loading-spinner" aria-hidden="true"></span> Checking the outcome with the provider…</p>
+      </div></section>
+
+      <!-- 10. Succeeded but empty (279-281) -->
+      <h2 class="text-xl font-bold">10. Completed with an empty response</h2>
+      <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+        <h3 class="card-title">Reply status · 09:12</h3>
+        <p><span class="badge badge-success">Succeeded</span></p>
+        <div role="alert" class="alert alert-info"><span>The completed response is empty.</span></div>
+        <label class="label" for="s10-usage">Tokens used 18 of 10,240</label>
+        <progress id="s10-usage" class="progress progress-primary" value="18" max="10240">0%</progress>
+      </div></section>
+
+      <!-- 11. Connection lost: poll=1s stale hook. Reconnecting rereads; it never resubmits (line 191). -->
+      <h2 class="text-xl font-bold">11. Connection lost while a reply runs</h2>
+      <section class="card bg-base-100 shadow" data-can-card data-can-poll data-can-stale="true"><div class="card-body">
+        <div role="status" class="alert alert-warning"><span>Connection lost. Showing the snapshot from 10:26:14. Reconnecting rereads this reply; it never sends your message again.</span></div>
+        <h3 class="card-title">Reply status · 10:26</h3>
+        <p><span class="badge badge-info">Running</span></p>
+        <div class="chat chat-start"><div class="chat-bubble">Start with a calm entrance: a low hedge…</div></div>
+      </div></section>
+
+      <!-- 12. Revoked: the conversation leaves the list; content is no longer readable -->
+      <h2 class="text-xl font-bold">12. After revoking a conversation</h2>
+      <div role="status" class="alert alert-info">
+        <span>“Launch ideas” was revoked. Stop requests went to 1 active reply; its usage settles under Unresolved usage.</span>
+        <a class="btn btn-sm" href="recovery.html">Unresolved usage</a>
+      </div>
+    </main>
+  </div>
+
+  <div class="drawer-side">
+    <label for="can-drawer" class="drawer-overlay" aria-label="Close menu"></label>
+    <aside class="can-sidebar w-64 min-h-full bg-base-200 flex flex-col">
+      <div class="can-brand px-4 py-3 text-lg font-bold">CanChat</div>
+      <nav class="flex-1 overflow-y-auto" aria-label="Pages">
+        <ul class="menu">
+          <li><a href="chat.html" class="menu-active" aria-current="page">Conversations</a></li>
+          <li><a href="recovery.html">Unresolved usage</a></li>
+          <li><a href="admin.html">AI access and limits</a></li>
+        </ul>
+      </nav>
+      <div class="can-account dropdown dropdown-top p-4">
+        <button type="button" class="can-account-toggle btn btn-ghost btn-block" title="Jordan Smith" aria-label="Jordan Smith — Settings">
+          <span class="can-account-avatar badge badge-neutral" aria-hidden="true">J</span>
+          <span class="can-account-label">Jordan Smith · Riverside Workspace</span>
+        </button>
+      </div>
+    </aside>
+  </div>
+</div>
+</body>
+</html>

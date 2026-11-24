@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<!--
+  Draft HTML: CanChat /chat/recovery, the states recovery.html does not show.
+  Source: ../CanChat.can lines 292-338. Requirements: ../CanChat.md.
+-->
+<html lang="en" dir="ltr" data-theme="can-light-blue">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../../packages/ui/dist/browser/can-style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unresolved usage states — CanChat</title>
+</head>
+<body class="density-comfortable">
+<div class="drawer lg:drawer-open">
+  <input id="can-drawer" type="checkbox" class="drawer-toggle">
+  <div class="drawer-content">
+    <div class="navbar lg:hidden">
+      <label for="can-drawer" class="btn btn-square btn-ghost">
+        <span class="sr-only">Open menu</span>
+        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+      </label>
+    </div>
+
+    <main id="can-main">
+      <header class="can-page-heading">
+        <h1 class="text-3xl font-bold">Unresolved usage: states</h1>
+        <p>The recovery table while empty, loading, failed, pending or without retained diagnostics.</p>
+      </header>
+
+      <!-- 1. Nothing unresolved (297 empty=) -->
+      <h2 class="text-xl font-bold">1. No unresolved usage</h2>
+      <div role="alert" class="alert"><span>Stopping is a request. Unknown usage stays reserved until the provider confirms it.</span></div>
+      <p role="status">No unresolved usage</p>
+
+      <!-- 2. Loading: must not read as "nothing unresolved" -->
+      <h2 class="text-xl font-bold">2. Loading</h2>
+      <div role="status"><span class="loading loading-spinner"></span><div class="skeleton h-4 w-full"></div><p>Loading unresolved usage…</p></div>
+
+      <!-- 3. Failed to load -->
+      <h2 class="text-xl font-bold">3. Could not load</h2>
+      <div class="alert alert-error" role="alert"><p>Unresolved usage is unavailable right now. Held tokens are unchanged.</p><a class="btn btn-sm" href="recovery.html">Try again</a></div>
+
+      <!-- 4. Historical diagnostics unsupported (327-330): unavailable evidence, not an empty history -->
+      <h2 class="text-xl font-bold">4. Callback history unavailable</h2>
+      <div class="can-table-scroll"><table class="table">
+        <thead><tr><th scope="col">Created</th><th scope="col">Generation state</th><th scope="col">Request delivery</th><th scope="col">Reserved</th><th scope="col">Used</th><th scope="col">Actions</th></tr></thead>
+        <tbody>
+          <tr><td>5 Nov, 14:02</td><td><span class="badge badge-warning">Unknown</span></td><td>Succeeded</td><td>10,240</td><td>Unavailable</td>
+            <td><div class="can-row-actions"><form method="POST" action="#"><button type="submit" class="btn btn-sm">Check outcome</button></form></div></td></tr>
+          <tr><td colspan="6">
+            <section class="card bg-base-100" data-can-card><div class="card-body">
+              <h2 class="card-title">Historical callback refusals</h2>
+              <div role="alert" class="alert alert-warning"><span>Historical callback diagnostics unavailable.</span></div>
+            </div></section>
+          </td></tr>
+        </tbody>
+      </table></div>
+
+      <!-- 5. Complete diagnostics with no failures (333 empty=) -->
+      <h2 class="text-xl font-bold">5. Callback history complete, no refusals</h2>
+      <section class="card bg-base-100" data-can-card><div class="card-body">
+        <h2 class="card-title">Historical callback refusals</h2>
+        <p>No retained historical callback refusals.</p>
+      </div></section>
+
+      <!-- 6. After Release unsent request: row leaves the table; tokens returned -->
+      <h2 class="text-xl font-bold">6. Unsent request released</h2>
+      <div role="status" class="alert alert-success"><span>Released 10,240 tokens from a request that was never sent.</span></div>
+
+      <!-- 7. Release refused because the provider has since reported progress (line 135) -->
+      <h2 class="text-xl font-bold">7. Release refused</h2>
+      <div role="alert" class="alert alert-error"><span>This request reached the provider after all, so its tokens can't be released. Use Check outcome instead.</span></div>
+    </main>
+  </div>
+
+  <div class="drawer-side">
+    <label for="can-drawer" class="drawer-overlay" aria-label="Close menu"></label>
+    <aside class="can-sidebar w-64 min-h-full bg-base-200 flex flex-col">
+      <div class="can-brand px-4 py-3 text-lg font-bold">CanChat</div>
+      <nav class="flex-1 overflow-y-auto" aria-label="Pages">
+        <ul class="menu">
+          <li><a href="chat.html">Conversations</a></li>
+          <li><a href="recovery.html" class="menu-active" aria-current="page">Unresolved usage</a></li>
+          <li><a href="admin.html">AI access and limits</a></li>
+        </ul>
+      </nav>
+      <div class="can-account dropdown dropdown-top p-4">
+        <button type="button" class="can-account-toggle btn btn-ghost btn-block" title="Jordan Smith" aria-label="Jordan Smith — Settings">
+          <span class="can-account-avatar badge badge-neutral" aria-hidden="true">J</span>
+          <span class="can-account-label">Jordan Smith · Riverside Workspace</span>
+        </button>
+      </div>
+    </aside>
+  </div>
+</div>
+</body>
+</html>

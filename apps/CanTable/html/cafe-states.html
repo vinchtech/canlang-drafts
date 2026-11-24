@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<!--
+  Draft HTML: CanTable /cafe, the states cafe.html does not show.
+  Each section replaces one region of cafe.html; the heading names which.
+  Requirements: ../CanTable.md, "Pages and Interactions" and "Error Handling".
+  Wording of runtime messages is illustrative; the error kinds (rule_failed,
+  conflict, forbidden) come from the .can examples.
+-->
+<html lang="en" dir="ltr" data-theme="can-light-blue">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../../packages/ui/dist/browser/can-style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Café host states — CanTable</title>
+</head>
+<body class="density-comfortable">
+<div class="drawer lg:drawer-open">
+  <input id="can-drawer" type="checkbox" class="drawer-toggle">
+  <div class="drawer-content">
+    <div class="navbar lg:hidden">
+      <label for="can-drawer" class="btn btn-square btn-ghost">
+        <span class="sr-only">Open menu</span>
+        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+      </label>
+    </div>
+
+    <main id="can-main">
+      <header class="can-page-heading">
+        <h1 class="text-3xl font-bold">Café host: states</h1>
+        <p>Regions of the Café host page in their empty, loading, failed, invalid, conflicting and pending states.</p>
+      </header>
+
+      <!-- 1. No cafés (line 142 empty=) -->
+      <h2 class="text-xl font-bold">1. No cafés the member may see</h2>
+      <ul class="list" aria-label="Cafés">
+        <li class="list-row"><p role="status">No cafés available.</p></li>
+      </ul>
+
+      <!-- 2. Café exists, no tables yet (line 153 empty=) -->
+      <h2 class="text-xl font-bold">2. Café without tables</h2>
+      <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+        <h2 class="card-title">Café and table definitions</h2>
+        <p class="can-card-meta"><strong>Café</strong> Workspace Café <span aria-hidden="true">·</span> <strong>Location</strong> Riverside Workspace, ground floor</p>
+        <p role="status">No tables defined yet.</p>
+        <form class="can-form" method="POST" action="#" aria-label="Create Dining table">
+          <fieldset class="fieldset">
+            <legend class="fieldset-legend">Dining table</legend>
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div><label class="label" for="s2-name">Name</label><input id="s2-name" class="input w-full"></div>
+              <div><label class="label" for="s2-zone">Table zone</label><input id="s2-zone" class="input w-full"></div>
+              <div><label class="label" for="s2-seats">Seats</label><input id="s2-seats" type="number" min="1" class="input w-full"></div>
+              <div><label class="label"><input type="checkbox" class="checkbox" checked> Active</label></div>
+            </div>
+          </fieldset>
+          <div class="flex gap-2"><button type="submit" class="btn btn-primary" data-can-standard-submit>Create Dining table</button></div>
+        </form>
+      </div></section>
+
+      <!-- 3. Bookings loading: a waiting list that is still loading is not an empty one -->
+      <h2 class="text-xl font-bold">3. Bookings loading</h2>
+      <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+        <h2 class="card-title">Waiting, reservations and physical occupancy</h2>
+        <p role="status"><span class="loading loading-spinner" aria-hidden="true"></span> Loading bookings…</p>
+        <div class="skeleton h-4 w-full"></div>
+        <div class="skeleton h-4 w-full"></div>
+        <div class="skeleton h-4 w-full"></div>
+      </div></section>
+
+      <!-- 4. Current view has no rows (line 167 empty=) -->
+      <h2 class="text-xl font-bold">4. Waiting view with nobody waiting</h2>
+      <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+        <h2 class="card-title">Waiting, reservations and physical occupancy</h2>
+        <form action="#" method="post" class="can-preference-tabs">
+          <fieldset><legend>Initial view</legend>
+            <div class="tabs tabs-border">
+              <input type="radio" class="tab" name="s4-view" aria-label="All">
+              <input type="radio" class="tab" name="s4-view" aria-label="Waiting" checked>
+              <input type="radio" class="tab" name="s4-view" aria-label="Reservations">
+              <input type="radio" class="tab" name="s4-view" aria-label="Physical occupancy">
+            </div>
+          </fieldset>
+          <div class="flex gap-2"><button type="submit" class="btn btn-primary" data-can-standard-submit>Save</button></div>
+        </form>
+        <p role="status">No bookings match this view.</p>
+      </div></section>
+
+      <!-- 5. Occupancy unavailable: must not look like "no one is seated" -->
+      <h2 class="text-xl font-bold">5. Bookings could not load</h2>
+      <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+        <h2 class="card-title">Waiting, reservations and physical occupancy</h2>
+        <div role="alert" class="alert alert-error">
+          <span>Bookings and table occupancy are unavailable right now. Don't treat any table as free until they load.</span>
+          <a class="btn btn-sm" href="cafe.html">Try again</a>
+        </div>
+      </div></section>
+
+      <!-- 6. Walk-in validation: inputs kept, each error beside its field -->
+      <h2 class="text-xl font-bold">6. Walk-in with invalid fields</h2>
+      <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+        <h2 class="card-title">Walk-in intake</h2>
+        <div role="alert" class="alert alert-error"><span>Fix 2 fields to create this booking.</span></div>
+        <form class="can-form" method="POST" action="#" aria-label="Create Booking">
+          <div class="grid gap-4 sm:grid-cols-2">
+            <fieldset class="fieldset"><label class="label" for="s6-name">Name</label>
+              <input id="s6-name" class="input w-full" aria-required="true" aria-invalid="true" aria-describedby="s6-name-error">
+              <p id="s6-name-error" class="text-error">Enter a name.</p></fieldset>
+            <fieldset class="fieldset"><label class="label" for="s6-contact">Guest contact</label>
+              <input id="s6-contact" class="input w-full" value="0412 555 010"></fieldset>
+            <fieldset class="fieldset"><label class="label" for="s6-party">Party size</label>
+              <input id="s6-party" type="number" min="1" class="input w-full" value="0" aria-required="true" aria-invalid="true" aria-describedby="s6-party-error">
+              <p id="s6-party-error" class="text-error">Party size must be at least 1.</p></fieldset>
+            <fieldset class="fieldset"><label class="label" for="s6-priority">Queue priority</label>
+              <input id="s6-priority" type="number" class="input w-full" value="0"></fieldset>
+          </div>
+          <fieldset class="fieldset"><label class="label" for="s6-notes">Notes</label>
+            <textarea id="s6-notes" class="textarea w-full">High chair</textarea></fieldset>
+          <div class="flex gap-2"><button type="submit" class="btn btn-primary" data-can-standard-submit>Create Booking</button></div>
+        </form>
+      </div></section>
+
+      <!-- 7. Record seating rejected (rule_failed): table still occupied. Conflict details stay visible. -->
+      <h2 class="text-xl font-bold">7. Seating rejected at an occupied table</h2>
+      <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+        <h2 class="card-title">Record seating · Mara</h2>
+        <div role="alert" class="alert alert-error">
+          <span>Table 1 is still occupied by an uncleared party. Clear it first or choose another table. Nothing was changed.</span>
+        </div>
+        <form class="can-form" method="POST" action="#">
+          <fieldset class="fieldset">
+            <legend class="fieldset-legend">Seating</legend>
+            <label class="label" for="s7-table">Dining table</label>
+            <select id="s7-table" class="select w-full"><option selected>1 · Main · 4 seats</option><option>2 · Main · 4 seats</option></select>
+            <label class="label" for="s7-until">Estimated seating end</label>
+            <input id="s7-until" type="datetime-local" class="input w-full" value="2026-11-08T15:15">
+          </fieldset>
+          <div class="flex gap-2" data-can-form-actions><a href="#" class="btn btn-ghost">Cancel</a><button type="submit" class="btn btn-primary">Record seating</button></div>
+        </form>
+        <details class="collapse collapse-arrow bg-base-200" open>
+          <summary class="collapse-title">Uncleared diners at Table 1</summary>
+          <div class="collapse-content">
+            <div class="can-table-scroll"><table class="table">
+              <thead><tr><th>Name</th><th>Party size</th><th>Actual seating time</th><th>Estimated seating end</th><th>Seating estimate exceeded</th></tr></thead>
+              <tbody><tr><td>Jules</td><td>2</td><td>13:15</td><td>14:15</td><td><span class="badge badge-warning">Yes</span></td></tr></tbody>
+            </table></div>
+          </div>
+        </details>
+      </div></section>
+
+      <!-- 8. Seated + overdue row in the detail panel: lines 171-173 alert, Clear available, line 213 collapse shown -->
+      <h2 class="text-xl font-bold">8. Detail panel for an overdue seated party</h2>
+      <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+        <header class="can-panel-heading"><h2 class="card-title">Jules</h2></header>
+        <p><span class="badge badge-success">Seated</span> Table 1 · seated 13:15 · estimated end 14:15 · party of 2</p>
+        <div role="alert" class="alert alert-warning">
+          <span>Seating estimate exceeded; the table stays occupied until staff clear it.</span>
+        </div>
+        <div class="can-primary-actions">
+          <a class="btn" href="#">Clear dining table</a>
+        </div>
+        <details class="collapse collapse-arrow bg-base-200" open>
+          <summary class="collapse-title">Upcoming reservations affected by this occupancy</summary>
+          <div class="collapse-content">
+            <div class="can-table-scroll"><table class="table">
+              <thead><tr><th>Name</th><th>Party size</th><th>Dining table</th><th>Reserved from</th><th>Reserved until</th><th>Occupied table conflict</th><th><span class="sr-only">Actions</span></th></tr></thead>
+              <tbody><tr>
+                <td>Noor</td><td>2</td><td>1</td><td>14:45</td><td>15:15</td><td><span class="badge badge-error">Yes</span></td>
+                <td><div class="can-row-actions"><a class="btn btn-sm" href="#">Reserve dining table</a><a class="btn btn-sm btn-ghost" href="#">Cancel</a></div></td>
+              </tr></tbody>
+            </table></div>
+          </div>
+        </details>
+      </div></section>
+
+      <!-- 9. Stale device (conflict): clearing with an old version is refused; current booking reread -->
+      <h2 class="text-xl font-bold">9. Clear refused from a stale screen</h2>
+      <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+        <h2 class="card-title">Clear dining table</h2>
+        <div role="alert" class="alert alert-warning">
+          <span>This booking changed on another device, so nothing was cleared. Its current details are below.</span>
+        </div>
+        <p><span class="badge badge-ghost">Cleared</span> Jules · Table 1 · cleared 14:18 by Sam Lee · “Party left”</p>
+        <div class="flex gap-2"><a class="btn" href="cafe.html">Back to bookings</a></div>
+      </div></section>
+
+      <!-- 10. Pending: the action waits for the server's answer; no optimistic change -->
+      <h2 class="text-xl font-bold">10. Seating pending</h2>
+      <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+        <h2 class="card-title">Record seating · Mara</h2>
+        <p role="status"><span class="loading loading-spinner" aria-hidden="true"></span> Recording seating at Table 2…</p>
+        <div class="flex gap-2" data-can-form-actions><button type="button" class="btn btn-primary" disabled>Record seating</button></div>
+      </div></section>
+    </main>
+  </div>
+
+  <div class="drawer-side">
+    <label for="can-drawer" class="drawer-overlay" aria-label="Close menu"></label>
+    <aside class="can-sidebar w-64 min-h-full bg-base-200 flex flex-col">
+      <div class="can-brand px-4 py-3 text-lg font-bold">CanTable</div>
+      <nav class="flex-1 overflow-y-auto" aria-label="Pages">
+        <ul class="menu"><li><a href="cafe.html" class="menu-active" aria-current="page">Café host</a></li></ul>
+      </nav>
+      <div class="can-account dropdown dropdown-top p-4">
+        <button type="button" class="can-account-toggle btn btn-ghost btn-block" title="Jordan Smith" aria-label="Jordan Smith — Settings">
+          <span class="can-account-avatar badge badge-neutral" aria-hidden="true">J</span>
+          <span class="can-account-label">Jordan Smith · Riverside Workspace</span>
+        </button>
+      </div>
+    </aside>
+  </div>
+</div>
+</body>
+</html>

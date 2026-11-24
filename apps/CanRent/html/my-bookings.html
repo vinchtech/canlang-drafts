@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<!--
+Draft HTML: CanRent /workspace/my-bookings, populated state.
+  Source: ../CanRent.can lines 1761-1860. Requirements: ../CanRent.md, "Pages and Interactions".
+  Scene: Mon 9 Nov 2026, 10:20. Jordan Smith has a completed Room booking, the Room hold made on
+  Available workspace (selected), and confirmed Desk pool days paid from the membership allowance.
+  Shell: ../../../shared/html/shell.html. Rules: ../../../shared/html/README.md.
+-->
+<html lang="en" dir="ltr" data-theme="can-light-blue">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../../packages/ui/dist/browser/can-style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Show fulfillment, money and actual occupancy as separate recorded outcomes.">
+<title>My bookings — CanRent</title>
+</head>
+<body class="density-comfortable">
+<div class="drawer lg:drawer-open">
+  <input id="can-drawer" type="checkbox" class="drawer-toggle">
+  <div class="drawer-content">
+    <div class="navbar lg:hidden">
+      <label for="can-drawer" class="btn btn-square btn-ghost">
+        <span class="sr-only">Open menu</span>
+        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+      </label>
+    </div>
+
+    <main id="can-main">
+      <header class="can-page-heading">
+        <h1 class="text-3xl font-bold">My bookings</h1>
+        <p>Show fulfillment, money and actual occupancy as separate recorded outcomes.</p>
+      </header>
+      <!-- 1764: breadcrumbs -->
+      <nav aria-label="Breadcrumb"><div class="breadcrumbs"><ul>
+        <li><a href="workspace.html">CanRent</a></li>
+        <li><span aria-current="page">My bookings</span></li>
+      </ul></div></nav>
+      <!-- 1765: card "Your booking outcomes" -->
+      <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+        <h2 class="card-title">Your booking outcomes</h2>
+          <!-- 1767-1777: steps, a static guide; it never marks a booking's progress -->
+          <ol class="steps">
+            <li class="step">Hold</li>
+            <li class="step">Request</li>
+            <li class="step">Confirm</li>
+            <li class="step">Arrive</li>
+            <li class="step">Depart</li>
+          </ol>
+          <!-- 1778: divider -->
+          <div class="divider"></div>
+          <!-- 1779: list Booking where booking.account==actor order=booking.from display=split -->
+          <ul class="list" aria-label="Your bookings">
+            <li class="list-row"><div class="can-row-content"><a href="#">Room</a> · <time datetime="2026-11-02T14:00">Mon 2 Nov, 14:00–15:00</time> · <span class="badge badge-ghost">Completed</span></div></li>
+            <li class="list-row" aria-current="true"><div class="can-row-content"><a href="#booking-details">Room</a> · <time datetime="2026-11-11T09:00">Wed 11 Nov, 09:00–11:00</time> · <span class="badge badge-neutral">Held</span></div></li>
+            <li class="list-row"><div class="can-row-content"><a href="#">Desk pool</a> · <time datetime="2026-11-12">Thu 12 – Fri 13 Nov</time> · <span class="badge badge-success">Confirmed</span></div></li>
+          </ul>
+          <nav aria-label="Booking pages"><div class="join">
+            <span class="join-item btn btn-disabled">Previous</span>
+            <span class="join-item btn btn-active" aria-current="page">1</span>
+            <span class="join-item btn btn-disabled">Next</span>
+          </div></nav>
+
+          <!-- Selected booking (the split panel's content, stacked under the list). -->
+          <section id="booking-details" class="card bg-base-100" data-can-card aria-labelledby="booking-details-title"><div class="card-body">
+            <header class="can-panel-heading">
+              <h3 id="booking-details-title" class="card-title">Room</h3>
+              <!-- 1787, 1788, 1795: secondary actions go in the overflow menu -->
+              <div class="can-action-menu" data-can-action-menu>
+                <button type="button" class="btn btn-ghost can-action-menu-trigger" popovertarget="booking-more" aria-label="More actions"><span aria-hidden="true">⋯</span></button>
+                <div id="booking-more" popover class="can-action-menu-popover" data-can-action-menu-popover>
+                  <ul class="menu" aria-label="More actions"><li><form method="POST" action="#"><button type="submit">Reconcile booking payment</button></form></li><li><form method="POST" action="#"><button type="submit">Reconcile membership allowance</button></form></li><li><a class="btn" href="#booking-cancel">Cancel booking</a></li></ul>
+                </div>
+              </div>
+            </header>
+            <p>Wed 11 Nov 2026, 09:00–11:00 (Europe/Brussels) · Main · 1 place. <!-- ideal: the hold's expiry is the most urgent fact on a held booking but the .can puts it only in the Frozen commercial terms collapse (line 1845); show it here too. --><strong>Held until 10:35 today.</strong></p>
+            <!-- 1780-1783: badge row.status, row.payment, row.allowance, row.refund_state -->
+            <!-- ideal: Booking.refund_state (CanRent.can:154) has no value labels, so the runtime badge would print
+                 the raw identifier "none". Proposed .can change: label refund_state values (none="No refund", ...). -->
+            <p><span class="badge badge-neutral">Held</span> <span class="badge badge-warning">Unpaid</span> <span class="badge badge-ghost">Not required</span> <span class="badge">None</span></p>
+            <!-- 1784: stat row.total -->
+            <div class="stats"><div class="stat"><div class="stat-title">Total</div><div class="stat-value">€20.00</div></div></div>
+            <!-- 1785: text row.from,row.until,row.monetary_due,row.service_due,row.allowance_units,row.included_units -->
+            <p class="can-card-meta"><strong>From</strong> <time datetime="2026-11-11T09:00">Wed 11 Nov 2026, 09:00</time> <span aria-hidden="true">·</span> <strong>Until</strong> <time datetime="2026-11-11T11:00">11:00</time></p>
+            <p class="can-card-meta"><strong>Original monetary obligation</strong> — <span aria-hidden="true">·</span> <strong>Current service balance</strong> —</p>
+            <p class="can-card-meta"><strong>Requested units</strong> — <span aria-hidden="true">·</span> <strong>Included units</strong> —</p>
+            <!-- 1786: copy row.source -->
+            <label for="source-copy">Source reference</label><input type="text" class="input" id="source-copy" readonly value="hold-7f3a2c">
+            <!-- 1789-1796: primary actions this booking's state allows -->
+            <div class="can-primary-actions"><a class="btn" href="#request-payment">Request payment and allowance</a><a class="btn" href="#move-hold">Move held booking</a></div>
+            <!-- 1844-1845: collapse "Frozen commercial terms" -->
+            <details class="collapse collapse-arrow bg-base-200">
+              <summary class="collapse-title">Frozen commercial terms</summary>
+              <div class="collapse-content">
+                <p class="can-card-meta"><strong>Commercial terms</strong> Full balance before admission <span aria-hidden="true">·</span> <strong>Refund deadline</strong> <time datetime="2026-11-10T09:00">Tue 10 Nov 2026, 09:00</time> <span aria-hidden="true">·</span> <strong>Expires at</strong> <time datetime="2026-11-09T10:35">Mon 9 Nov 2026, 10:35</time></p>
+                <p class="can-card-meta"><strong>Actual arrival</strong> — <span aria-hidden="true">·</span> <strong>Actual departure</strong> — <span aria-hidden="true">·</span> <strong>Cancellation reason</strong> —</p>
+              </div>
+            </details>
+            <!-- 1846-1852: list row.Movement -->
+            <h4 class="font-bold">Workspace moves</h4>
+            <p role="status">No workspace moves</p>
+            <!-- 1853-1858: list row.Notice -->
+            <h4 class="font-bold">Booking correspondence</h4>
+            <p role="status">No correspondence yet</p>
+            <!-- 1859: history -->
+            <details class="collapse collapse-arrow bg-base-200">
+              <summary class="collapse-title">Booking history</summary>
+              <div class="collapse-content">
+                <ul class="timeline timeline-vertical timeline-compact">
+                  <li><div class="timeline-middle">•</div><div class="timeline-end">10:20 · Jordan Smith · Held Room for Wed 11 Nov, 09:00–11:00 for Example company</div></li>
+                </ul>
+              </div>
+            </details>
+          </div></section>
+          <!-- Actions absent for this held, unpaid, hour-priced booking: Move workspace days (needs day intervals),
+               Move member workspace / days (need a consumed allowance), Extend (needs confirmed), Confirm free booking
+               (total is €20.00; assumption: offered only when nothing is due). -->
+      </div></section>
+    </main>
+  </div>
+
+  <div class="drawer-side">
+    <label for="can-drawer" class="drawer-overlay" aria-label="Close menu"></label>
+    <aside class="can-sidebar w-64 min-h-full bg-base-200 flex flex-col">
+      <div class="can-brand px-4 py-3 text-lg font-bold">CanRent</div>
+      <nav class="flex-1 overflow-y-auto" aria-label="Pages">
+        <!-- Sidebar order from CanRent.md "Pages and Interactions"; pages without a draft link to #. -->
+        <ul class="menu">
+          <li><a href="workspace.html">Available workspace</a></li>
+          <li><a href="my-bookings.html" class="menu-active" aria-current="page">My bookings</a></li>
+          <li><a href="arrivals.html">Workspace arrivals</a></li>
+          <li><a href="#">Local occupancy</a></li>
+          <li><a href="reservations.html">Reservations</a></li>
+          <li><a href="#">Workspace catalog</a></li>
+          <li><a href="#">Resource catalog</a></li>
+          <li><a href="#">Booking finance exceptions</a></li>
+          <li><a href="#">Historical booking evidence</a></li>
+        </ul>
+      </nav>
+      <div class="can-account dropdown dropdown-top p-4">
+        <button type="button" class="can-account-toggle btn btn-ghost btn-block" title="Jordan Smith" aria-label="Jordan Smith — Settings">
+          <span class="can-account-avatar badge badge-neutral" aria-hidden="true">J</span>
+          <span class="can-account-label">Jordan Smith · Main</span>
+          <svg class="can-account-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3h6l1 3 3 1 2 5-2 5-3 1-1 3H9l-1-3-3-1-2-5 2-5 3-1 1-3Z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+        <ul tabindex="0" class="dropdown-content menu bg-base-100 rounded-box w-64 p-2 shadow">
+          <li><label for="can-settings">Settings</label></li>
+          <li><form method="POST" action="#"><button type="submit">Sign out</button></form></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- Settings, with CanRent's personal preferences (lines 1463, 1921: location; line 12: arrival instructions). -->
+<input id="can-settings" type="checkbox" class="modal-toggle">
+<div class="modal">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="can-settings-title">
+    <label for="can-settings" class="btn btn-sm btn-circle absolute right-2 top-2" aria-label="Close">✕</label>
+    <h2 id="can-settings-title" class="text-xl font-bold">Settings</h2>
+    <section class="can-settings-sidebar">
+      <ul class="menu">
+        <li><button type="button">Account</button></li>
+        <li><button type="button">Language</button></li>
+        <li><button type="button">Appearance</button></li>
+        <li><button type="button" aria-current="true">Workspace</button></li>
+      </ul>
+    </section>
+    <section class="can-settings-panel" role="region" aria-label="Workspace">
+      <form class="can-form" method="POST" action="#">
+        <fieldset class="fieldset"><label class="label" for="pref-location">Location</label>
+          <select id="pref-location" name="location" class="select w-full"><option value="">All locations</option><option selected>Main</option></select></fieldset>
+        <fieldset class="fieldset"><label class="label"><input type="checkbox" class="toggle" name="arrival_open"> Show arrival instructions</label></fieldset>
+        <div class="flex gap-2">
+          <button type="submit" class="btn btn-primary" data-can-standard-submit>Save</button>
+          <button type="submit" class="btn btn-ghost" name="_reset" value="1">Reset to defaults</button>
+        </div>
+      </form>
+    </section>
+  </div>
+</div>
+
+<!-- 1797-1801: Request payment and allowance -->
+<dialog class="modal" id="request-payment" aria-labelledby="request-payment-title" data-can-panel="modal"><div class="modal-box">
+  <header class="can-panel-heading"><h3 id="request-payment-title" class="text-lg font-bold">Request payment and allowance</h3><a href="#" class="btn btn-sm btn-circle" aria-label="Close">✕</a></header>
+  <p>Room · Wed 11 Nov, 09:00–11:00 · €20.00. The booking stays held until payment arrives.</p>
+  <form class="can-form" method="POST" action="#">
+    <fieldset class="fieldset"><label class="label"><input id="rq-allowance" name="rq-allowance" type="checkbox" class="checkbox"> Use membership allowance</label></fieldset>
+    <div class="flex gap-2" data-can-form-actions><a href="#" class="btn btn-ghost">Cancel</a><button type="submit" class="btn btn-primary">Request payment and allowance</button></div>
+  </form>
+</div></dialog>
+<!-- 1802-1807: Move held booking -->
+<dialog class="modal" id="move-hold" aria-labelledby="move-hold-title" data-can-panel="modal"><div class="modal-box">
+  <header class="can-panel-heading"><h3 id="move-hold-title" class="text-lg font-bold">Move held booking</h3><a href="#" class="btn btn-sm btn-circle" aria-label="Close">✕</a></header>
+  <form class="can-form" method="POST" action="#">
+    <fieldset class="fieldset"><label class="label" for="mv-from">From</label><input id="mv-from" name="mv-from" type="datetime-local" class="input w-full" value="2026-11-11T13:00" aria-required="true"><span>Europe/Brussels</span></fieldset>
+    <fieldset class="fieldset"><label class="label" for="mv-until">Until</label><input id="mv-until" name="mv-until" type="datetime-local" class="input w-full" value="2026-11-11T15:00" aria-required="true" aria-describedby="mv-until-hint"><span>Europe/Brussels</span><p id="mv-until-hint" class="label">Keep the same length (2 hours). Your current booking stays until the move succeeds.</p></fieldset>
+    <div class="flex gap-2" data-can-form-actions><a href="#" class="btn btn-ghost">Cancel</a><button type="submit" class="btn btn-primary">Move held booking</button></div>
+  </form>
+</div></dialog>
+<!-- 1834-1838: Cancel booking (refund follows the frozen terms) -->
+<dialog class="modal" id="booking-cancel" aria-labelledby="booking-cancel-title" data-can-panel="modal"><div class="modal-box">
+  <header class="can-panel-heading"><h3 id="booking-cancel-title" class="text-lg font-bold">Cancel booking</h3><a href="#" class="btn btn-sm btn-circle" aria-label="Close">✕</a></header>
+  <p>Cancelling stops future access. Any refund follows the frozen terms.</p>
+  <form class="can-form" method="POST" action="#">
+    <fieldset class="fieldset"><label class="label" for="cn-reason">Reason</label><textarea id="cn-reason" name="cn-reason" class="textarea w-full" aria-required="true"></textarea></fieldset>
+    <div class="flex gap-2" data-can-form-actions><a href="#" class="btn btn-ghost">Keep booking</a><button type="submit" class="btn btn-primary">Cancel booking</button></div>
+  </form>
+</div></dialog>
+</body>
+</html>

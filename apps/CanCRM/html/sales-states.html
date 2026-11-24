@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<!--
+  Draft HTML: CanCRM /sales, the states sales.html does not show.
+  Each section replaces one region of sales.html; the heading names which.
+  Requirements: ../CanCRM.md, "Pages and Interactions", "Error Handling" and the frontend journeys.
+  Wording of runtime messages is illustrative; error kinds (rule_failed, conflict, forbidden)
+  come from the .can examples.
+-->
+<html lang="en" dir="ltr" data-theme="can-light-blue">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../../packages/ui/dist/browser/can-style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sales pipeline states — CanCRM</title>
+</head>
+<body class="density-comfortable">
+<div class="drawer lg:drawer-open">
+  <input id="can-drawer" type="checkbox" class="drawer-toggle">
+  <div class="drawer-content">
+    <div class="navbar lg:hidden">
+      <label for="can-drawer" class="btn btn-square btn-ghost">
+        <span class="sr-only">Open menu</span>
+        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+      </label>
+    </div>
+
+    <main id="can-main">
+      <header class="can-page-heading">
+        <h1 class="text-3xl font-bold">Sales pipeline: states</h1>
+        <p>Regions of the Sales pipeline page in their empty, loading, failed, invalid, conflicting and pending states.</p>
+      </header>
+
+      <!-- 1. Empty pipeline: no deals at all (board line 210) -->
+      <h2 class="text-xl font-bold">1. Empty pipeline</h2>
+      <section aria-label="Sales opportunities">
+        <p role="status">No sales opportunities yet. Create a deal from a customer contact above.</p>
+      </section>
+
+      <!-- 2. No matches: deals exist but the filters exclude them; filters stay as entered -->
+      <h2 class="text-xl font-bold">2. No deals match the filters</h2>
+      <section aria-label="Sales opportunities">
+        <form class="can-search" role="search" action="#" method="get">
+          <label>Search Title<input type="search" class="input w-full" value="penthouse"></label>
+          <label>Location<select class="select w-full"><option>Riverside Workspace</option></select></label>
+          <label>Responsible person<select class="select w-full"><option>Sam Lee</option></select></label>
+          <label>Sales stage<select class="select w-full"><option>Proposal</option></select></label>
+          <button type="submit" class="btn">Apply</button>
+        </form>
+        <p role="status">No sales opportunities match these filters. <a class="link" href="sales.html">Clear filters</a></p>
+      </section>
+
+      <!-- 3. Board loading -->
+      <h2 class="text-xl font-bold">3. Board loading</h2>
+      <section aria-label="Sales opportunities">
+        <p role="status"><span class="loading loading-spinner" aria-hidden="true"></span> Loading sales opportunities…</p>
+        <div class="skeleton h-4 w-full"></div>
+        <div class="skeleton h-4 w-full"></div>
+      </section>
+
+      <!-- 4. Board failed to load: not the same as an empty pipeline -->
+      <h2 class="text-xl font-bold">4. Board could not load</h2>
+      <div role="alert" class="alert alert-error">
+        <span>Sales opportunities are unavailable right now. Nothing on this page has changed.</span>
+        <a class="btn btn-sm" href="sales.html">Try again</a>
+      </div>
+
+      <!-- 5. Create Deal with missing and invalid fields; typed values kept -->
+      <h2 class="text-xl font-bold">5. Create Deal with invalid fields</h2>
+      <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+        <h2 class="card-title">Create Deal</h2>
+        <p class="can-card-meta"><strong>Customer</strong> Acme Ltd · <strong>Contact</strong> Jane Smith</p>
+        <div role="alert" class="alert alert-error"><span>Fix 2 fields to create this deal.</span></div>
+        <form class="can-form" method="POST" action="#">
+          <div class="grid gap-4 sm:grid-cols-2">
+            <fieldset class="fieldset"><label class="label" for="s5-title">Title</label>
+              <input id="s5-title" class="input w-full" aria-required="true" aria-invalid="true" aria-describedby="s5-title-error">
+              <p id="s5-title-error" class="text-error">Enter a title.</p></fieldset>
+            <fieldset class="fieldset"><label class="label" for="s5-value">Value (USD)</label>
+              <input id="s5-value" type="number" class="input w-full" value="900.00" aria-invalid="true" aria-describedby="s5-value-error">
+              <p id="s5-value-error" class="text-error">Riverside Workspace sells in EUR; enter the value in EUR.</p></fieldset>
+            <fieldset class="fieldset"><label class="label" for="s5-seats">Seats</label>
+              <input id="s5-seats" type="number" min="1" class="input w-full" value="6"></fieldset>
+            <fieldset class="fieldset"><label class="label" for="s5-next">Next action time</label>
+              <input id="s5-next" type="datetime-local" class="input w-full" value="2026-11-10T09:00"></fieldset>
+          </div>
+          <fieldset class="fieldset"><label class="label" for="s5-notes">Notes</label>
+            <textarea id="s5-notes" class="textarea w-full">Referred by Cedar Studio; wants a tour next week.</textarea></fieldset>
+          <div class="flex gap-2" data-can-form-actions><a href="#" class="btn btn-ghost">Cancel</a><button type="submit" class="btn btn-primary">Create Deal</button></div>
+        </form>
+      </div></section>
+
+      <!-- 6. CSV import preview: invalid and duplicate rows stay visible for review (lines 173, 181) -->
+      <h2 class="text-xl font-bold">6. Contact CSV preview with invalid and duplicate rows</h2>
+      <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+        <h2 class="card-title">Import contacts for Acme Ltd · Preview</h2>
+        <div role="alert" class="alert alert-warning"><span>2 of 4 rows need review. Only valid, reviewed rows are created.</span></div>
+        <div class="can-table-scroll"><table class="table">
+          <thead><tr><th scope="col">Row</th><th scope="col">Name</th><th scope="col">Email</th><th scope="col">Result</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Tom Lee</td><td>tom.lee@acme.example</td><td><span class="badge badge-success">Valid</span></td></tr>
+            <tr><td>2</td><td>Jane Smith</td><td>jane.smith@acme.example</td><td><span class="badge badge-warning">Likely duplicate</span> Same email as existing contact Jane Smith</td></tr>
+            <tr><td>3</td><td>Priya Nair</td><td>priya.nair@</td><td><span class="badge badge-error">Invalid</span> Email is not a valid address</td></tr>
+            <tr><td>4</td><td>Ken Ito</td><td>ken.ito@acme.example</td><td><span class="badge badge-success">Valid</span></td></tr>
+          </tbody>
+        </table></div>
+        <form method="POST" action="#">
+          <fieldset class="fieldset"><label class="label"><input type="checkbox" class="checkbox"> Also create row 2 after review</label></fieldset>
+          <div class="flex gap-2" data-can-form-actions><a href="#" class="btn btn-ghost">Discard</a><button type="submit" class="btn btn-primary">Create 2 valid rows</button></div>
+        </form>
+      </div></section>
+
+      <!-- 7. Advance stage: a choice the operation refuses keeps the dialog and its draft (line 244) -->
+      <h2 class="text-xl font-bold">7. Advance stage refused</h2>
+      <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+        <h2 class="card-title">Advance stage · Six-seat day office</h2>
+        <div role="alert" class="alert alert-error"><span>Qualified deals can only advance to Proposal. Use Record won or Record lost to close a deal.</span></div>
+        <form class="can-form" method="POST" action="#">
+          <fieldset class="fieldset"><legend class="fieldset-legend">New stage</legend>
+            <label class="label"><input type="radio" class="radio" name="s7" value="lead"> Lead</label>
+            <label class="label"><input type="radio" class="radio" name="s7" value="qualified"> Qualified</label>
+            <label class="label"><input type="radio" class="radio" name="s7" value="proposal"> Proposal</label>
+            <label class="label"><input type="radio" class="radio" name="s7" value="won" checked aria-invalid="true"> Won</label>
+            <label class="label"><input type="radio" class="radio" name="s7" value="lost"> Lost</label>
+          </fieldset>
+          <div class="flex gap-2" data-can-form-actions><a href="#" class="btn btn-ghost">Cancel</a><button type="submit" class="btn btn-primary">Advance stage</button></div>
+        </form>
+      </div></section>
+
+      <!-- 8. Stage change pending: show the outcome only once the operation answers -->
+      <h2 class="text-xl font-bold">8. Stage change pending</h2>
+      <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+        <h2 class="card-title">Advance stage · Six-seat day office</h2>
+        <p role="status"><span class="loading loading-spinner" aria-hidden="true"></span> Moving to Proposal…</p>
+        <div class="flex gap-2" data-can-form-actions><button type="button" class="btn btn-primary" disabled>Advance stage</button></div>
+      </div></section>
+
+      <!-- 9. Record won refused: both evidence kinds chosen, or the evidence is already used -->
+      <h2 class="text-xl font-bold">9. Record won refused</h2>
+      <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+        <h2 class="card-title">Record won opportunity · Six-seat day office</h2>
+        <div role="alert" class="alert alert-info"><span>Winning records an existing booking or paid term; it reserves no space and confirms no payment.</span></div>
+        <div role="alert" class="alert alert-error"><span>This booking is already recorded as a sale on “Day office (2025)”. Choose other evidence; nothing was changed.</span></div>
+        <form class="can-form" method="POST" action="#">
+          <fieldset class="fieldset"><legend class="fieldset-legend">Sale evidence</legend>
+            <label class="label" for="s9-booking">Booking</label>
+            <select id="s9-booking" class="select w-full" aria-invalid="true"><option selected>Day office 3, 1 Dec 2026 – 28 Feb 2027 (confirmed)</option></select>
+            <label class="label" for="s9-term">Membership term</label>
+            <select id="s9-term" class="select w-full"><option selected value="">None</option></select>
+          </fieldset>
+          <div class="flex gap-2" data-can-form-actions><a href="#" class="btn btn-ghost">Cancel</a><button type="submit" class="btn btn-primary">Record won opportunity</button></div>
+        </form>
+      </div></section>
+
+      <!-- 10. Save deal from a stale screen: conflict; saved context is not overwritten -->
+      <h2 class="text-xl font-bold">10. Save deal refused from a stale screen</h2>
+      <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+        <h2 class="card-title">Deal needs and actions · Six-seat day office</h2>
+        <div role="alert" class="alert alert-warning"><span>Sam Lee changed this deal at 14:12, so your edit was not saved. Your unsaved notes are kept below; compare and save again.</span></div>
+        <p class="can-card-meta"><strong>Current notes</strong> Wants natural light; asked for a second tour.</p>
+        <form class="can-form" method="POST" action="#">
+          <fieldset class="fieldset"><label class="label" for="s10-notes">Your notes</label>
+            <textarea id="s10-notes" class="textarea w-full">Wants natural light; decision by end of November. Budget confirmed by CFO.</textarea></fieldset>
+          <div class="flex gap-2"><button type="submit" class="btn btn-primary" data-can-standard-submit>Save deal</button></div>
+        </form>
+      </div></section>
+
+      <!-- 11. Won deal: outcome reference, sale evidence, reopen available (lines 215, 268, 388) -->
+      <h2 class="text-xl font-bold">11. Details for a won deal</h2>
+      <section class="card bg-base-100" data-can-card><div class="card-body">
+        <header class="can-panel-heading"><h2 class="card-title">Deal needs and actions · Coworking</h2></header>
+        <p><span class="badge">Won</span> Cedar Studio · Omar Haddad · 6 seats · €500</p>
+        <label class="label" for="s11-ref">Confirmed outcome reference</label>
+        <input type="text" class="input w-full" id="s11-ref" readonly value="term-2026-10-cedar">
+        <h3 class="text-lg font-bold">Confirmed sale evidence</h3>
+        <div class="can-table-scroll"><table class="table">
+          <thead><tr><th>Booking</th><th>Membership term</th><th>Recorded by</th><th>Recorded at</th></tr></thead>
+          <tbody><tr><td>—</td><td>Coworking, Oct 2026 (paid)</td><td>Jordan Smith</td><td>2 Oct, 10:14</td></tr></tbody>
+        </table></div>
+        <!-- Only Reopen applies to a won deal; edit, advance, win, lose and link need an open deal. -->
+        <div class="can-primary-actions"><a class="btn" href="#">Reopen opportunity</a></div>
+      </div></section>
+
+      <!-- 12. Archived contact on an existing deal: still identifiable, editing unavailable -->
+      <h2 class="text-xl font-bold">12. Deal whose contact was archived</h2>
+      <section class="card bg-base-100" data-can-card><div class="card-body">
+        <header class="can-panel-heading"><h2 class="card-title">Deal needs and actions · Studio desk</h2></header>
+        <p><span class="badge">Lost</span> Maple Retail · Ana Ruiz <span class="badge badge-ghost">Archived contact</span></p>
+        <p class="can-card-meta"><strong>Loss reason</strong> Chose a closer location.</p>
+        <div role="alert" class="alert alert-info"><span>Ana Ruiz was archived on 4 Nov. This deal keeps her name; reopening it needs an active contact.</span></div>
+      </div></section>
+
+      <!-- 13. Pipeline in another currency stays separate (lines 391-401) -->
+      <h2 class="text-xl font-bold">13. Pipeline read in USD</h2>
+      <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+        <h2 class="card-title">Selected currency pipeline</h2>
+        <form class="can-form" method="POST" action="#">
+          <fieldset class="fieldset"><legend class="fieldset-legend">Pipeline currency</legend>
+            <label class="label" for="s13-cur">Currency</label><input id="s13-cur" class="input w-full" value="USD"></fieldset>
+          <div class="flex gap-2"><button type="submit" class="btn btn-primary" data-can-standard-submit>Read pipeline</button></div>
+        </form>
+        <div class="stats">
+          <div class="stat"><div class="stat-title">Open opportunities (USD)</div><div class="stat-value">1</div></div>
+          <div class="stat"><div class="stat-title">Pipeline total (USD)</div><div class="stat-value">$1,200.00</div></div>
+        </div>
+        <div role="alert" class="alert alert-info"><span>Pipeline groups by selected currency; unlike amounts never add.</span></div>
+      </div></section>
+
+      <!-- 14. Pipeline currency invalid -->
+      <h2 class="text-xl font-bold">14. Pipeline currency invalid</h2>
+      <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+        <h2 class="card-title">Selected currency pipeline</h2>
+        <form class="can-form" method="POST" action="#">
+          <fieldset class="fieldset"><legend class="fieldset-legend">Pipeline currency</legend>
+            <label class="label" for="s14-cur">Currency</label>
+            <input id="s14-cur" class="input w-full" value="EURO" aria-invalid="true" aria-describedby="s14-err">
+            <p id="s14-err" class="text-error">Enter a three-letter currency code, such as EUR.</p></fieldset>
+          <div class="flex gap-2"><button type="submit" class="btn btn-primary" data-can-standard-submit>Read pipeline</button></div>
+        </form>
+      </div></section>
+
+      <!-- 15. Next actions, upcoming tab: countdown instead of the overdue alert (lines 418-422) -->
+      <h2 class="text-xl font-bold">15. Upcoming next actions</h2>
+      <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+        <h2 class="card-title">Next actions</h2>
+        <div class="can-table-scroll"><table class="table">
+          <thead><tr><th>Title</th><th>Customer</th><th>Contact</th><th>Next action time</th><th>Responsible person</th><th><span class="sr-only">Follow-up</span></th></tr></thead>
+          <tbody>
+            <tr><td>Office</td><td>Acme Ltd</td><td>Jane Smith</td><td>9 Nov, 10:00</td><td>Jordan Smith</td>
+              <td><span class="swap swap-active" data-can-swap-static><span class="swap-on"><span class="countdown" aria-label="19 hours"><span style="--value:19"></span></span> h</span></span></td></tr>
+            <tr><td>Team suite</td><td>Harbor Tech</td><td>Lina Park</td><td>12 Nov, 15:00</td><td>Sam Lee</td>
+              <td><span class="swap swap-active" data-can-swap-static><span class="swap-on"><span class="countdown" aria-label="96 hours"><span style="--value:96"></span></span> h</span></span></td></tr>
+          </tbody>
+        </table></div>
+      </div></section>
+
+      <!-- 16. Next actions, nothing overdue -->
+      <h2 class="text-xl font-bold">16. No overdue next actions</h2>
+      <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+        <h2 class="card-title">Next actions</h2>
+        <p role="status">No open deals have an overdue next action.</p>
+      </div></section>
+    </main>
+  </div>
+
+  <div class="drawer-side">
+    <label for="can-drawer" class="drawer-overlay" aria-label="Close menu"></label>
+    <aside class="can-sidebar w-64 min-h-full bg-base-200 flex flex-col">
+      <div class="can-brand px-4 py-3 text-lg font-bold">CanCRM</div>
+      <nav class="flex-1 overflow-y-auto" aria-label="Pages">
+        <ul class="menu"><li><a href="sales.html" class="menu-active" aria-current="page">Sales pipeline</a></li></ul>
+      </nav>
+      <div class="can-account dropdown dropdown-top p-4">
+        <button type="button" class="can-account-toggle btn btn-ghost btn-block" title="Jordan Smith" aria-label="Jordan Smith — Settings">
+          <span class="can-account-avatar badge badge-neutral" aria-hidden="true">J</span>
+          <span class="can-account-label">Jordan Smith · Riverside Workspace</span>
+        </button>
+      </div>
+    </aside>
+  </div>
+</div>
+</body>
+</html>

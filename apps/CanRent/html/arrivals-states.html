@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<!--
+Draft HTML: CanRent /workspace/arrivals, the states arrivals.html does not show.
+  Requirements: ../CanRent.md ("An overrun retains physical occupancy"; "arrival cannot issue a key";
+  "late payment never implies confirmed capacity"). Wording is illustrative.
+  Shell: ../../../shared/html/shell.html. Rules: ../../../shared/html/README.md.
+-->
+<html lang="en" dir="ltr" data-theme="can-light-blue">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../../packages/ui/dist/browser/can-style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Workspace arrivals page states.">
+<title>Workspace arrivals states — CanRent</title>
+</head>
+<body class="density-comfortable">
+<div class="drawer lg:drawer-open">
+  <input id="can-drawer" type="checkbox" class="drawer-toggle">
+  <div class="drawer-content">
+    <div class="navbar lg:hidden">
+      <label for="can-drawer" class="btn btn-square btn-ghost">
+        <span class="sr-only">Open menu</span>
+        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+      </label>
+    </div>
+
+    <main id="can-main">
+      <header class="can-page-heading">
+        <h1 class="text-3xl font-bold">Workspace arrivals: states</h1>
+        <p>Regions of Workspace arrivals for overruns, late payment, no-shows, refusals and empty or pending states.</p>
+      </header>
+
+      <!-- 1. Overrun: booked time ended, still occupied -->
+      <h2 class="text-xl font-bold">1. Overrun: booked time ended, still occupied</h2>
+
+          <!-- Selected booking (the split panel's content, stacked under the table). -->
+          <section id="booking-details-s1" class="card bg-base-100" data-can-card aria-labelledby="booking-details-title-s1"><div class="card-body">
+            <h3 id="booking-details-title-s1" class="card-title">Northwind Studio · Board room</h3>
+            <p>Today 08:00–10:00 · arrived 07:58 · 6 attendees</p>
+            <!-- ideal: the panel has no payment or allowance badges, so reception can't see why check-in isn't
+                 offered. Proposed .can change: add badge row.payment and badge row.allowance under line 1866. -->
+            <p><span class="badge badge-info">Occupied</span> <span class="badge badge-success">Paid</span> <span class="badge badge-ghost">Not required</span></p>
+            <!-- ideal: overdue is only a table column; give the panel the same notice CanTable uses. -->
+            <div role="alert" class="alert alert-warning"><span>Booked time ended at 10:00. The room stays occupied until reception checks the party out.</span></div>
+            <div class="can-primary-actions"><!-- 1868: primary "Check out" --><form method="POST" action="#"><button type="submit" class="btn">Check out</button></form></div>
+            <!-- 1887-1893: dropdown "More actions"; no desk assignment: Board room is not pooled.
+                 -->
+            <div class="dropdown">
+              <div tabindex="0" role="button" aria-haspopup="true" class="btn">More actions</div>
+              <div tabindex="0" class="dropdown-content bg-base-100 rounded-box w-64 p-2 shadow">
+                <a class="btn" href="#">Cancel booking</a>
+              </div>
+            </div>
+          </div></section>
+
+      <!-- 2. Held booking with late payment -->
+      <h2 class="text-xl font-bold">2. Held booking with late payment</h2>
+
+          <!-- Selected booking (the split panel's content, stacked under the table). -->
+          <section id="booking-details-s2" class="card bg-base-100" data-can-card aria-labelledby="booking-details-title-s2"><div class="card-body">
+            <h3 id="booking-details-title-s2" class="card-title">Harbour Legal · Studio office</h3>
+            <p>Today 11:00–13:00 · 2 attendees · hold expires 10:35</p>
+            <!-- ideal: the panel has no payment or allowance badges, so reception can't see why check-in isn't
+                 offered. Proposed .can change: add badge row.payment and badge row.allowance under line 1866. -->
+            <p><span class="badge badge-neutral">Held</span> <span class="badge badge-warning">Unpaid</span> <span class="badge badge-ghost">Not required</span></p>
+            <!-- 1870 "Confirm free booking" is absent: €240.00 is due (assumption: offered only when nothing is due). -->
+            <div role="status" class="alert alert-info"><span>Not paid yet. Check-in opens once payment is received or the booking is confirmed on an approved account.</span></div>
+            <div class="can-primary-actions"><!-- 1869, 1871 --><a class="btn" href="#">Request payment and allowance</a><a class="btn" href="#">Confirm on account</a></div>
+            <!-- 1887-1893: dropdown "More actions"; no-show not yet possible.
+                 -->
+            <div class="dropdown">
+              <div tabindex="0" role="button" aria-haspopup="true" class="btn">More actions</div>
+              <div tabindex="0" class="dropdown-content bg-base-100 rounded-box w-64 p-2 shadow">
+                <a class="btn" href="#">Cancel booking</a>
+              </div>
+            </div>
+          </div></section>
+
+      <!-- 3. Missed booking: record a no-show -->
+      <h2 class="text-xl font-bold">3. Missed booking: record a no-show</h2>
+
+          <!-- Selected booking (the split panel's content, stacked under the table). -->
+          <section id="booking-details-s3" class="card bg-base-100" data-can-card aria-labelledby="booking-details-title-s3"><div class="card-body">
+            <h3 id="booking-details-title-s3" class="card-title">Example company · Room</h3>
+            <p>Today 07:00–08:00 · nobody checked in</p>
+            <!-- ideal: the panel has no payment or allowance badges, so reception can't see why check-in isn't
+                 offered. Proposed .can change: add badge row.payment and badge row.allowance under line 1866. -->
+            <p><span class="badge badge-success">Confirmed</span> <span class="badge badge-success">Paid</span> <span class="badge badge-ghost">Not required</span></p>
+            <div class="can-primary-actions"><!-- 1867 "Check in" is still allowed by its guard after the end time. ideal: hide it once until<=now. --></div>
+            <!-- 1887-1893: dropdown "More actions"; Record no-show applies: the booking ended unvisited.
+                 -->
+            <div class="dropdown">
+              <div tabindex="0" role="button" aria-haspopup="true" class="btn">More actions</div>
+              <div tabindex="0" class="dropdown-content bg-base-100 rounded-box w-64 p-2 shadow">
+                <a class="btn" href="#">Record no-show</a>
+                <a class="btn" href="#">Cancel booking</a>
+              </div>
+            </div>
+          </div></section>
+
+      <!-- 4. Check-in refused: payment not received -->
+      <h2 class="text-xl font-bold">4. Check-in refused: payment not received</h2>
+      <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+        <h3 class="card-title">Example company · Desk pool</h3>
+        <div role="alert" class="alert alert-error"><span>Can't check in: this booking's payment hasn't been received. Nothing changed and no key was issued.</span></div>
+        <p><span class="badge badge-success">Confirmed</span> <span class="badge badge-error">Unknown</span> <span class="badge badge-ghost">Not required</span></p>
+        <div class="flex gap-2"><form method="POST" action="#"><button type="submit" class="btn">Reconcile booking payment</button></form></div>
+        <!-- ideal: arrivals has no reconcile action; reception must go elsewhere. Proposed: add secondary reconcile_booking to the arrivals row actions. -->
+      </div></section>
+
+      <!-- 5. Check-in refused: another device already checked in -->
+      <h2 class="text-xl font-bold">5. Check-in refused: another device already checked in</h2>
+      <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+        <h3 class="card-title">Example company · Desk pool</h3>
+        <div role="alert" class="alert alert-warning"><span>This booking changed on another device, so nothing was done. It was checked in at 10:24 by Sam Lee.</span></div>
+        <p><span class="badge badge-info">Occupied</span> Actual arrival 10:24</p>
+        <div class="flex gap-2"><a class="btn" href="arrivals.html">Back to arrivals</a></div>
+      </div></section>
+
+      <!-- 6. Nothing to handle -->
+      <h2 class="text-xl font-bold">6. Nothing to handle</h2>
+      <!-- 1865: card "Physical arrivals and departures" -->
+      <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+        <h2 class="card-title">Physical arrivals and departures</h2>
+          <!-- 1866: filter=status -->
+          <form class="filter" action="#" method="get" aria-label="Filter by Status">
+            <input class="btn filter-reset" type="radio" name="status" aria-label="All statuses">
+            <input class="btn" type="radio" name="status" aria-label="Held">
+            <input class="btn" type="radio" name="status" aria-label="Pending">
+            <input class="btn" type="radio" name="status" aria-label="Confirmed">
+            <input class="btn" type="radio" name="status" aria-label="Occupied">
+            <input class="btn" type="radio" name="status" aria-label="Completed">
+            <input class="btn" type="radio" name="status" aria-label="No-show" checked>
+          </form>
+          <p role="status">No bookings to handle</p>
+      </div></section>
+
+      <!-- 7. Check-in pending -->
+      <h2 class="text-xl font-bold">7. Check-in pending</h2>
+      <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+        <h3 class="card-title">Example company · Desk pool</h3>
+        <p role="status"><span class="loading loading-spinner" aria-hidden="true"></span> Checking in…</p>
+        <div class="flex gap-2"><button type="button" class="btn" disabled>Check in</button></div>
+      </div></section>
+    </main>
+  </div>
+
+  <div class="drawer-side">
+    <label for="can-drawer" class="drawer-overlay" aria-label="Close menu"></label>
+    <aside class="can-sidebar w-64 min-h-full bg-base-200 flex flex-col">
+      <div class="can-brand px-4 py-3 text-lg font-bold">CanRent</div>
+      <nav class="flex-1 overflow-y-auto" aria-label="Pages">
+        <!-- Sidebar order from CanRent.md "Pages and Interactions"; pages without a draft link to #. -->
+        <ul class="menu">
+          <li><a href="workspace.html">Available workspace</a></li>
+          <li><a href="my-bookings.html">My bookings</a></li>
+          <li><a href="arrivals.html" class="menu-active" aria-current="page">Workspace arrivals</a></li>
+          <li><a href="#">Local occupancy</a></li>
+          <li><a href="reservations.html">Reservations</a></li>
+          <li><a href="#">Workspace catalog</a></li>
+          <li><a href="#">Resource catalog</a></li>
+          <li><a href="#">Booking finance exceptions</a></li>
+          <li><a href="#">Historical booking evidence</a></li>
+        </ul>
+      </nav>
+      <div class="can-account dropdown dropdown-top p-4">
+        <button type="button" class="can-account-toggle btn btn-ghost btn-block" title="Jordan Smith" aria-label="Jordan Smith — Settings">
+          <span class="can-account-avatar badge badge-neutral" aria-hidden="true">J</span>
+          <span class="can-account-label">Jordan Smith · Main</span>
+          <svg class="can-account-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3h6l1 3 3 1 2 5-2 5-3 1-1 3H9l-1-3-3-1-2-5 2-5 3-1 1-3Z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+</body>
+</html>

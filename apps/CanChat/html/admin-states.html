@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<!--
+  Draft HTML: CanChat /chat/admin, the states admin.html does not show.
+  Source: ../CanChat.can lines 339-367 (with Profile/Allowance bounds, lines 9-10, 36-37).
+-->
+<html lang="en" dir="ltr" data-theme="can-light-blue">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../../packages/ui/dist/browser/can-style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI access and limits states — CanChat</title>
+</head>
+<body class="density-comfortable">
+<div class="drawer lg:drawer-open">
+  <input id="can-drawer" type="checkbox" class="drawer-toggle">
+  <div class="drawer-content">
+    <div class="navbar lg:hidden">
+      <label for="can-drawer" class="btn btn-square btn-ghost">
+        <span class="sr-only">Open menu</span>
+        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+      </label>
+    </div>
+
+    <main id="can-main">
+      <header class="can-page-heading">
+        <h1 class="text-3xl font-bold">AI access and limits: states</h1>
+        <p>Empty tables, invalid profile and allowance edits, and a stale edit.</p>
+      </header>
+
+      <!-- 1. Nothing set up yet (352, 360 empty=) -->
+      <h2 class="text-xl font-bold">1. No profiles or allowances</h2>
+      <h3 class="text-lg font-bold">Model profiles</h3>
+      <p role="status">No model profiles</p>
+      <h3 class="text-lg font-bold">Token allowances</h3>
+      <p role="status">No token allowances</p>
+
+      <!-- 2. Create Profile with invalid fields (system_prompt max 8192, duration 1s-10m) -->
+      <h2 class="text-xl font-bold">2. Create Profile with invalid fields</h2>
+      <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+        <h3 class="card-title">Create Profile</h3>
+        <div role="alert" class="alert alert-error"><span>Fix 2 fields to create this profile.</span></div>
+        <form class="can-form" method="POST" action="#">
+          <fieldset class="fieldset">
+            <legend class="fieldset-legend">Model</legend>
+            <label class="label" for="s2-name">Name</label><input id="s2-name" class="input w-full" value="Research assistant">
+            <label class="label" for="s2-key">Provider key</label><input id="s2-key" class="input w-full" value="company-chat-research-v1">
+            <label class="label" for="s2-policy">Policy revision</label><input id="s2-policy" class="input w-full" value="policy-3">
+            <label class="label" for="s2-prompt">System prompt</label>
+            <textarea id="s2-prompt" class="textarea w-full" aria-invalid="true" aria-describedby="s2-prompt-error">Help employees research suppliers…</textarea>
+            <p id="s2-prompt-error" class="text-error">System prompt is 9,104 characters; the limit is 8,192.</p>
+          </fieldset>
+          <fieldset class="fieldset">
+            <legend class="fieldset-legend">Limits</legend>
+            <label class="label" for="s2-in">Input tokens: 16,384</label><input id="s2-in" type="range" min="1" max="32768" value="16384" class="range range-primary">
+            <label class="label" for="s2-out">Output tokens: 4,096</label><input id="s2-out" type="range" min="1" max="8192" value="4096" class="range range-primary">
+            <label class="label" for="s2-duration">Duration</label>
+            <input id="s2-duration" class="input w-full" value="15m" aria-invalid="true" aria-describedby="s2-duration-error">
+            <p id="s2-duration-error" class="text-error">Duration must be between 1 second and 10 minutes.</p>
+          </fieldset>
+          <div class="flex gap-2" data-can-form-actions><button type="submit" class="btn btn-primary">Create Profile</button></div>
+        </form>
+      </div></section>
+
+      <!-- 3. Edit Allowance: cap below spent + held breaks the invariant (line 37); validator outlet (365) shows it -->
+      <h2 class="text-xl font-bold">3. Edit Allowance with a cap below current use</h2>
+      <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+        <h3 class="card-title">Edit allowance · Jordan Smith</h3>
+        <p class="can-card-meta"><strong>Spent</strong> 100 <span aria-hidden="true">·</span> <strong>Held</strong> 10,240 <span aria-hidden="true">·</span> <strong>Running</strong> 1</p>
+        <form class="can-form" method="POST" action="#">
+          <fieldset class="fieldset">
+            <label class="label" for="s3-cap">Cap</label>
+            <input id="s3-cap" type="number" min="1" class="input w-full" value="8000" aria-invalid="true" aria-describedby="s3-cap-validator">
+            <div id="s3-cap-validator"><p class="text-error">Cap can't be below spent plus held (10,340).</p></div>
+          </fieldset>
+          <fieldset class="fieldset"><label class="label" for="s3-parallel">Parallel: 2</label><input id="s3-parallel" type="range" min="1" max="10" value="2" class="range range-primary"></fieldset>
+          <fieldset class="fieldset"><label class="label"><input type="checkbox" class="checkbox" checked> Active</label></fieldset>
+          <div class="flex gap-2" data-can-form-actions><button type="submit" class="btn btn-primary">Save</button></div>
+        </form>
+      </div></section>
+
+      <!-- 4. Create Allowance for someone who already has one (Allowance.account unique) -->
+      <h2 class="text-xl font-bold">4. Allowance already exists</h2>
+      <div role="alert" class="alert alert-error"><span>Sam Lee already has a token allowance. Edit that one instead.</span></div>
+
+      <!-- 5. Stale edit: someone else changed this allowance first; current values reread -->
+      <h2 class="text-xl font-bold">5. Edit refused from a stale screen</h2>
+      <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+        <div role="alert" class="alert alert-warning"><span>This allowance changed since you opened it, so nothing was saved. The current values are below.</span></div>
+        <p class="can-card-meta"><strong>Cap</strong> 60,000 <span aria-hidden="true">·</span> <strong>Parallel</strong> 3 <span aria-hidden="true">·</span> <strong>Active</strong> Yes</p>
+        <div class="flex gap-2"><a class="btn" href="admin.html">Back to allowances</a></div>
+      </div></section>
+    </main>
+  </div>
+
+  <div class="drawer-side">
+    <label for="can-drawer" class="drawer-overlay" aria-label="Close menu"></label>
+    <aside class="can-sidebar w-64 min-h-full bg-base-200 flex flex-col">
+      <div class="can-brand px-4 py-3 text-lg font-bold">CanChat</div>
+      <nav class="flex-1 overflow-y-auto" aria-label="Pages">
+        <ul class="menu">
+          <li><a href="chat.html">Conversations</a></li>
+          <li><a href="recovery.html">Unresolved usage</a></li>
+          <li><a href="admin.html" class="menu-active" aria-current="page">AI access and limits</a></li>
+        </ul>
+      </nav>
+      <div class="can-account dropdown dropdown-top p-4">
+        <button type="button" class="can-account-toggle btn btn-ghost btn-block" title="Jordan Smith" aria-label="Jordan Smith — Settings">
+          <span class="can-account-avatar badge badge-neutral" aria-hidden="true">J</span>
+          <span class="can-account-label">Jordan Smith · Riverside Workspace</span>
+        </button>
+      </div>
+    </aside>
+  </div>
+</div>
+</body>
+</html>

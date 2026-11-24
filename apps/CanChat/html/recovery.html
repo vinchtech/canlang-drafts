@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<!--
+  Draft HTML: CanChat /chat/recovery, populated state.
+  Source: ../CanChat.can lines 292-338. Requirements: ../CanChat.md
+  ("Access, revocation and resource accounting").
+  Scene: Sun 8 Nov 2026, 10:30. Jordan has four runs with unresolved usage:
+  one still running, one unknown after a stop whose recovery check failed, one
+  never sent because its conversation was revoked first, and one cancelled
+  without reported usage that carries a historical callback refusal.
+  Recovery shows status and usage only, never transcript content.
+-->
+<html lang="en" dir="ltr" data-theme="can-light-blue">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../../packages/ui/dist/browser/can-style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unresolved usage — CanChat</title>
+</head>
+<body class="density-comfortable">
+<div class="drawer lg:drawer-open">
+  <input id="can-drawer" type="checkbox" class="drawer-toggle">
+  <div class="drawer-content">
+    <div class="navbar lg:hidden">
+      <label for="can-drawer" class="btn btn-square btn-ghost">
+        <span class="sr-only">Open menu</span>
+        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+      </label>
+    </div>
+
+    <main id="can-main">
+      <!-- 292: page /chat/recovery title="Unresolved usage" poll=1s (no # description) -->
+      <header class="can-page-heading">
+        <h1 class="text-3xl font-bold">Unresolved usage</h1>
+      </header>
+
+      <!-- 294: breadcrumbs -->
+      <nav aria-label="Breadcrumb"><div class="breadcrumbs"><ul>
+        <li><a href="chat.html">Conversations</a></li>
+        <li><span aria-current="page">Unresolved usage</span></li>
+      </ul></div></nav>
+
+      <!-- 295-296: alert -->
+      <div role="alert" class="alert"><span>Stopping is a request. Unknown usage stays reserved until the provider confirms it.</span></div>
+
+      <!-- 297: table Run where run.used==null or run.unfinished columns=state,delivery_state,stop_delivery,reconcile_delivery,reserved,used,detail.
+           ideal: no column says which reply a row is, so four rows of "Unknown / 10,240 / —" can't be told
+           apart. Run.created is readable here (policy line 31). Proposed .can: add created as the first column.
+           Per-row statuses, alerts and diagnostics (299-335) render in a full-width row under each run,
+           as packages/ui/src/collections.ts does for table row details. -->
+      <div class="can-table-scroll"><table class="table">
+        <thead><tr>
+          <th scope="col">Created</th><th scope="col">Generation state</th><th scope="col">Request delivery</th><th scope="col">Stop request</th>
+          <th scope="col">Recovery request</th><th scope="col">Reserved</th><th scope="col">Used</th><th scope="col">Detail</th><th scope="col">Actions</th>
+        </tr></thead>
+        <tbody>
+          <!-- Running -->
+          <tr>
+            <td><time datetime="2026-11-08T10:26">10:26</time></td><td><span class="badge badge-info">Running</span></td><td>Succeeded</td><td>—</td><td>—</td><td>10,240</td><td>Unavailable</td><td>—</td>
+            <!-- 336-338: Stop reply and Check outcome allowed; release needs a skipped request -->
+            <td><div class="can-row-actions">
+              <form method="POST" action="#"><button type="submit" class="btn btn-sm">Stop reply</button></form>
+              <form method="POST" action="#"><button type="submit" class="btn btn-sm">Check outcome</button></form>
+            </div></td>
+          </tr>
+          <tr><td colspan="9">
+            <p class="can-card-meta">
+              <span class="can-status"><span class="status status-success" aria-hidden="true"></span><span>Request delivery: Succeeded</span></span>
+              <span class="can-status"><span class="status status-neutral" aria-hidden="true"></span><span>Stop request: Not requested</span></span>
+              <span class="can-status"><span class="status status-neutral" aria-hidden="true"></span><span>Recovery request: Not requested</span></span>
+            </p>
+          </td></tr>
+
+          <!-- Unknown after stop; recovery check failed with a diagnostic -->
+          <tr>
+            <td><time datetime="2026-11-07T16:42">7 Nov, 16:42</time></td><td><span class="badge badge-warning">Unknown</span></td><td>Succeeded</td><td>Unknown</td><td>Failed</td><td>10,240</td><td>Unavailable</td><td>Provider restarted; output not observed</td>
+            <td><div class="can-row-actions">
+              <form method="POST" action="#"><button type="submit" class="btn btn-sm">Stop reply</button></form>
+              <form method="POST" action="#"><button type="submit" class="btn btn-sm">Check outcome</button></form>
+            </div></td>
+          </tr>
+          <tr><td colspan="9">
+            <p class="can-card-meta">
+              <span class="can-status"><span class="status status-success" aria-hidden="true"></span><span>Request delivery: Succeeded</span></span>
+              <span class="can-status"><span class="status status-warning" aria-hidden="true"></span><span>Stop request: Unknown</span></span>
+              <span class="can-status"><span class="status status-error" aria-hidden="true"></span><span>Recovery request: Failed</span></span>
+            </p>
+            <!-- 312-314: stop delivery unknown with no error -->
+            <div role="alert" class="alert alert-warning"><span>Stop details unavailable</span></div>
+            <!-- 316-318: reconciliation error -->
+            <div role="alert" class="alert alert-error"><span><strong>Recovery diagnostic</strong> provider_timeout · The provider did not answer within 30 seconds.</span></div>
+          </td></tr>
+
+          <!-- Skipped: never dispatched after revoke -->
+          <tr>
+            <td><time datetime="2026-11-07T11:05">7 Nov, 11:05</time></td><td>—</td><td>Skipped</td><td>—</td><td>—</td><td>10,240</td><td>Unavailable</td><td>Conversation revoked before sending</td>
+            <!-- 338: release allowed: request skipped, no progress, no usage, unfinished -->
+            <td><div class="can-row-actions">
+              <form method="POST" action="#"><button type="submit" class="btn btn-sm">Release unsent request</button></form>
+              <form method="POST" action="#"><button type="submit" class="btn btn-sm">Stop reply</button></form>
+              <form method="POST" action="#"><button type="submit" class="btn btn-sm">Check outcome</button></form>
+            </div></td>
+          </tr>
+          <tr><td colspan="9">
+            <p class="can-card-meta">
+              <span class="can-status"><span class="status status-neutral" aria-hidden="true"></span><span>Request delivery: Skipped</span></span>
+              <span class="can-status"><span class="status status-neutral" aria-hidden="true"></span><span>Stop request: Not requested</span></span>
+              <span class="can-status"><span class="status status-neutral" aria-hidden="true"></span><span>Recovery request: Not requested</span></span>
+            </p>
+          </td></tr>
+
+          <!-- Cancelled without usage; historical callback refusal retained -->
+          <tr>
+            <td><time datetime="2026-11-06T09:12">6 Nov, 09:12</time></td><td><span class="badge badge-ghost">Cancelled</span></td><td>Succeeded</td><td>Succeeded</td><td>—</td><td>10,240</td><td>Unavailable</td><td>—</td>
+            <!-- finished, but used is null: only Check outcome is allowed (line 129) -->
+            <td><div class="can-row-actions">
+              <form method="POST" action="#"><button type="submit" class="btn btn-sm">Check outcome</button></form>
+            </div></td>
+          </tr>
+          <tr><td colspan="9">
+            <p class="can-card-meta">
+              <span class="can-status"><span class="status status-success" aria-hidden="true"></span><span>Request delivery: Succeeded</span></span>
+              <span class="can-status"><span class="status status-success" aria-hidden="true"></span><span>Stop request: Succeeded</span></span>
+              <span class="can-status"><span class="status status-neutral" aria-hidden="true"></span><span>Recovery request: Not requested</span></span>
+            </p>
+            <!-- 324-335: list [row.request?.callback_diagnostics]; outcome complete with one failure -->
+            <section class="card bg-base-100" data-can-card><div class="card-body">
+              <h2 class="card-title">Historical callback refusals</h2>
+              <div role="alert" class="alert alert-error"><span>settlement_rejected · Reported usage 12,000 exceeds the 10,240 reserved.</span></div>
+            </div></section>
+          </td></tr>
+        </tbody>
+      </table></div>
+      <!-- 298: pagination -->
+      <nav aria-label="Unresolved usage pages"><div class="join">
+        <span class="join-item btn btn-disabled">Previous</span>
+        <span class="join-item btn btn-active" aria-current="page">1</span>
+        <span class="join-item btn btn-disabled">Next</span>
+      </div></nav>
+    </main>
+  </div>
+
+  <div class="drawer-side">
+    <label for="can-drawer" class="drawer-overlay" aria-label="Close menu"></label>
+    <aside class="can-sidebar w-64 min-h-full bg-base-200 flex flex-col">
+      <div class="can-brand px-4 py-3 text-lg font-bold">CanChat</div>
+      <nav class="flex-1 overflow-y-auto" aria-label="Pages">
+        <ul class="menu">
+          <li><a href="chat.html">Conversations</a></li>
+          <li><a href="recovery.html" class="menu-active" aria-current="page">Unresolved usage</a></li>
+          <li><a href="admin.html">AI access and limits</a></li>
+        </ul>
+      </nav>
+      <div class="can-account dropdown dropdown-top p-4">
+        <button type="button" class="can-account-toggle btn btn-ghost btn-block" title="Jordan Smith" aria-label="Jordan Smith — Settings">
+          <span class="can-account-avatar badge badge-neutral" aria-hidden="true">J</span>
+          <span class="can-account-label">Jordan Smith · Riverside Workspace</span>
+          <svg class="can-account-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3h6l1 3 3 1 2 5-2 5-3 1-1 3H9l-1-3-3-1-2-5 2-5 3-1 1-3Z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+        <ul tabindex="0" class="dropdown-content menu bg-base-100 rounded-box w-64 p-2 shadow">
+          <li><label for="can-settings">Settings</label></li>
+          <li><form method="POST" action="#"><button type="submit">Sign out</button></form></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</div>
+</body>
+</html>

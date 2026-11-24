@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<!--
+Draft HTML: CanRent /workspace/my-bookings, the states my-bookings.html does not show.
+  Requirements: ../CanRent.md ("Pending coordination and late payment never imply confirmed capacity";
+  "move and cancel preserve the original reservation until successful replacement"). Wording is illustrative.
+  Shell: ../../../shared/html/shell.html. Rules: ../../../shared/html/README.md.
+-->
+<html lang="en" dir="ltr" data-theme="can-light-blue">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../../packages/ui/dist/browser/can-style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="My bookings page states.">
+<title>My bookings states — CanRent</title>
+</head>
+<body class="density-comfortable">
+<div class="drawer lg:drawer-open">
+  <input id="can-drawer" type="checkbox" class="drawer-toggle">
+  <div class="drawer-content">
+    <div class="navbar lg:hidden">
+      <label for="can-drawer" class="btn btn-square btn-ghost">
+        <span class="sr-only">Open menu</span>
+        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+      </label>
+    </div>
+
+    <main id="can-main">
+      <header class="can-page-heading">
+        <h1 class="text-3xl font-bold">My bookings: states</h1>
+        <p>Regions of My bookings in their empty, pending, unknown, failed and invalid states.</p>
+      </header>
+
+      <!-- 1. No bookings yet -->
+      <h2 class="text-xl font-bold">1. No bookings yet</h2>
+      <!-- 1765: card "Your booking outcomes" -->
+      <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+        <h2 class="card-title">Your booking outcomes</h2>
+          <!-- 1767-1777: steps, a static guide; it never marks a booking's progress -->
+          <ol class="steps">
+            <li class="step">Hold</li>
+            <li class="step">Request</li>
+            <li class="step">Confirm</li>
+            <li class="step">Arrive</li>
+            <li class="step">Depart</li>
+          </ol>
+          <!-- 1778: divider -->
+          <div class="divider"></div>
+          <p role="status">No bookings yet</p>
+      </div></section>
+
+      <!-- 2. Confirmed member days with a move under review and a failed notice -->
+      <h2 class="text-xl font-bold">2. Confirmed member days with a move under review and a failed notice</h2>
+
+          <!-- Selected booking (the split panel's content, stacked under the list). -->
+          <section id="booking-details-b2-s2" class="card bg-base-100" data-can-card aria-labelledby="booking-details-b2-title-s2"><div class="card-body">
+            <header class="can-panel-heading">
+              <h3 id="booking-details-b2-title-s2" class="card-title">Desk pool</h3>
+              <!-- 1787, 1788, 1795: secondary actions go in the overflow menu -->
+              <div class="can-action-menu" data-can-action-menu>
+                <button type="button" class="btn btn-ghost can-action-menu-trigger" popovertarget="booking-more-b2-s2" aria-label="More actions"><span aria-hidden="true">⋯</span></button>
+                <div id="booking-more-b2-s2" popover class="can-action-menu-popover" data-can-action-menu-popover>
+                  <ul class="menu" aria-label="More actions"><li><form method="POST" action="#"><button type="submit">Reconcile booking payment</button></form></li><li><form method="POST" action="#"><button type="submit">Reconcile membership allowance</button></form></li><li><a class="btn" href="#">Cancel booking</a></li></ul>
+                </div>
+              </div>
+            </header>
+            <p>Thu 12 – Fri 13 Nov 2026 · Main · 1 desk</p>
+            <!-- 1780-1783: badge row.status, row.payment, row.allowance, row.refund_state -->
+            <!-- ideal: Booking.refund_state (CanRent.can:154) has no value labels, so the runtime badge would print
+                 the raw identifier "none". Proposed .can change: label refund_state values (none="No refund", ...). -->
+            <p><span class="badge badge-success">Confirmed</span> <span class="badge badge-success">Included or free</span> <span class="badge badge-info">Consumed</span> <span class="badge">None</span></p>
+            <!-- 1784: stat row.total -->
+            <div class="stats"><div class="stat"><div class="stat-title">Total</div><div class="stat-value">€50.00</div></div></div>
+            <!-- 1785: text row.from,row.until,row.monetary_due,row.service_due,row.allowance_units,row.included_units -->
+            <p class="can-card-meta"><strong>From</strong> <time datetime="2026-11-12T09:00">Thu 12 Nov 2026, 09:00</time> <span aria-hidden="true">·</span> <strong>Until</strong> <time datetime="2026-11-13T18:00">Fri 13 Nov 2026, 18:00</time></p>
+            <p class="can-card-meta"><strong>Original monetary obligation</strong> €50.00 <span aria-hidden="true">·</span> <strong>Current service balance</strong> €0.00</p>
+            <p class="can-card-meta"><strong>Requested units</strong> 2 days <span aria-hidden="true">·</span> <strong>Included units</strong> 2 days</p>
+            <!-- 1786: copy row.source -->
+            <label for="source-copy-b2-s2">Source reference</label><input type="text" class="input" id="source-copy-b2-s2" readonly value="hold-2b91e0">
+            <!-- 1789-1796: primary actions this booking's state allows -->
+            <div class="can-primary-actions"><a class="btn" href="#">Move member workspace days</a></div>
+            <!-- 1844-1845: collapse "Frozen commercial terms" -->
+            <details class="collapse collapse-arrow bg-base-200">
+              <summary class="collapse-title">Frozen commercial terms</summary>
+              <div class="collapse-content">
+                <p class="can-card-meta"><strong>Commercial terms</strong> Full balance before admission <span aria-hidden="true">·</span> <strong>Refund deadline</strong> <time datetime="2026-11-11T09:00">Wed 11 Nov 2026, 09:00</time> <span aria-hidden="true">·</span> <strong>Expires at</strong> <time datetime="2026-11-06T16:15">Fri 6 Nov 2026, 16:15</time></p>
+                <p class="can-card-meta"><strong>Actual arrival</strong> — <span aria-hidden="true">·</span> <strong>Actual departure</strong> — <span aria-hidden="true">·</span> <strong>Cancellation reason</strong> —</p>
+              </div>
+            </details>
+            <!-- 1846-1852: list row.Movement -->
+            <h4 class="font-bold">Workspace moves</h4>
+            <ul class="list" aria-label="Workspace moves">
+              <li class="list-row" data-can-row-actions><div class="can-row-content"><span class="badge badge-warning">Review required</span> Thu 19 – Fri 20 Nov · allowance outcome unknown</div>
+                <div class="can-row-actions"><div class="can-action-menu" data-can-action-menu>
+                <button type="button" class="btn btn-ghost can-action-menu-trigger" popovertarget="move-more-s2" aria-label="More actions"><span aria-hidden="true">⋯</span></button>
+                <div id="move-more-s2" popover class="can-action-menu-popover" data-can-action-menu-popover>
+                  <ul class="menu" aria-label="More actions"><li><form method="POST" action="#"><button type="submit">Reconcile workspace move</button></form></li><li><form method="POST" action="#"><button type="submit">Retry workspace move cleanup</button></form></li></ul>
+                </div>
+              </div></div></li>
+            </ul>
+            <!-- 1849: "Abandon workspace move" needs state holding or awaiting balance; absent here. -->
+            <!-- 1853-1858: list row.Notice -->
+            <h4 class="font-bold">Booking correspondence</h4>
+            <ul class="list" aria-label="Booking correspondence">
+              <li class="list-row" data-can-row-actions><div class="can-row-content"><span class="can-status"><span class="status status-success" aria-hidden="true"></span><span>Succeeded</span></span> Confirmation · Your Desk pool booking is confirmed</div></li>
+              <li class="list-row" data-can-row-actions><div class="can-row-content"><span class="can-status"><span class="status status-error" aria-hidden="true"></span><span>Failed</span></span> Reminder · Desk pool tomorrow at Main
+                <!-- 1856: text "Retry delivery" sits beside the action. ideal: drop it; the button caption already says this. --></div>
+                <div class="can-row-actions"><div class="can-action-menu" data-can-action-menu>
+                <button type="button" class="btn btn-ghost can-action-menu-trigger" popovertarget="notice-more-s2" aria-label="More actions"><span aria-hidden="true">⋯</span></button>
+                <div id="notice-more-s2" popover class="can-action-menu-popover" data-can-action-menu-popover>
+                  <ul class="menu" aria-label="More actions"><li><form method="POST" action="#"><button type="submit">Retry booking notice</button></form></li></ul>
+                </div>
+              </div></div></li>
+            </ul>
+            <!-- 1859: history -->
+            <details class="collapse collapse-arrow bg-base-200">
+              <summary class="collapse-title">Booking history</summary>
+              <div class="collapse-content">
+                <ul class="timeline timeline-vertical timeline-compact">
+                  <li><div class="timeline-middle">•</div><div class="timeline-end">Fri 6 Nov, 16:02 · Jordan Smith · Allowance consumed, booking confirmed</div></li>
+                  <li><hr><div class="timeline-middle">•</div><div class="timeline-end">Fri 6 Nov, 16:00 · Jordan Smith · Held Desk pool for Thu 12 – Fri 13 Nov</div></li>
+                </ul>
+              </div>
+            </details>
+          </div></section>
+
+      <!-- 3. Payment requested: still held, not confirmed -->
+      <h2 class="text-xl font-bold">3. Payment requested: still held, not confirmed</h2>
+      <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+        <h3 class="card-title">Room</h3>
+        <div role="status" class="alert alert-info"><span>Payment requested. The booking stays held until the payment arrives; it is not confirmed yet.</span></div>
+        <p><span class="badge badge-neutral">Held</span> <span class="badge badge-warning">Pending</span> <span class="badge badge-ghost">Not required</span> <span class="badge">None</span></p>
+      </div></section>
+
+      <!-- 4. Payment outcome unknown -->
+      <h2 class="text-xl font-bold">4. Payment outcome unknown</h2>
+      <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+        <h3 class="card-title">Room</h3>
+        <p><span class="badge badge-neutral">Held</span> <span class="badge badge-error">Unknown</span> <span class="badge badge-ghost">Not required</span> <span class="badge">None</span></p>
+        <div role="alert" class="alert alert-warning"><span>We couldn't confirm whether your payment went through. Don't pay again; check with the payment provider first.</span></div>
+        <!-- 1787: secondary "Reconcile booking payment"; shown here as the obvious next step -->
+        <div class="flex gap-2"><form method="POST" action="#"><button type="submit" class="btn">Reconcile booking payment</button></form></div>
+      </div></section>
+
+      <!-- 5. Move refused: original booking unchanged (values kept) -->
+      <h2 class="text-xl font-bold">5. Move refused: original booking unchanged (values kept)</h2>
+      <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+        <h3 class="card-title">Move held booking</h3>
+        <div role="alert" class="alert alert-error"><span>Room isn't free on Wed 11 Nov, 13:00–15:00. Your booking for 09:00–11:00 is unchanged.</span></div>
+        <form class="can-form" method="POST" action="#">
+          <fieldset class="fieldset"><label class="label" for="s5-from-s5">From</label><input id="s5-from-s5" name="s5-from" type="datetime-local" class="input w-full" value="2026-11-11T13:00"><span>Europe/Brussels</span></fieldset>
+          <fieldset class="fieldset"><label class="label" for="s5-until-s5">Until</label><input id="s5-until-s5" name="s5-until" type="datetime-local" class="input w-full" value="2026-11-11T15:00"><span>Europe/Brussels</span></fieldset>
+          <div class="flex gap-2" data-can-form-actions><a href="#" class="btn btn-ghost">Cancel</a><button type="submit" class="btn btn-primary">Move held booking</button></div>
+        </form>
+      </div></section>
+
+      <!-- 6. Cancel without a reason -->
+      <h2 class="text-xl font-bold">6. Cancel without a reason</h2>
+      <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+        <h3 class="card-title">Cancel booking</h3>
+        <form class="can-form" method="POST" action="#">
+          <fieldset class="fieldset"><label class="label" for="s6-reason-s6">Reason</label><textarea id="s6-reason-s6" name="s6-reason" class="textarea w-full" aria-required="true" aria-invalid="true" aria-describedby="s6-reason-error-s6"></textarea><p id="s6-reason-error-s6" class="text-error">Give a reason for cancelling.</p></fieldset>
+          <div class="flex gap-2" data-can-form-actions><a href="#" class="btn btn-ghost">Keep booking</a><button type="submit" class="btn btn-primary">Cancel booking</button></div>
+        </form>
+      </div></section>
+
+      <!-- 7. Bookings could not load -->
+      <h2 class="text-xl font-bold">7. Bookings could not load</h2>
+      <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+        <h2 class="card-title">Your booking outcomes</h2>
+        <div role="alert" class="alert alert-error"><span>Your bookings are unavailable right now. Nothing has been changed or cancelled.</span><a class="btn btn-sm" href="my-bookings.html">Try again</a></div>
+      </div></section>
+    </main>
+  </div>
+
+  <div class="drawer-side">
+    <label for="can-drawer" class="drawer-overlay" aria-label="Close menu"></label>
+    <aside class="can-sidebar w-64 min-h-full bg-base-200 flex flex-col">
+      <div class="can-brand px-4 py-3 text-lg font-bold">CanRent</div>
+      <nav class="flex-1 overflow-y-auto" aria-label="Pages">
+        <!-- Sidebar order from CanRent.md "Pages and Interactions"; pages without a draft link to #. -->
+        <ul class="menu">
+          <li><a href="workspace.html">Available workspace</a></li>
+          <li><a href="my-bookings.html" class="menu-active" aria-current="page">My bookings</a></li>
+          <li><a href="arrivals.html">Workspace arrivals</a></li>
+          <li><a href="#">Local occupancy</a></li>
+          <li><a href="reservations.html">Reservations</a></li>
+          <li><a href="#">Workspace catalog</a></li>
+          <li><a href="#">Resource catalog</a></li>
+          <li><a href="#">Booking finance exceptions</a></li>
+          <li><a href="#">Historical booking evidence</a></li>
+        </ul>
+      </nav>
+      <div class="can-account dropdown dropdown-top p-4">
+        <button type="button" class="can-account-toggle btn btn-ghost btn-block" title="Jordan Smith" aria-label="Jordan Smith — Settings">
+          <span class="can-account-avatar badge badge-neutral" aria-hidden="true">J</span>
+          <span class="can-account-label">Jordan Smith · Main</span>
+          <svg class="can-account-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3h6l1 3 3 1 2 5-2 5-3 1-1 3H9l-1-3-3-1-2-5 2-5 3-1 1-3Z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+</body>
+</html>

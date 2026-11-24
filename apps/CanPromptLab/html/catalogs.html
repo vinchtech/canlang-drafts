@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<!--
+  Draft HTML: CanPromptLab /catalogs, populated state.
+  Source: ../CanPromptLab.can lines 115-163 (Then). Requirements: ../CanPromptLab.md.
+  Shell: ../../../shared/html/shell.html. Rules: ../../../shared/html/README.md.
+
+  Generated styling: each $ attachment is shown the way the runtime emits it
+  (packages/ui/src/components.ts stampStyledHtml): the styled root carries
+  data-can-style="<unit>" and data-can-style-root="<unit>:<use>". The <style>
+  block holds the saved can.generated/<unit>/style.css compiled the way
+  compiler/src/css_scope.rs scopes it (:host becomes the unit's root marker).
+  The runtime also stamps descendants with data-can-style; these units only
+  have :host rules, so the drafts stamp roots only.
+
+  Scene: Jordan Smith (curator) signed in. Catalog "Reading room" holds the
+  fixtures alice ("Ａlice", fullwidth A) and bob, plus one archived entry.
+  "Workshop" is empty.
+-->
+<html lang="en" dir="ltr" data-theme="can-light-blue">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../../packages/ui/dist/browser/can-style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catalogs — CanPromptLab</title>
+<style>
+/* GENERATED-BEGIN */
+/* generated: Workspace (named style, .can:116) — unit 2c01f326-d9de-4799-9fd2-df9acaa13192 */
+:is([data-can-style-root^="2c01f326-d9de-4799-9fd2-df9acaa13192:"],[data-can-style-root*=" 2c01f326-d9de-4799-9fd2-df9acaa13192:"]):where([data-can-style~="2c01f326-d9de-4799-9fd2-df9acaa13192"],[data-can-style-host~="2c01f326-d9de-4799-9fd2-df9acaa13192"]) { display: grid; gap: .75rem; max-inline-size: 100%; overflow-wrap: anywhere; }
+:is([data-can-style-root^="2c01f326-d9de-4799-9fd2-df9acaa13192:"],[data-can-style-root*=" 2c01f326-d9de-4799-9fd2-df9acaa13192:"]):where([data-can-style~="2c01f326-d9de-4799-9fd2-df9acaa13192"],[data-can-style-host~="2c01f326-d9de-4799-9fd2-df9acaa13192"]):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+/* generated: FieldSurface (named style, .can:117) — unit ce6cb0e3-40bb-43e1-a5af-b4577d5fb73c */
+:is([data-can-style-root^="ce6cb0e3-40bb-43e1-a5af-b4577d5fb73c:"],[data-can-style-root*=" ce6cb0e3-40bb-43e1-a5af-b4577d5fb73c:"]):where([data-can-style~="ce6cb0e3-40bb-43e1-a5af-b4577d5fb73c"],[data-can-style-host~="ce6cb0e3-40bb-43e1-a5af-b4577d5fb73c"]) { max-inline-size: 100%; padding: .5rem; }
+:is([data-can-style-root^="ce6cb0e3-40bb-43e1-a5af-b4577d5fb73c:"],[data-can-style-root*=" ce6cb0e3-40bb-43e1-a5af-b4577d5fb73c:"]):where([data-can-style~="ce6cb0e3-40bb-43e1-a5af-b4577d5fb73c"],[data-can-style-host~="ce6cb0e3-40bb-43e1-a5af-b4577d5fb73c"]):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+/* generated: card "Catalog entries" inline $ (.can:145) — unit 514c292f-e6f5-4ea4-ab59-393ca07c0ef1 */
+:is([data-can-style-root^="514c292f-e6f5-4ea4-ab59-393ca07c0ef1:"],[data-can-style-root*=" 514c292f-e6f5-4ea4-ab59-393ca07c0ef1:"]):where([data-can-style~="514c292f-e6f5-4ea4-ab59-393ca07c0ef1"],[data-can-style-host~="514c292f-e6f5-4ea4-ab59-393ca07c0ef1"]) { display: grid; gap: .75rem; max-inline-size: 100%; overflow-wrap: anywhere; }
+:is([data-can-style-root^="514c292f-e6f5-4ea4-ab59-393ca07c0ef1:"],[data-can-style-root*=" 514c292f-e6f5-4ea4-ab59-393ca07c0ef1:"]):where([data-can-style~="514c292f-e6f5-4ea4-ab59-393ca07c0ef1"],[data-can-style-host~="514c292f-e6f5-4ea4-ab59-393ca07c0ef1"]):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+/* generated: input barcode inline $ (.can:151) — unit f42e149e-3567-4a38-a5e7-b0383be0712c */
+:is([data-can-style-root^="f42e149e-3567-4a38-a5e7-b0383be0712c:"],[data-can-style-root*=" f42e149e-3567-4a38-a5e7-b0383be0712c:"]):where([data-can-style~="f42e149e-3567-4a38-a5e7-b0383be0712c"],[data-can-style-host~="f42e149e-3567-4a38-a5e7-b0383be0712c"]) { max-inline-size: 100%; font-family: monospace; letter-spacing: .04em; }
+:is([data-can-style-root^="f42e149e-3567-4a38-a5e7-b0383be0712c:"],[data-can-style-root*=" f42e149e-3567-4a38-a5e7-b0383be0712c:"]):where([data-can-style~="f42e149e-3567-4a38-a5e7-b0383be0712c"],[data-can-style-host~="f42e149e-3567-4a38-a5e7-b0383be0712c"]):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+/* generated: textarea summary inline $ (.can:152) — unit 1ecb0b4d-6e0f-4c4f-8948-9ca1708838d5 */
+:is([data-can-style-root^="1ecb0b4d-6e0f-4c4f-8948-9ca1708838d5:"],[data-can-style-root*=" 1ecb0b4d-6e0f-4c4f-8948-9ca1708838d5:"]):where([data-can-style~="1ecb0b4d-6e0f-4c4f-8948-9ca1708838d5"],[data-can-style-host~="1ecb0b4d-6e0f-4c4f-8948-9ca1708838d5"]) { max-inline-size: 65ch; min-block-size: 6rem; }
+:is([data-can-style-root^="1ecb0b4d-6e0f-4c4f-8948-9ca1708838d5:"],[data-can-style-root*=" 1ecb0b4d-6e0f-4c4f-8948-9ca1708838d5:"]):where([data-can-style~="1ecb0b4d-6e0f-4c4f-8948-9ca1708838d5"],[data-can-style-host~="1ecb0b4d-6e0f-4c4f-8948-9ca1708838d5"]):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+/* generated: view EntryTile root inline $ (.can:119, second literal) — unit 2176e06f-ce36-471c-b615-46964907e8e2 */
+:is([data-can-style-root^="2176e06f-ce36-471c-b615-46964907e8e2:"],[data-can-style-root*=" 2176e06f-ce36-471c-b615-46964907e8e2:"]):where([data-can-style~="2176e06f-ce36-471c-b615-46964907e8e2"],[data-can-style-host~="2176e06f-ce36-471c-b615-46964907e8e2"]) { display: grid; gap: .75rem; max-inline-size: 100%; overflow-wrap: anywhere; }
+:is([data-can-style-root^="2176e06f-ce36-471c-b615-46964907e8e2:"],[data-can-style-root*=" 2176e06f-ce36-471c-b615-46964907e8e2:"]):where([data-can-style~="2176e06f-ce36-471c-b615-46964907e8e2"],[data-can-style-host~="2176e06f-ce36-471c-b615-46964907e8e2"]):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+/* GENERATED-END */
+</style>
+</head>
+<body class="density-comfortable">
+<div class="drawer lg:drawer-open">
+  <input id="can-drawer" type="checkbox" class="drawer-toggle">
+  <div class="drawer-content">
+    <div class="navbar lg:hidden">
+      <label for="can-drawer" class="btn btn-square btn-ghost">
+        <span class="sr-only">Open menu</span>
+        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+      </label>
+    </div>
+
+    <!-- 137: page /catalogs title="Catalogs" $Workspace. No # description in source, so no <p>. -->
+    <main id="can-main" data-can-style="2c01f326-d9de-4799-9fd2-df9acaa13192" data-can-style-root="2c01f326-d9de-4799-9fd2-df9acaa13192:page-catalogs">
+      <header class="can-page-heading">
+        <h1 class="text-3xl font-bold">Catalogs</h1>
+      </header>
+
+      <!-- 139: breadcrumbs -->
+      <nav aria-label="Breadcrumb"><div class="breadcrumbs"><ul>
+        <li><a href="#">CanPromptLab</a></li>
+        <li><span aria-current="page">Catalogs</span></li>
+      </ul></div></nav>
+
+      <!-- 140: card "New catalog" $Workspace -->
+      <section class="card bg-base-100 shadow" data-can-card data-can-style="2c01f326-d9de-4799-9fd2-df9acaa13192" data-can-style-root="2c01f326-d9de-4799-9fd2-df9acaa13192:card-new-catalog"><div class="card-body">
+        <h2 class="card-title">New catalog</h2>
+        <!-- 141-142: primary "Create Catalog" action=Catalog.create, input name $FieldSurface.
+             ideal: intake forms render inline in their card (CanTable pilot convention). -->
+        <form class="can-form" method="POST" action="#" aria-label="Create Catalog">
+          <fieldset class="fieldset"><label class="label" for="catalog-name">Name</label>
+            <input id="catalog-name" name="name" maxlength="120" class="input w-full" aria-required="true" data-can-style="ce6cb0e3-40bb-43e1-a5af-b4577d5fb73c" data-can-style-root="ce6cb0e3-40bb-43e1-a5af-b4577d5fb73c:catalog-name"></fieldset>
+          <div class="flex gap-2"><button type="submit" class="btn btn-primary" data-can-standard-submit>Create Catalog</button></div>
+        </form>
+      </div></section>
+
+      <!-- 143: list Catalog columns=name order=name -->
+      <ul class="list" aria-label="Catalogs">
+
+        <!-- ===== Catalog row: Reading room ===== -->
+        <li class="list-row">
+          <!-- ideal: list columns render as a one-line summary; the runtime emits a stacked <dl> (collections.ts renderListRow). -->
+          <p class="can-card-meta"><strong>Name</strong> Reading room</p>
+
+          <!-- 145: card "Catalog entries" with inline $ (unit 514c292f) -->
+          <section class="card bg-base-100 shadow" data-can-card data-can-style="514c292f-e6f5-4ea4-ab59-393ca07c0ef1" data-can-style-root="514c292f-e6f5-4ea4-ab59-393ca07c0ef1:entries-reading-room"><div class="card-body">
+            <h2 class="card-title">Catalog entries</h2>
+            <!-- 146: title row.name -->
+            <h2 class="text-2xl font-bold">Reading room</h2>
+
+            <!-- 148-153: primary "Create Catalog entry" action=Entry.create -->
+            <form class="can-form" method="POST" action="#" aria-label="Create Catalog entry">
+              <div class="grid gap-4 sm:grid-cols-2">
+                <!-- 149: input code $FieldSurface. key_text_budget (128 UTF-8 bytes) and canonical_identity apply on submit. -->
+                <fieldset class="fieldset"><label class="label" for="rr-code">Catalog code</label>
+                  <input id="rr-code" name="code" maxlength="100" class="input w-full" aria-required="true" data-can-style="ce6cb0e3-40bb-43e1-a5af-b4577d5fb73c" data-can-style-root="ce6cb0e3-40bb-43e1-a5af-b4577d5fb73c:rr-code"></fieldset>
+                <!-- 150: input title $FieldSurface -->
+                <fieldset class="fieldset"><label class="label" for="rr-title">Title</label>
+                  <input id="rr-title" name="title" maxlength="200" class="input w-full" aria-required="true" data-can-style="ce6cb0e3-40bb-43e1-a5af-b4577d5fb73c" data-can-style-root="ce6cb0e3-40bb-43e1-a5af-b4577d5fb73c:rr-title"></fieldset>
+                <!-- 151: input barcode, inline $ (monospaced). EAN-13 checksum trait applies on submit. -->
+                <fieldset class="fieldset"><label class="label" for="rr-barcode">EAN-13 barcode</label>
+                  <input id="rr-barcode" name="barcode" minlength="13" maxlength="13" inputmode="numeric" class="input w-full" aria-required="true" data-can-style="f42e149e-3567-4a38-a5e7-b0383be0712c" data-can-style-root="f42e149e-3567-4a38-a5e7-b0383be0712c:rr-barcode"></fieldset>
+                <!-- 153: input rank (no style) -->
+                <fieldset class="fieldset"><label class="label" for="rr-rank">Display rank</label>
+                  <input id="rr-rank" name="rank" type="number" min="0" max="999" step="1" value="0" class="input w-full"></fieldset>
+              </div>
+              <!-- 152: textarea summary, inline $ (65ch line length) -->
+              <fieldset class="fieldset"><label class="label" for="rr-summary">Summary</label>
+                <textarea id="rr-summary" name="summary" maxlength="4000" class="textarea w-full" aria-required="true" data-can-style="1ecb0b4d-6e0f-4c4f-8948-9ca1708838d5" data-can-style-root="1ecb0b4d-6e0f-4c4f-8948-9ca1708838d5:rr-summary"></textarea></fieldset>
+              <div class="flex gap-2"><button type="submit" class="btn btn-primary" data-can-standard-submit>Create Catalog entry</button></div>
+            </form>
+
+            <!-- 154: list row.Entry columns=code,title,archived order=rank -->
+            <ul class="list" aria-label="Catalog entries in Reading room">
+
+              <!-- Entry: Ａlice / Desk lamp (rank 1) -->
+              <li class="list-row">
+                <p class="can-card-meta"><strong>Catalog code</strong> Ａlice <span aria-hidden="true">·</span> <strong>Title</strong> Desk lamp <span aria-hidden="true">·</span> <strong>Archived</strong> No</p>
+
+                <!-- 156: show EntryTile {row=row} $Workspace. The view root carries EntryTile's own root style (unit 2176e06f);
+                     the show host style (Workspace) is a second root use on the same element. -->
+                <section data-can-view="entrytile-alice" data-can-style="2176e06f-ce36-471c-b615-46964907e8e2" data-can-style-host="2c01f326-d9de-4799-9fd2-df9acaa13192" data-can-style-root="2176e06f-ce36-471c-b615-46964907e8e2:entrytile-alice 2c01f326-d9de-4799-9fd2-df9acaa13192:show-entrytile-alice">
+                  <!-- 120-127: the renderer returns bindings.card unchanged -->
+                  <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+                    <div class="can-card-heading">
+                      <h2 class="card-title">Catalog entry</h2>
+                      <!-- 125, 127: secondary actions allowed for an active entry (Restore needs an archived entry) -->
+                      <div class="can-heading-actions">
+                        <div class="can-action-menu" data-can-action-menu>
+                          <button type="button" class="btn btn-ghost can-action-menu-trigger" popovertarget="alice-more" aria-label="More actions for Ａlice"><span aria-hidden="true">⋯</span></button>
+                          <div id="alice-more" popover class="can-action-menu-popover" data-can-action-menu-popover>
+                            <ul class="menu" aria-label="More actions for Ａlice">
+                              <li><form method="POST" action="#"><button type="submit">Archive entry</button></form></li>
+                              <li><a class="btn" href="#delete-entry-alice">Delete Catalog entry</a></li>
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <!-- 121: title row.title -->
+                    <h2 class="text-2xl font-bold">Desk lamp</h2>
+                    <!-- 122: text row.code,row.barcode,row.rank,row.archived,row.archived_by,row.archive_recorded_at.
+                         ideal: values carry their field labels; text() renders bare values today. -->
+                    <p class="can-card-meta"><strong>Catalog code</strong> Ａlice <span aria-hidden="true">·</span> <strong>EAN-13 barcode</strong> 4006381333931 <span aria-hidden="true">·</span> <strong>Display rank</strong> 1</p>
+                    <p class="can-card-meta"><strong>Archived</strong> No <span aria-hidden="true">·</span> <strong>Archived by</strong> — <span aria-hidden="true">·</span> <strong>Archive recorded at</strong> —</p>
+                    <!-- 123: content row.summary -->
+                    <p>Warm reading light</p>
+                    <!-- 124: primary "Edit Catalog entry" -->
+                    <footer class="can-card-footer"><div class="can-primary-actions"><a class="btn" href="#edit-entry-alice">Edit Catalog entry</a></div></footer>
+                  </div></section>
+                </section>
+
+                <!-- 159: list row.Note columns=body,author,pinned order=-created -->
+                <ul class="list" aria-label="Notes on Ａlice">
+                  <li class="list-row" data-can-row-actions>
+                    <div class="can-row-content">
+                      <p>Keep the original barcode label</p>
+                      <p class="can-card-meta"><strong>Author</strong> Jordan Smith <span aria-hidden="true">·</span> <strong>Pinned</strong> Yes</p>
+                    </div>
+                    <!-- 161-162: own note, parent not archived: edit and delete allowed -->
+                    <div class="can-row-actions">
+                      <div class="can-primary-actions"><a class="btn btn-sm" href="#edit-note-1">Edit Entry note</a></div>
+                      <div class="can-action-menu" data-can-action-menu>
+                        <button type="button" class="btn btn-ghost can-action-menu-trigger" popovertarget="note-1-more" aria-label="More actions for this note"><span aria-hidden="true">⋯</span></button>
+                        <div id="note-1-more" popover class="can-action-menu-popover" data-can-action-menu-popover>
+                          <ul class="menu" aria-label="More actions for this note"><li><a class="btn" href="#delete-note-1">Delete Entry note</a></li></ul>
+                        </div>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="list-row">
+                    <!-- Sam Lee's note: Jordan is not the author, so no edit or delete -->
+                    <div class="can-row-content">
+                      <p>Check bulb wattage before reordering</p>
+                      <p class="can-card-meta"><strong>Author</strong> Sam Lee <span aria-hidden="true">·</span> <strong>Pinned</strong> No</p>
+                    </div>
+                  </li>
+                </ul>
+                <!-- 160: pagination (one page) -->
+                <nav aria-label="Note pages for Ａlice"><div class="join">
+                  <span class="join-item btn btn-disabled">Previous</span>
+                  <span class="join-item btn btn-active" aria-current="page">1</span>
+                  <span class="join-item btn btn-disabled">Next</span>
+                </div></nav>
+
+                <!-- 157-158: primary "Create Entry note" action=Note.create, textarea body. Pinned is set only through edit. -->
+                <form class="can-form" method="POST" action="#" aria-label="Create Entry note for Ａlice">
+                  <fieldset class="fieldset"><label class="label" for="alice-note">Body</label>
+                    <textarea id="alice-note" name="body" maxlength="4000" class="textarea w-full" aria-required="true"></textarea></fieldset>
+                  <div class="flex gap-2"><button type="submit" class="btn btn-primary" data-can-standard-submit>Create Entry note</button></div>
+                </form>
+
+                <!-- 163: history -->
+                <details class="collapse collapse-arrow bg-base-200">
+                  <summary class="collapse-title">Entry history</summary>
+                  <div class="collapse-content">
+                    <ul class="timeline timeline-vertical timeline-compact">
+                      <li><div class="timeline-middle">•</div><div class="timeline-end">5 Nov 2026, 10:12 · Jordan Smith · Note added</div></li>
+                      <li><hr><div class="timeline-middle">•</div><div class="timeline-end">4 Nov 2026, 09:30 · Jordan Smith · Created with code Ａlice</div></li>
+                    </ul>
+                  </div>
+                </details>
+              </li>
+
+              <!-- Entry: Bob / Notebook (rank 2), no notes -->
+              <li class="list-row">
+                <p class="can-card-meta"><strong>Catalog code</strong> Bob <span aria-hidden="true">·</span> <strong>Title</strong> Notebook <span aria-hidden="true">·</span> <strong>Archived</strong> No</p>
+                <section data-can-view="entrytile-bob" data-can-style="2176e06f-ce36-471c-b615-46964907e8e2" data-can-style-host="2c01f326-d9de-4799-9fd2-df9acaa13192" data-can-style-root="2176e06f-ce36-471c-b615-46964907e8e2:entrytile-bob 2c01f326-d9de-4799-9fd2-df9acaa13192:show-entrytile-bob">
+                  <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+                    <div class="can-card-heading">
+                      <h2 class="card-title">Catalog entry</h2>
+                      <div class="can-heading-actions">
+                        <div class="can-action-menu" data-can-action-menu>
+                          <button type="button" class="btn btn-ghost can-action-menu-trigger" popovertarget="bob-more" aria-label="More actions for Bob"><span aria-hidden="true">⋯</span></button>
+                          <div id="bob-more" popover class="can-action-menu-popover" data-can-action-menu-popover>
+                            <ul class="menu" aria-label="More actions for Bob">
+                              <li><form method="POST" action="#"><button type="submit">Archive entry</button></form></li>
+                              <li><a class="btn" href="#delete-entry-bob">Delete Catalog entry</a></li>
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <h2 class="text-2xl font-bold">Notebook</h2>
+                    <p class="can-card-meta"><strong>Catalog code</strong> Bob <span aria-hidden="true">·</span> <strong>EAN-13 barcode</strong> 9780306406157 <span aria-hidden="true">·</span> <strong>Display rank</strong> 2</p>
+                    <p class="can-card-meta"><strong>Archived</strong> No <span aria-hidden="true">·</span> <strong>Archived by</strong> — <span aria-hidden="true">·</span> <strong>Archive recorded at</strong> —</p>
+                    <p>Reference notes</p>
+                    <footer class="can-card-footer"><div class="can-primary-actions"><a class="btn" href="#edit-entry-bob">Edit Catalog entry</a></div></footer>
+                  </div></section>
+                </section>
+                <!-- 159: empty= -->
+                <ul class="list" aria-label="Notes on Bob"><li class="list-row"><p role="status">No notes yet.</p></li></ul>
+                <form class="can-form" method="POST" action="#" aria-label="Create Entry note for Bob">
+                  <fieldset class="fieldset"><label class="label" for="bob-note">Body</label>
+                    <textarea id="bob-note" name="body" maxlength="4000" class="textarea w-full" aria-required="true"></textarea></fieldset>
+                  <div class="flex gap-2"><button type="submit" class="btn btn-primary" data-can-standard-submit>Create Entry note</button></div>
+                </form>
+                <details class="collapse collapse-arrow bg-base-200">
+                  <summary class="collapse-title">Entry history</summary>
+                  <div class="collapse-content">
+                    <ul class="timeline timeline-vertical timeline-compact">
+                      <li><div class="timeline-middle">•</div><div class="timeline-end">4 Nov 2026, 09:34 · Jordan Smith · Created with code Bob</div></li>
+                    </ul>
+                  </div>
+                </details>
+              </li>
+
+              <!-- Entry: LAMP-02 / Brass lamp (rank 3), archived. The list has no archived filter, so it stays here too. -->
+              <li class="list-row">
+                <p class="can-card-meta"><strong>Catalog code</strong> LAMP-02 <span aria-hidden="true">·</span> <strong>Title</strong> Brass lamp <span aria-hidden="true">·</span> <strong>Archived</strong> Yes</p>
+                <section data-can-view="entrytile-lamp02" data-can-style="2176e06f-ce36-471c-b615-46964907e8e2" data-can-style-host="2c01f326-d9de-4799-9fd2-df9acaa13192" data-can-style-root="2176e06f-ce36-471c-b615-46964907e8e2:entrytile-lamp02 2c01f326-d9de-4799-9fd2-df9acaa13192:show-entrytile-lamp02">
+                  <section class="card bg-base-100 shadow" data-can-card><div class="card-body">
+                    <div class="can-card-heading">
+                      <h2 class="card-title">Catalog entry</h2>
+                      <!-- archived: only Restore is allowed; Edit and Delete need an active entry (crud when=not row.archived) -->
+                      <div class="can-heading-actions">
+                        <div class="can-action-menu" data-can-action-menu>
+                          <button type="button" class="btn btn-ghost can-action-menu-trigger" popovertarget="lamp02-more" aria-label="More actions for LAMP-02"><span aria-hidden="true">⋯</span></button>
+                          <div id="lamp02-more" popover class="can-action-menu-popover" data-can-action-menu-popover>
+                            <ul class="menu" aria-label="More actions for LAMP-02">
+                              <li><form method="POST" action="#"><button type="submit">Restore entry</button></form></li>
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <h2 class="text-2xl font-bold">Brass lamp</h2>
+                    <p class="can-card-meta"><strong>Catalog code</strong> LAMP-02 <span aria-hidden="true">·</span> <strong>EAN-13 barcode</strong> 5012345678900 <span aria-hidden="true">·</span> <strong>Display rank</strong> 3</p>
+                    <p class="can-card-meta"><strong>Archived</strong> Yes <span aria-hidden="true">·</span> <strong>Archived by</strong> Jordan Smith <span aria-hidden="true">·</span> <strong>Archive recorded at</strong> <time datetime="2026-11-02T16:05">2 Nov 2026, 16:05</time></p>
+                    <p>Replaced by the desk lamp; kept for the loan record.</p>
+                  </div></section>
+                </section>
+                <ul class="list" aria-label="Notes on LAMP-02">
+                  <li class="list-row">
+                    <div class="can-row-content">
+                      <p>Two still on loan until December.</p>
+                      <p class="can-card-meta"><strong>Author</strong> Sam Lee <span aria-hidden="true">·</span> <strong>Pinned</strong> No</p>
+                    </div>
+                  </li>
+                </ul>
+                <!-- ideal: no note intake on an archived entry; note edits already refuse when the parent is archived (crud Note when=). -->
+                <details class="collapse collapse-arrow bg-base-200">
+                  <summary class="collapse-title">Entry history</summary>
+                  <div class="collapse-content">
+                    <ul class="timeline timeline-vertical timeline-compact">
+                      <li><div class="timeline-middle">•</div><div class="timeline-end">2 Nov 2026, 16:05 · Jordan Smith · Archived</div></li>
+                      <li><hr><div class="timeline-middle">•</div><div class="timeline-end">20 Oct 2026, 11:00 · Jordan Smith · Created with code LAMP-02</div></li>
+                    </ul>
+                  </div>
+                </details>
+              </li>
+            </ul>
+            <!-- 155: pagination for entries -->
+            <nav aria-label="Entry pages for Reading room"><div class="join">
+              <span class="join-item btn btn-disabled">Previous</span>
+              <span class="join-item btn btn-active" aria-current="page">1</span>
+              <span class="join-item btn btn-disabled">Next</span>
+            </div></nav>
+
+            <!-- 147: primary "Edit Catalog" -->
+            <footer class="can-card-footer"><div class="can-primary-actions"><a class="btn" href="#edit-catalog-reading-room">Edit Catalog</a></div></footer>
+          </div></section>
+        </li>
+
+        <!-- ===== Catalog row: Workshop (no entries) ===== -->
+        <li class="list-row">
+          <p class="can-card-meta"><strong>Name</strong> Workshop</p>
+          <section class="card bg-base-100 shadow" data-can-card data-can-style="514c292f-e6f5-4ea4-ab59-393ca07c0ef1" data-can-style-root="514c292f-e6f5-4ea4-ab59-393ca07c0ef1:entries-workshop"><div class="card-body">
+            <h2 class="card-title">Catalog entries</h2>
+            <h2 class="text-2xl font-bold">Workshop</h2>
+            <form class="can-form" method="POST" action="#" aria-label="Create Catalog entry">
+              <div class="grid gap-4 sm:grid-cols-2">
+                <fieldset class="fieldset"><label class="label" for="ws-code">Catalog code</label>
+                  <input id="ws-code" name="code" maxlength="100" class="input w-full" aria-required="true" data-can-style="ce6cb0e3-40bb-43e1-a5af-b4577d5fb73c" data-can-style-root="ce6cb0e3-40bb-43e1-a5af-b4577d5fb73c:ws-code"></fieldset>
+                <fieldset class="fieldset"><label class="label" for="ws-title">Title</label>
+                  <input id="ws-title" name="title" maxlength="200" class="input w-full" aria-required="true" data-can-style="ce6cb0e3-40bb-43e1-a5af-b4577d5fb73c" data-can-style-root="ce6cb0e3-40bb-43e1-a5af-b4577d5fb73c:ws-title"></fieldset>
+                <fieldset class="fieldset"><label class="label" for="ws-barcode">EAN-13 barcode</label>
+                  <input id="ws-barcode" name="barcode" minlength="13" maxlength="13" inputmode="numeric" class="input w-full" aria-required="true" data-can-style="f42e149e-3567-4a38-a5e7-b0383be0712c" data-can-style-root="f42e149e-3567-4a38-a5e7-b0383be0712c:ws-barcode"></fieldset>
+                <fieldset class="fieldset"><label class="label" for="ws-rank">Display rank</label>
+                  <input id="ws-rank" name="rank" type="number" min="0" max="999" step="1" value="0" class="input w-full"></fieldset>
+              </div>
+              <fieldset class="fieldset"><label class="label" for="ws-summary">Summary</label>
+                <textarea id="ws-summary" name="summary" maxlength="4000" class="textarea w-full" aria-required="true" data-can-style="1ecb0b4d-6e0f-4c4f-8948-9ca1708838d5" data-can-style-root="1ecb0b4d-6e0f-4c4f-8948-9ca1708838d5:ws-summary"></textarea></fieldset>
+              <div class="flex gap-2"><button type="submit" class="btn btn-primary" data-can-standard-submit>Create Catalog entry</button></div>
+            </form>
+            <!-- 154: empty= -->
+            <ul class="list" aria-label="Catalog entries in Workshop"><li class="list-row"><p role="status">No entries in this catalog.</p></li></ul>
+            <footer class="can-card-footer"><div class="can-primary-actions"><a class="btn" href="#edit-catalog-workshop">Edit Catalog</a></div></footer>
+          </div></section>
+        </li>
+      </ul>
+      <!-- 144: pagination for catalogs -->
+      <nav aria-label="Catalog pages"><div class="join">
+        <span class="join-item btn btn-disabled">Previous</span>
+        <span class="join-item btn btn-active" aria-current="page">1</span>
+        <span class="join-item btn btn-disabled">Next</span>
+      </div></nav>
+    </main>
+  </div>
+
+  <div class="drawer-side">
+    <label for="can-drawer" class="drawer-overlay" aria-label="Close menu"></label>
+    <aside class="can-sidebar w-64 min-h-full bg-base-200 flex flex-col">
+      <div class="can-brand px-4 py-3 text-lg font-bold">CanPromptLab</div>
+      <nav class="flex-1 overflow-y-auto" aria-label="Pages">
+        <ul class="menu">
+          <li><a href="catalogs.html" class="menu-active" aria-current="page">Catalogs</a></li>
+          <li><a href="tags.html">Catalog tags</a></li>
+          <li><a href="archived.html">Archived entries</a></li>
+        </ul>
+      </nav>
+      <div class="can-account dropdown dropdown-top p-4">
+        <button type="button" class="can-account-toggle btn btn-ghost btn-block" title="Jordan Smith" aria-label="Jordan Smith — Settings">
+          <span class="can-account-avatar badge badge-neutral" aria-hidden="true">J</span>
+          <span class="can-account-label">Jordan Smith · Riverside Workspace</span>
+          <svg class="can-account-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3h6l1 3 3 1 2 5-2 5-3 1-1 3H9l-1-3-3-1-2-5 2-5 3-1 1-3Z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+        <ul tabindex="0" class="dropdown-content menu bg-base-100 rounded-box w-64 p-2 shadow">
+          <li><label for="can-settings">Settings</label></li>
+          <li><form method="POST" action="#"><button type="submit">Sign out</button></form></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- Settings: shared sections only; CanPromptLab declares no personal preferences. -->
+<input id="can-settings" type="checkbox" class="modal-toggle">
+<div class="modal">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="can-settings-title">
+    <label for="can-settings" class="btn btn-sm btn-circle absolute right-2 top-2" aria-label="Close">✕</label>
+    <h2 id="can-settings-title" class="text-xl font-bold">Settings</h2>
+    <section class="can-settings-sidebar">
+      <ul class="menu">
+        <li><button type="button">Account</button></li>
+        <li><button type="button">Language</button></li>
+        <li><button type="button" aria-current="true">Appearance</button></li>
+      </ul>
+    </section>
+    <section class="can-settings-panel" role="region" aria-label="Appearance">
+      <form class="can-form" method="POST" action="#">
+        <fieldset class="fieldset">
+          <legend class="fieldset-legend">Theme</legend>
+          <label class="label"><input type="radio" class="radio" name="mode" value="system" checked> System</label>
+          <label class="label"><input type="radio" class="radio" name="mode" value="light"> Light</label>
+          <label class="label"><input type="radio" class="radio" name="mode" value="dark"> Dark</label>
+        </fieldset>
+        <div class="flex gap-2"><button type="submit" class="btn btn-primary" data-can-standard-submit>Save</button></div>
+      </form>
+    </section>
+  </div>
+</div>
+
+<!-- ===== Dialogs (opened by href="#id"; closed by href="#") ===== -->
+
+<!-- 147: Edit Catalog (crud fields=name) -->
+<dialog class="modal" id="edit-catalog-reading-room" aria-labelledby="edit-catalog-reading-room-title" data-can-panel="modal"><div class="modal-box">
+  <header class="can-panel-heading"><h3 id="edit-catalog-reading-room-title" class="text-lg font-bold">Edit Catalog</h3><a href="#" class="btn btn-sm btn-circle" aria-label="Close">✕</a></header>
+  <form class="can-form" method="POST" action="#">
+    <fieldset class="fieldset"><label class="label" for="ec-rr-name">Name</label><input id="ec-rr-name" name="name" maxlength="120" class="input w-full" value="Reading room" aria-required="true"></fieldset>
+    <div class="flex gap-2" data-can-form-actions><a href="#" class="btn btn-ghost">Cancel</a><button type="submit" class="btn btn-primary">Save</button></div>
+  </form>
+</div></dialog>
+<dialog class="modal" id="edit-catalog-workshop" aria-labelledby="edit-catalog-workshop-title" data-can-panel="modal"><div class="modal-box">
+  <header class="can-panel-heading"><h3 id="edit-catalog-workshop-title" class="text-lg font-bold">Edit Catalog</h3><a href="#" class="btn btn-sm btn-circle" aria-label="Close">✕</a></header>
+  <form class="can-form" method="POST" action="#">
+    <fieldset class="fieldset"><label class="label" for="ec-ws-name">Name</label><input id="ec-ws-name" name="name" maxlength="120" class="input w-full" value="Workshop" aria-required="true"></fieldset>
+    <div class="flex gap-2" data-can-form-actions><a href="#" class="btn btn-ghost">Cancel</a><button type="submit" class="btn btn-primary">Save</button></div>
+  </form>
+</div></dialog>
+
+<!-- 124: Edit Catalog entry (crud fields=code,title,barcode,summary,rank; archive evidence is not editable here) -->
+<dialog class="modal" id="edit-entry-alice" aria-labelledby="edit-entry-alice-title" data-can-panel="modal"><div class="modal-box">
+  <header class="can-panel-heading"><h3 id="edit-entry-alice-title" class="text-lg font-bold">Edit Catalog entry</h3><a href="#" class="btn btn-sm btn-circle" aria-label="Close">✕</a></header>
+  <form class="can-form" method="POST" action="#">
+    <fieldset class="fieldset"><label class="label" for="ee-a-code">Catalog code</label><input id="ee-a-code" name="code" maxlength="100" class="input w-full" value="Ａlice"></fieldset>
+    <fieldset class="fieldset"><label class="label" for="ee-a-title">Title</label><input id="ee-a-title" name="title" maxlength="200" class="input w-full" value="Desk lamp"></fieldset>
+    <fieldset class="fieldset"><label class="label" for="ee-a-barcode">EAN-13 barcode</label><input id="ee-a-barcode" name="barcode" minlength="13" maxlength="13" inputmode="numeric" class="input w-full" value="4006381333931"></fieldset>
+    <fieldset class="fieldset"><label class="label" for="ee-a-summary">Summary</label><textarea id="ee-a-summary" name="summary" maxlength="4000" class="textarea w-full">Warm reading light</textarea></fieldset>
+    <fieldset class="fieldset"><label class="label" for="ee-a-rank">Display rank</label><input id="ee-a-rank" name="rank" type="number" min="0" max="999" class="input w-full" value="1"></fieldset>
+    <div class="flex gap-2" data-can-form-actions><a href="#" class="btn btn-ghost">Cancel</a><button type="submit" class="btn btn-primary">Save</button></div>
+  </form>
+</div></dialog>
+<dialog class="modal" id="edit-entry-bob" aria-labelledby="edit-entry-bob-title" data-can-panel="modal"><div class="modal-box">
+  <header class="can-panel-heading"><h3 id="edit-entry-bob-title" class="text-lg font-bold">Edit Catalog entry</h3><a href="#" class="btn btn-sm btn-circle" aria-label="Close">✕</a></header>
+  <form class="can-form" method="POST" action="#">
+    <fieldset class="fieldset"><label class="label" for="ee-b-code">Catalog code</label><input id="ee-b-code" name="code" maxlength="100" class="input w-full" value="Bob"></fieldset>
+    <fieldset class="fieldset"><label class="label" for="ee-b-title">Title</label><input id="ee-b-title" name="title" maxlength="200" class="input w-full" value="Notebook"></fieldset>
+    <fieldset class="fieldset"><label class="label" for="ee-b-barcode">EAN-13 barcode</label><input id="ee-b-barcode" name="barcode" minlength="13" maxlength="13" inputmode="numeric" class="input w-full" value="9780306406157"></fieldset>
+    <fieldset class="fieldset"><label class="label" for="ee-b-summary">Summary</label><textarea id="ee-b-summary" name="summary" maxlength="4000" class="textarea w-full">Reference notes</textarea></fieldset>
+    <fieldset class="fieldset"><label class="label" for="ee-b-rank">Display rank</label><input id="ee-b-rank" name="rank" type="number" min="0" max="999" class="input w-full" value="2"></fieldset>
+    <div class="flex gap-2" data-can-form-actions><a href="#" class="btn btn-ghost">Cancel</a><button type="submit" class="btn btn-primary">Save</button></div>
+  </form>
+</div></dialog>
+
+<!-- 127: Delete Catalog entry (delete=remove; releases the canonical code key) -->
+<dialog class="modal" id="delete-entry-alice" aria-labelledby="delete-entry-alice-title" data-can-panel="modal"><div class="modal-box">
+  <header class="can-panel-heading"><h3 id="delete-entry-alice-title" class="text-lg font-bold">Delete Catalog entry</h3><a href="#" class="btn btn-sm btn-circle" aria-label="Close">✕</a></header>
+  <p>Permanently remove “Desk lamp” (Ａlice)? Its notes go with it. The code becomes available again.</p>
+  <form method="POST" action="#"><div class="flex gap-2" data-can-form-actions><a href="#" class="btn btn-ghost">Keep entry</a><button type="submit" class="btn btn-error">Delete Catalog entry</button></div></form>
+</div></dialog>
+<dialog class="modal" id="delete-entry-bob" aria-labelledby="delete-entry-bob-title" data-can-panel="modal"><div class="modal-box">
+  <header class="can-panel-heading"><h3 id="delete-entry-bob-title" class="text-lg font-bold">Delete Catalog entry</h3><a href="#" class="btn btn-sm btn-circle" aria-label="Close">✕</a></header>
+  <p>Permanently remove “Notebook” (Bob)? The code becomes available again.</p>
+  <form method="POST" action="#"><div class="flex gap-2" data-can-form-actions><a href="#" class="btn btn-ghost">Keep entry</a><button type="submit" class="btn btn-error">Delete Catalog entry</button></div></form>
+</div></dialog>
+
+<!-- 161: Edit Entry note (crud fields=body,pinned; pinned comes from the inline Note trait, line 13) -->
+<dialog class="modal" id="edit-note-1" aria-labelledby="edit-note-1-title" data-can-panel="modal"><div class="modal-box">
+  <header class="can-panel-heading"><h3 id="edit-note-1-title" class="text-lg font-bold">Edit Entry note</h3><a href="#" class="btn btn-sm btn-circle" aria-label="Close">✕</a></header>
+  <form class="can-form" method="POST" action="#">
+    <fieldset class="fieldset"><label class="label" for="en-1-body">Body</label><textarea id="en-1-body" name="body" maxlength="4000" class="textarea w-full">Keep the original barcode label</textarea></fieldset>
+    <fieldset class="fieldset"><label class="label"><input name="pinned" type="checkbox" class="checkbox" checked> Pinned</label></fieldset>
+    <div class="flex gap-2" data-can-form-actions><a href="#" class="btn btn-ghost">Cancel</a><button type="submit" class="btn btn-primary">Save</button></div>
+  </form>
+</div></dialog>
+
+<!-- 162: Delete Entry note -->
+<dialog class="modal" id="delete-note-1" aria-labelledby="delete-note-1-title" data-can-panel="modal"><div class="modal-box">
+  <header class="can-panel-heading"><h3 id="delete-note-1-title" class="text-lg font-bold">Delete Entry note</h3><a href="#" class="btn btn-sm btn-circle" aria-label="Close">✕</a></header>
+  <p>Delete your note “Keep the original barcode label”?</p>
+  <form method="POST" action="#"><div class="flex gap-2" data-can-form-actions><a href="#" class="btn btn-ghost">Keep note</a><button type="submit" class="btn btn-error">Delete Entry note</button></div></form>
+</div></dialog>
+</body>
+</html>
