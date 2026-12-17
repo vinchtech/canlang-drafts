@@ -89,7 +89,7 @@ OWNING LABELS/DATA/FORMS/STYLES:
 INTERACTION REQUIREMENTS:
 ## Pages and Interactions
 
-Use the [shared shell and personal configuration](https://github.com/veighnsche/canlang/blob/main/docs/specification/REQUIREMENTS.md#standard-shell-and-personal-configuration). Order navigation as My requests, then Purchasing for permitted buyer/approver/budget roles. Reviewer, approved-to-order and stock-posting queues belong within Purchasing; request/order/receipt details open contextually. Supplier/budget maintenance remains ordinary procurement, without another administration console.
+Use the [shared shell and personal configuration](https://github.com/vinchtech/canlang/blob/main/docs/specification/REQUIREMENTS.md#standard-shell-and-personal-configuration). Order navigation as My requests, then Purchasing for permitted buyer/approver/budget roles. Reviewer, approved-to-order and stock-posting queues belong within Purchasing; request/order/receipt details open contextually. Supplier/budget maintenance remains ordinary procurement, without another administration console.
 
 | Page or destination | daisyUI layout and content | Canonical actions and conditions |
 | --- | --- | --- |
@@ -325,7 +325,7 @@ OWNING LABELS/DATA/FORMS/STYLES:
 INTERACTION REQUIREMENTS:
 ## Pages and Interactions
 
-Use the [shared shell and personal configuration](https://github.com/veighnsche/canlang/blob/main/docs/specification/REQUIREMENTS.md#standard-shell-and-personal-configuration). Order navigation as My requests, then Purchasing for permitted buyer/approver/budget roles. Reviewer, approved-to-order and stock-posting queues belong within Purchasing; request/order/receipt details open contextually. Supplier/budget maintenance remains ordinary procurement, without another administration console.
+Use the [shared shell and personal configuration](https://github.com/vinchtech/canlang/blob/main/docs/specification/REQUIREMENTS.md#standard-shell-and-personal-configuration). Order navigation as My requests, then Purchasing for permitted buyer/approver/budget roles. Reviewer, approved-to-order and stock-posting queues belong within Purchasing; request/order/receipt details open contextually. Supplier/budget maintenance remains ordinary procurement, without another administration console.
 
 | Page or destination | daisyUI layout and content | Canonical actions and conditions |
 | --- | --- | --- |

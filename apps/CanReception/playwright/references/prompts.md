@@ -126,7 +126,7 @@ OWNING LABELS/DATA/FORMS/STYLES:
 INTERACTION REQUIREMENTS:
 ## Pages and Interactions
 
-Use the staged [shared shell and personal configuration](https://github.com/veighnsche/canlang/blob/main/docs/specification/REQUIREMENTS.md#standard-shell-and-personal-configuration). Sidebar order is Reception, Keys and cards, My visitors, filtered by receptionist/access-staff/verified-host access. Invitation details are contextual verified guest destinations, not unbound global links; a reception device still requires its operator's authenticated session.
+Use the staged [shared shell and personal configuration](https://github.com/vinchtech/canlang/blob/main/docs/specification/REQUIREMENTS.md#standard-shell-and-personal-configuration). Sidebar order is Reception, Keys and cards, My visitors, filtered by receptionist/access-staff/verified-host access. Invitation details are contextual verified guest destinations, not unbound global links; a reception device still requires its operator's authenticated session.
 
 | Page or logical destination | DaisyUI presentation and content | Owning actions and conditions |
 | --- | --- | --- |
@@ -278,7 +278,7 @@ OWNING LABELS/DATA/FORMS/STYLES:
 INTERACTION REQUIREMENTS:
 ## Pages and Interactions
 
-Use the staged [shared shell and personal configuration](https://github.com/veighnsche/canlang/blob/main/docs/specification/REQUIREMENTS.md#standard-shell-and-personal-configuration). Sidebar order is Reception, Keys and cards, My visitors, filtered by receptionist/access-staff/verified-host access. Invitation details are contextual verified guest destinations, not unbound global links; a reception device still requires its operator's authenticated session.
+Use the staged [shared shell and personal configuration](https://github.com/vinchtech/canlang/blob/main/docs/specification/REQUIREMENTS.md#standard-shell-and-personal-configuration). Sidebar order is Reception, Keys and cards, My visitors, filtered by receptionist/access-staff/verified-host access. Invitation details are contextual verified guest destinations, not unbound global links; a reception device still requires its operator's authenticated session.
 
 | Page or logical destination | DaisyUI presentation and content | Owning actions and conditions |
 | --- | --- | --- |
@@ -398,7 +398,7 @@ OWNING LABELS/DATA/FORMS/STYLES:
 INTERACTION REQUIREMENTS:
 ## Pages and Interactions
 
-Use the staged [shared shell and personal configuration](https://github.com/veighnsche/canlang/blob/main/docs/specification/REQUIREMENTS.md#standard-shell-and-personal-configuration). Sidebar order is Reception, Keys and cards, My visitors, filtered by receptionist/access-staff/verified-host access. Invitation details are contextual verified guest destinations, not unbound global links; a reception device still requires its operator's authenticated session.
+Use the staged [shared shell and personal configuration](https://github.com/vinchtech/canlang/blob/main/docs/specification/REQUIREMENTS.md#standard-shell-and-personal-configuration). Sidebar order is Reception, Keys and cards, My visitors, filtered by receptionist/access-staff/verified-host access. Invitation details are contextual verified guest destinations, not unbound global links; a reception device still requires its operator's authenticated session.
 
 | Page or logical destination | DaisyUI presentation and content | Owning actions and conditions |
 | --- | --- | --- |

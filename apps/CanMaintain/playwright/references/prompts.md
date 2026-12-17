@@ -128,7 +128,7 @@ OWNING LABELS/DATA/FORMS/STYLES:
 INTERACTION REQUIREMENTS:
 ## Pages and Interactions
 
-Use the [shared shell and personal configuration](https://github.com/veighnsche/canlang/blob/main/docs/specification/REQUIREMENTS.md#standard-shell-and-personal-configuration). Order navigation as My facility reports, then Facilities for granted managers/technicians. Asset, inspection and repair details are contextual; inspections and verification queues sit within Facilities. Location/supplier selection uses canonical owners; no copied directory or additional administration console.
+Use the [shared shell and personal configuration](https://github.com/vinchtech/canlang/blob/main/docs/specification/REQUIREMENTS.md#standard-shell-and-personal-configuration). Order navigation as My facility reports, then Facilities for granted managers/technicians. Asset, inspection and repair details are contextual; inspections and verification queues sit within Facilities. Location/supplier selection uses canonical owners; no copied directory or additional administration console.
 
 | Page or destination | daisyUI layout and content | Canonical actions and conditions |
 | --- | --- | --- |
@@ -222,7 +222,7 @@ OWNING LABELS/DATA/FORMS/STYLES:
 INTERACTION REQUIREMENTS:
 ## Pages and Interactions
 
-Use the [shared shell and personal configuration](https://github.com/veighnsche/canlang/blob/main/docs/specification/REQUIREMENTS.md#standard-shell-and-personal-configuration). Order navigation as My facility reports, then Facilities for granted managers/technicians. Asset, inspection and repair details are contextual; inspections and verification queues sit within Facilities. Location/supplier selection uses canonical owners; no copied directory or additional administration console.
+Use the [shared shell and personal configuration](https://github.com/vinchtech/canlang/blob/main/docs/specification/REQUIREMENTS.md#standard-shell-and-personal-configuration). Order navigation as My facility reports, then Facilities for granted managers/technicians. Asset, inspection and repair details are contextual; inspections and verification queues sit within Facilities. Location/supplier selection uses canonical owners; no copied directory or additional administration console.
 
 | Page or destination | daisyUI layout and content | Canonical actions and conditions |
 | --- | --- | --- |

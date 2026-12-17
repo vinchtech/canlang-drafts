@@ -98,7 +98,7 @@ Owning labels, data and canonical forms/style:
 Requirements describing interaction:
 ## Pages and Interactions
 
-Use the [shared shell and personal configuration](https://github.com/veighnsche/canlang/blob/main/docs/specification/REQUIREMENTS.md#standard-shell-and-personal-configuration). Order navigation as My leave, Leave review for eligible approvers/HR, then Absence dates for permitted coverage planning. Request details are contextual links. HR allowance work stays ordinary; shared absences exclude private reasons.
+Use the [shared shell and personal configuration](https://github.com/vinchtech/canlang/blob/main/docs/specification/REQUIREMENTS.md#standard-shell-and-personal-configuration). Order navigation as My leave, Leave review for eligible approvers/HR, then Absence dates for permitted coverage planning. Request details are contextual links. HR allowance work stays ordinary; shared absences exclude private reasons.
 
 | Page or destination | daisyUI layout and content | Canonical actions and conditions |
 | --- | --- | --- |
@@ -221,7 +221,7 @@ Owning labels, data and canonical forms/style:
 Requirements describing interaction:
 ## Pages and Interactions
 
-Use the [shared shell and personal configuration](https://github.com/veighnsche/canlang/blob/main/docs/specification/REQUIREMENTS.md#standard-shell-and-personal-configuration). Order navigation as My leave, Leave review for eligible approvers/HR, then Absence dates for permitted coverage planning. Request details are contextual links. HR allowance work stays ordinary; shared absences exclude private reasons.
+Use the [shared shell and personal configuration](https://github.com/vinchtech/canlang/blob/main/docs/specification/REQUIREMENTS.md#standard-shell-and-personal-configuration). Order navigation as My leave, Leave review for eligible approvers/HR, then Absence dates for permitted coverage planning. Request details are contextual links. HR allowance work stays ordinary; shared absences exclude private reasons.
 
 | Page or destination | daisyUI layout and content | Canonical actions and conditions |
 | --- | --- | --- |
@@ -299,7 +299,7 @@ OWNING LABELS/DATA/FORMS/STYLES:
 INTERACTION REQUIREMENTS:
 ## Pages and Interactions
 
-Use the [shared shell and personal configuration](https://github.com/veighnsche/canlang/blob/main/docs/specification/REQUIREMENTS.md#standard-shell-and-personal-configuration). Order navigation as My leave, Leave review for eligible approvers/HR, then Absence dates for permitted coverage planning. Request details are contextual links. HR allowance work stays ordinary; shared absences exclude private reasons.
+Use the [shared shell and personal configuration](https://github.com/vinchtech/canlang/blob/main/docs/specification/REQUIREMENTS.md#standard-shell-and-personal-configuration). Order navigation as My leave, Leave review for eligible approvers/HR, then Absence dates for permitted coverage planning. Request details are contextual links. HR allowance work stays ordinary; shared absences exclude private reasons.
 
 | Page or destination | daisyUI layout and content | Canonical actions and conditions |
 | --- | --- | --- |

@@ -60,7 +60,7 @@ OWNING LABELS/DATA/FORMS/STYLES:
 INTERACTION REQUIREMENTS:
 ## Pages and Interactions
 
-Use the [shared shell and personal configuration](https://github.com/veighnsche/canlang/blob/main/docs/specification/REQUIREMENTS.md#standard-shell-and-personal-configuration). Order navigation as My readiness, then Onboarding for HR coordinators. Employee/checklist/document details are contextual links, with HR document policies independent of shared work-profile visibility. Readiness and HR coordination remain normal workflows rather than an extra administration console.
+Use the [shared shell and personal configuration](https://github.com/vinchtech/canlang/blob/main/docs/specification/REQUIREMENTS.md#standard-shell-and-personal-configuration). Order navigation as My readiness, then Onboarding for HR coordinators. Employee/checklist/document details are contextual links, with HR document policies independent of shared work-profile visibility. Readiness and HR coordination remain normal workflows rather than an extra administration console.
 
 | Page or destination | daisyUI layout and content | Canonical actions and conditions |
 | --- | --- | --- |
@@ -205,7 +205,7 @@ OWNING LABELS/DATA/FORMS/STYLES:
 INTERACTION REQUIREMENTS:
 ## Pages and Interactions
 
-Use the [shared shell and personal configuration](https://github.com/veighnsche/canlang/blob/main/docs/specification/REQUIREMENTS.md#standard-shell-and-personal-configuration). Order navigation as My readiness, then Onboarding for HR coordinators. Employee/checklist/document details are contextual links, with HR document policies independent of shared work-profile visibility. Readiness and HR coordination remain normal workflows rather than an extra administration console.
+Use the [shared shell and personal configuration](https://github.com/vinchtech/canlang/blob/main/docs/specification/REQUIREMENTS.md#standard-shell-and-personal-configuration). Order navigation as My readiness, then Onboarding for HR coordinators. Employee/checklist/document details are contextual links, with HR document policies independent of shared work-profile visibility. Readiness and HR coordination remain normal workflows rather than an extra administration console.
 
 | Page or destination | daisyUI layout and content | Canonical actions and conditions |
 | --- | --- | --- |

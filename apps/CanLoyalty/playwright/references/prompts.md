@@ -85,7 +85,7 @@ OWNING LABELS/DATA/FORMS/STYLES:
 INTERACTION REQUIREMENTS:
 ## Pages and Interactions
 
-Use the [shared shell and personal configuration](https://github.com/veighnsche/canlang/blob/main/docs/specification/REQUIREMENTS.md#standard-shell-and-personal-configuration). When this optional product is offered, order navigation as My rewards, Reward fulfillment for authorized staff, then Reward program for program owners. Reward/redemption details stay contextual. Protected program administration stays separate from preferences and fulfillment.
+Use the [shared shell and personal configuration](https://github.com/vinchtech/canlang/blob/main/docs/specification/REQUIREMENTS.md#standard-shell-and-personal-configuration). When this optional product is offered, order navigation as My rewards, Reward fulfillment for authorized staff, then Reward program for program owners. Reward/redemption details stay contextual. Protected program administration stays separate from preferences and fulfillment.
 
 | Page or destination | daisyUI layout and content | Canonical actions and conditions |
 | --- | --- | --- |
@@ -189,7 +189,7 @@ OWNING LABELS/DATA/FORMS/STYLES:
 INTERACTION REQUIREMENTS:
 ## Pages and Interactions
 
-Use the [shared shell and personal configuration](https://github.com/veighnsche/canlang/blob/main/docs/specification/REQUIREMENTS.md#standard-shell-and-personal-configuration). When this optional product is offered, order navigation as My rewards, Reward fulfillment for authorized staff, then Reward program for program owners. Reward/redemption details stay contextual. Protected program administration stays separate from preferences and fulfillment.
+Use the [shared shell and personal configuration](https://github.com/vinchtech/canlang/blob/main/docs/specification/REQUIREMENTS.md#standard-shell-and-personal-configuration). When this optional product is offered, order navigation as My rewards, Reward fulfillment for authorized staff, then Reward program for program owners. Reward/redemption details stay contextual. Protected program administration stays separate from preferences and fulfillment.
 
 | Page or destination | daisyUI layout and content | Canonical actions and conditions |
 | --- | --- | --- |
@@ -286,7 +286,7 @@ OWNING LABELS/DATA/FORMS/STYLES:
 INTERACTION REQUIREMENTS:
 ## Pages and Interactions
 
-Use the [shared shell and personal configuration](https://github.com/veighnsche/canlang/blob/main/docs/specification/REQUIREMENTS.md#standard-shell-and-personal-configuration). When this optional product is offered, order navigation as My rewards, Reward fulfillment for authorized staff, then Reward program for program owners. Reward/redemption details stay contextual. Protected program administration stays separate from preferences and fulfillment.
+Use the [shared shell and personal configuration](https://github.com/vinchtech/canlang/blob/main/docs/specification/REQUIREMENTS.md#standard-shell-and-personal-configuration). When this optional product is offered, order navigation as My rewards, Reward fulfillment for authorized staff, then Reward program for program owners. Reward/redemption details stay contextual. Protected program administration stays separate from preferences and fulfillment.
 
 | Page or destination | daisyUI layout and content | Canonical actions and conditions |
 | --- | --- | --- |
